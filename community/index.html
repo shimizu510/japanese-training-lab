@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community boards | Japanese Training Lab</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/community.css">
+<script src="../assets/community.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">あ</span><span>Japanese Training Lab<small>BY YUJI @ JAPAN</small></span></a>
+  </div>
+</header>
+<main class="wrap community-page">
+  <a class="breadcrumb" href="../">← Back to learning</a>
+  <h1>Community boards</h1>
+  <nav class="community-links" aria-label="Choose a board">
+    <a href="?board=ideas" data-board="ideas"><strong>LIVE ideas</strong><span>Suggest something for the next walk.</span></a>
+    <a href="?board=chat" data-board="chat"><strong>Free chat</strong><span>Meet other viewers in any language.</span></a>
+    <a href="?board=japanese" data-board="japanese"><strong lang="ja">日本語だけ</strong><span>Chat in Japanese, at any level.</span></a>
+  </nav>
+  <section class="community-column" aria-labelledby="board-title">
+    <h2 id="board-title"></h2>
+    <p id="board-prompt"></p>
+    <form id="compose" class="community-panel">
+      <div id="reply-banner" hidden><span id="reply-label"></span> <button id="cancel-reply" type="button" class="community-action">Cancel reply</button></div>
+      <label for="message">Your message</label>
+      <textarea id="message" name="body" rows="3" maxlength="1000" required></textarea>
+      <details>
+        <summary>Add a nickname (optional)</summary>
+        <label for="nickname">Nickname</label>
+        <input id="nickname" name="name" maxlength="32">
+      </details>
+      <div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="community-note">Public post. Leave your name blank to post anonymously. No personal information, harassment, or dangerous requests.</p>
+      <button class="button" id="send" type="submit" disabled>Post message</button>
+    </form>
+    <p id="feedback" role="status"></p>
+    <div class="community-list-heading"><h2>Recent posts</h2><button class="community-action" type="button" id="refresh">Refresh</button></div>
+    <p id="list-status" role="status"></p>
+    <div id="posts"></div>
+    <button class="community-action community-more" type="button" id="more" hidden>Load older posts</button>
+  </section>
+  <dialog id="report">
+    <form id="report-form">
+      <h2>Report this post</h2>
+      <p>Your report is private.</p>
+      <label for="reason">Reason</label>
+      <select id="reason" required>
+        <option value="harassment">Harassment</option>
+        <option value="privacy">Personal information</option>
+        <option value="unsafe">Dangerous request or threat</option>
+        <option value="spam">Spam</option>
+        <option value="other">Other</option>
+      </select>
+      <p id="report-status" role="status"></p>
+      <button class="button" type="submit">Send report</button>
+      <button class="community-action" type="button" id="cancel-report">Cancel</button>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>
