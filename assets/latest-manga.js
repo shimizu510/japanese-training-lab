@@ -2,6 +2,8 @@
   'use strict';
   var root = document.querySelector('[data-latest-manga]');
   if (!root) return;
+  var chinese = false;
+  try { chinese = localStorage.getItem('dramap.studyLanguage') === 'zh-CN'; } catch (_) {}
   var isReader = root.hasAttribute('data-manga-reader');
   var storyId = new URLSearchParams(location.search).get('story');
   var summary = root.querySelector('[data-latest-manga-summary]');
@@ -26,8 +28,8 @@
       var title = root.querySelector('[data-latest-manga-title]');
       function setLanguage(language) {
         var japanese = language === 'ja';
-        title.textContent = japanese && manga.titleJa ? manga.titleJa : manga.title;
-        summary.textContent = japanese && manga.summaryJa ? manga.summaryJa : manga.summary;
+        title.textContent = chinese && manga.titleZh ? manga.titleZh : japanese && manga.titleJa ? manga.titleJa : manga.title;
+        summary.textContent = chinese && manga.summaryZh ? manga.summaryZh : japanese && manga.summaryJa ? manga.summaryJa : manga.summary;
         image.src = manga.images[language];
         image.alt = (japanese ? '日本語版：' : 'English edition: ') + title.textContent;
         image.hidden = false;
@@ -47,7 +49,7 @@
       buttons.forEach(function (button) {
         button.addEventListener('click', function () { setLanguage(button.dataset.latestMangaLanguage); });
       });
-      setLanguage(isReader ? 'ja' : 'en');
+      setLanguage(isReader || chinese ? 'ja' : 'en');
       root.hidden = false;
       root.style.removeProperty('display');
     })

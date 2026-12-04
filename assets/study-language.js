@@ -392,12 +392,123 @@
   "YOUR PROGRESS": "学习进度",
   "READING IN CONTEXT": "语境阅读",
   "CULTURE IN CONTEXT": "文化背景",
-  "Continue in DraMap": "在 DraMap 中继续学习"
+  "Continue in DraMap": "在 DraMap 中继续学习",
+  "Learn in app": "在应用中学习",
+  "ALL COURSES": "全部课程",
+  "JAPANESE WITH YUJI": "跟 YUJI 学日语",
+  "TODAY’S ONE NEXT STEP": "今天的下一步",
+  "TODAY COMPLETE · TALK WITH YUJI": "今日练习已完成 · 与 YUJI 交流",
+  "Use your Japanese in a real conversation.": "在真实对话中用上学过的日语。",
+  "Learn here. Talk with Yuji.": "先在这里学习，再和 YUJI 交流。",
+  "LEARN JAPANESE FROM JAPAN": "跟在日本的老师学日语",
+  "Free lessons · Real Japanese on TikTok": "免费课程 · 在 TikTok 练习地道日语",
+  "Find my level": "测一测我的水平",
+  "The Doll in the Box": "盒子里的人偶",
+  "YUJI visits a temple to see a mermaid mummy. Then its shadow moves.": "YUJI 去寺院看人鱼木乃伊，没想到它的影子动了起来。",
+  "Live more of your life in Japanese": "在日常生活中多用日语",
+  "Turn Japanese from something you study into something you use.": "把学到的日语用到生活中。",
+  "＋ Add another lesson": "＋再添加一门课",
+  "Plan this day.": "安排这一天的学习",
+  "Add as many lessons as you need. The first lesson appears on the week card.": "可以添加多门课。第一门会显示在周计划卡片上。",
+  "What future do you want in Japanese?": "你希望用日语做什么？",
+  "First, choose your goal": "先选择你的学习目标",
+  "Understand manga & anime": "读懂漫画和动画",
+  "Work and do business in Japan": "在日本工作与经商",
+  "Another goal": "其他目标",
+  "GOAL": "学习目标",
+  "LEVEL CHECK": "水平测试",
+  "YOUR STARTING PLAN": "你的入门学习计划",
+  "Basic words and early grammar": "基础词汇与入门语法",
+  "Everyday beginner Japanese": "初级日常日语",
+  "Longer sentences and conversations": "较长的句子与对话",
+  "Natural everyday expression": "自然的日常表达",
+  "Work and news Japanese": "职场与新闻日语",
+  "Advanced and nuanced Japanese": "高级日语与细微表达",
+  "DraMap placement test": "DraMap 日语水平测试",
+  "Now check what you can recognize.": "现在来测测你已经掌握的内容。",
+  "Which character is 'a'?": "哪个假名读作 a？",
+  "What does this mean?": "这是什么意思？",
+  "What does this kanji mean?": "这个汉字是什么意思？",
+  "What does this word mean?": "这个单词是什么意思？",
+  "Choose the best expression": "请选择最合适的表达",
+  "father": "父亲",
+  "teacher": "老师",
+  "school": "学校",
+  "friend": "朋友",
+  "mountain": "山",
+  "river": "河流",
+  "book": "书",
+  "person": "人",
+  "preparation": "准备",
+  "promise": "约定",
+  "explanation": "说明",
+  "experience": "经验",
+  "maintenance": "维持",
+  "release": "释放",
+  "criticism": "批评",
+  "movement": "移动",
+  "disturbance": "骚动",
+  "silence": "沉默",
+  "agreement": "协议",
+  "custom": "习俗",
+  "Mon": "周一",
+  "Tue": "周二",
+  "Wed": "周三",
+  "Thu": "周四",
+  "Fri": "周五",
+  "Sat": "周六",
+  "Sun": "周日",
+  "MON": "周一",
+  "TUE": "周二",
+  "WED": "周三",
+  "THU": "周四",
+  "FRI": "周五",
+  "SAT": "周六",
+  "SUN": "周日",
+  "Monday": "星期一",
+  "Tuesday": "星期二",
+  "Wednesday": "星期三",
+  "Thursday": "星期四",
+  "Friday": "星期五",
+  "Saturday": "星期六",
+  "Sunday": "星期日",
+  "Choose a starting point": "选择起始级别",
+  "Where should the check begin?": "你想从哪个级别开始测试？",
+  "Choose the closest level. If it feels too hard, the check automatically moves down.": "选择最接近你当前水平的级别。如果题目太难，测试会自动降低难度。",
+  "RECOMMENDED START": "推荐起点",
+  "correct": "答对",
+  "5-day plan": "五天学习计划",
+  "created for this level": "已按此级别制定",
+  "Saved": "已保存",
+  "on this device": "在此设备上",
+  "Review and edit my week": "查看并编辑本周计划",
+  "Change each day, time or lesson": "调整日期、时间或课程",
+  "Start my first session": "开始第一次练习",
+  "Open this plan in DraMap": "在 DraMap 中打开计划",
+  "Level, goal and weekly plan included": "包含级别、目标和周计划",
+  "Build reliable beginner sentence processing with N5 grammar and reading.": "通过 N5 语法与阅读练习，打好理解基础句子的能力。",
+  "Strengthen connected sentences and elementary reading speed.": "练习理解连贯的句子，提高初级阅读速度。",
+  "Bridge into intermediate Japanese with faster grammar recognition.": "提高识别语法的速度，过渡到中级日语。",
+  "Train upper-intermediate accuracy and detailed reading.": "提高中高级日语的准确性，练习精读。",
+  "Practice advanced vocabulary and nuanced sentence comprehension.": "练习高级词汇，理解句子中的细微差别。",
+  "This manga could not be loaded.": "漫画加载失败。",
+  "＋ TAP TO ADD A LESSON": "＋点此添加课程",
+  "Understand manga and anime in Japanese": "读懂日语漫画，看懂日语动画"
 }));
   const key = "dramap.studyLanguage";
   const button = document.getElementById("study-language");
-  let chinese = false;
-  try { chinese = localStorage.getItem(key) === "zh-CN"; } catch {}
+  function usesChinese() {
+    try { return localStorage.getItem(key) === "zh-CN"; } catch { return false; }
+  }
+  const chinese = usesChinese();
+  function restoreLanguage() {
+    if (usesChinese() !== chinese) location.reload();
+    else if (chinese) localize(document.body);
+  }
+  window.addEventListener("pageshow", restoreLanguage);
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) restoreLanguage();
+  });
   if (button) {
     button.setAttribute("aria-pressed", String(chinese));
     const label = button.querySelector("span");
@@ -439,6 +550,35 @@
     if (match) return `DraMap ${match[2]} 语法与阅读课程收录的全部 ${match[1]} 个句型。`;
     match = normalized.match(/^JLPT (N[1-5]) Grammar Practice – ([\d,]+) Patterns \| Japanese Training Lab$/);
     if (match) return `JLPT ${match[1]} 语法练习 · ${match[2]} 个句型｜日语学习实验室`;
+    match = normalized.match(/^(\d+) reviews? left today$/);
+    if (match) return `今天还有 ${match[1]} 道复习题`;
+    match = normalized.match(/^(\d+)\/(\d+) active days this week$/);
+    if (match) return `本周已学习 ${match[1]}/${match[2]} 天`;
+    match = normalized.match(/^(\d+)\/(\d+) days · about (\d+) min left(?: · DraMap active days synced)?$/);
+    if (match) return `已学习 ${match[1]}/${match[2]} 天 · 还差约 ${match[3]} 分钟` +
+      (normalized.endsWith("synced") ? " · 已同步 DraMap 学习天数" : "");
+    match = normalized.match(/^(.*\d{1,2}:\d{2} · )(.+)$/);
+    if (match && entries.has(match[2])) return match[1] + entries.get(match[2]);
+    match = normalized.match(/^(\w+) · REPEATS WEEKLY$/);
+    if (match) return `${entries.get(match[1]) || match[1]} · 每周重复`;
+    match = normalized.match(/^Save (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/);
+    if (match) return `保存${entries.get(match[1])}的计划`;
+    match = normalized.match(/^QUESTION (\d+) OF (\d+) · (.+)$/);
+    if (match) return `第 ${match[1]} 题，共 ${match[2]} 题 · ${entries.get(match[3]) || match[3]}`;
+    match = normalized.match(/^Start at (.+)$/);
+    if (match) return `从${entries.get(match[1]) || match[1]}开始`;
+    match = normalized.match(/^The check begins at (.+)\. Correct answers can move up; difficulty moves the check down\. Each question has a 20-second limit\.$/);
+    if (match) return `测试从${entries.get(match[1]) || match[1]}开始。答对后可能提高难度，遇到困难则降低难度。每题限时 20 秒。`;
+    match = normalized.match(/^(\d+)s$/);
+    if (match) return `${match[1]} 秒`;
+    match = normalized.match(/^(.*?\d{1,2}:\d{2}) · (.+)$/);
+    if (match && entries.has(match[2])) return `${match[1]} · ${entries.get(match[2])}`;
+    match = normalized.match(/^(.+) · REPEATS WEEKLY$/);
+    if (match && entries.has(match[1])) return `${entries.get(match[1])} · 每周重复`;
+    match = normalized.match(/^Save (.+)$/);
+    if (match && entries.has(match[1])) return `保存${entries.get(match[1])}的计划`;
+    match = normalized.match(/^(\d+)-minute plan$/);
+    if (match) return `${match[1]} 分钟学习计划`;
     return value;
   }
   function localize(node) {
@@ -446,7 +586,10 @@
     if (!element || element.closest(excluded)) return;
     if (node.nodeType === Node.TEXT_NODE) {
       const translated = translate(node.data);
-      if (translated !== node.data) node.data = translated;
+      if (translated !== node.data) {
+        if (element.tagName === "OPTION" && !element.hasAttribute("value")) element.value = element.value;
+        node.data = translated;
+      }
       return;
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
