@@ -530,6 +530,7 @@
   const excluded = "script, style, noscript, canvas, svg, textarea, [contenteditable], [data-study-language], #study-language, #basic-study-language";
   function translate(value) {
     const normalized = value.trim().replace(/\s+/g, " ");
+    if (/^(?:[+＋]\s*)?tap to add a lesson$/i.test(normalized)) return "＋点此添加课程";
     const exact = entries.get(normalized);
     if (exact) return value.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, before, after) => before + exact + after);
     let match = normalized.match(/^(\d+:\d{2}) of (\d+) min$/);
