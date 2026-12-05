@@ -68,7 +68,7 @@
         .word-controls { top:49px; }
       }
     </style>
-  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261204zh2"></script></head>
+  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261205ko4"></script></head>
   <body>
     <header class="site-header">
       <a class="brand" href="../../" aria-label="Japanese Training Lab home">
@@ -147,19 +147,32 @@
       window.history.replaceState(null, "", lessonUrl);
 
       var wordItems=[], currentWord=null, wordIndex=0, wordTimer, selectedCategory="all";
-      var chinese=false, chineseMeanings={};
-      try { chinese=localStorage.getItem("dramap.studyLanguage")==="zh-CN"; } catch {}
-      var languageButton=document.getElementById("basic-study-language");
-      languageButton.setAttribute("aria-pressed",String(chinese));
-      if(chinese){languageButton.textContent="English";languageButton.lang="en";}
-      languageButton.addEventListener("click",function(){
-        try {
-          localStorage.setItem("dramap.studyLanguage",chinese?"en":"zh-CN");
-          window.location.reload();
-        } catch (_) {
-          window.alert(chinese?"当前浏览器无法保存语言设置。":"This browser could not save the language setting.");
-        }
-      });
+      var studyLanguage="en", translatedMeanings={};
+      try { studyLanguage=localStorage.getItem("dramap.studyLanguage"); } catch {}
+      var chinese=studyLanguage==="zh-CN", korean=studyLanguage==="ko-KR";
+      if(korean){
+        document.querySelector("#chart-title").textContent="기초 어휘 목록";
+        document.getElementById("today-title").textContent="일본어 기초 어휘 345개 익히기";
+        var search=document.querySelector(".word-search");
+        search.placeholder="일본어, 로마자, 한국어 뜻으로 검색";
+        search.setAttribute("aria-label","기초 어휘 검색");
+        var speakMeaning=document.createElement("button");
+        speakMeaning.type="button";
+        speakMeaning.className="chart-open";
+        speakMeaning.textContent="한국어 뜻 듣기";
+        document.querySelector("[data-focus-meaning]").after(speakMeaning);
+        speakMeaning.addEventListener("click",function(){
+          var synthesis=window.speechSynthesis;
+          var text=currentWord&&translatedMeanings[currentWord.id.replace(/^basic:/,"")];
+          if(!text||!synthesis||typeof SpeechSynthesisUtterance==="undefined")return;
+          var voice=synthesis.getVoices().find(function(candidate){return /^ko(?:[-_]|$)/i.test(candidate.lang);});
+          if(!voice)return;
+          var utterance=new SpeechSynthesisUtterance(text);
+          utterance.lang="ko-KR";
+          utterance.voice=voice;
+          synthesis.speak(utterance);
+        });
+      }
       if(chinese){
         document.querySelector(".chart-open[aria-controls]").textContent="单词表";
         document.querySelector(".learning-home").textContent="← 返回学习首页";
@@ -169,10 +182,11 @@
         title.textContent="掌握 345 个日语基础词汇";
         title.lang="zh-CN";
       }
-      function meaning(item){return chineseMeanings[item.id.replace(/^basic:/,"")]||item.english;}
+      function meaning(item){return translatedMeanings[item.id.replace(/^basic:/,"")]||item.english;}
       var categoryOrder=["people","animals","food","things","nature","daily","places","time","actions","descriptions","language"];
       var categoryNames={people:"People",animals:"Animals",food:"Food & Drinks",things:"Things",nature:"Nature",daily:"Daily Life",places:"Places",time:"Time",actions:"Actions",descriptions:"Descriptions",language:"Language"};
       if(chinese)categoryNames={"people":"人物与家庭","animals":"动物","food":"饮食","things":"日常物品","nature":"自然与天气","daily":"日常生活","places":"地点","time":"时间与日期","actions":"动作","descriptions":"描述","language":"日常用语"};
+      if(korean)categoryNames={people:"사람과 가족",animals:"동물",food:"음식과 음료",things:"물건",nature:"자연과 날씨",daily:"일상생활",places:"장소",time:"시간과 날짜",actions:"동작",descriptions:"상태와 묘사",language:"일상 표현"};
       function escapeHtml(value){var el=document.createElement("span");el.textContent=value||"";return el.innerHTML;}
       function imageUrl(item){return "assets/images/"+encodeURIComponent(item.imageResource)+".png";}
       function categoryName(value){return categoryNames[value]||value||"Other";}
@@ -209,7 +223,7 @@
       function renderWordGrid(){
         var query=document.querySelector(".word-search").value.trim().toLocaleLowerCase();
         var filtered=wordsForCategory(selectedCategory).filter(function(item){return !query||[item.japanese,item.reading,item.romaji,item.english,meaning(item)].join(" ").toLocaleLowerCase().includes(query);});
-        document.querySelector("[data-result-count]").textContent=chinese?filtered.length+" 个单词":filtered.length+(filtered.length===1?" word":" words");
+        document.querySelector("[data-result-count]").textContent=korean?filtered.length+"개":chinese?filtered.length+" 个单词":filtered.length+(filtered.length===1?" word":" words");
         document.querySelector("[data-word-grid]").innerHTML=filtered.length?filtered.map(function(item){return '<button type="button" data-word-id="'+escapeHtml(item.id)+'" class="'+(currentWord&&currentWord.id===item.id?"active":"")+'"><img loading="lazy" src="'+imageUrl(item)+'" alt=""><strong>'+escapeHtml(item.japanese)+'</strong><span class="card-romaji">'+escapeHtml(item.romaji)+'</span><span class="card-meaning">'+escapeHtml(meaning(item))+'</span><span class="card-category">'+escapeHtml(categoryName(item.category))+'</span></button>';}).join(""):(chinese?'<p class="empty-results">没有找到匹配的单词。</p>':'<p class="empty-results">No words match this search.</p>');
       }
       function setCategory(category){
@@ -220,13 +234,13 @@
         var pool=wordsForCategory(category),next=pool.includes(currentWord)?currentWord:pool[0];
         if(next)selectWord(next.id,true);
       }
-      var translations=chinese?fetch("StreamingAssets/Content/basic_words_zh_hans.json").then(function(response){
+      var translations=(chinese||korean)?fetch("StreamingAssets/Content/"+(korean?"basic_words_ko.json?v=1":"basic_words_zh_hans.json")).then(function(response){
         return response.ok?response.json():{};
       }).catch(function(){return {};}):Promise.resolve({});
       var catalogRequest=fetch("StreamingAssets/Content/basic_words.json?v=20261017130000").then(function(response){if(!response.ok)throw new Error("Basic Words content could not be loaded.");return response.json();});
       Promise.all([catalogRequest,translations]).then(function(results){
         var catalog=results[0];
-        chineseMeanings=results[1];
+        translatedMeanings=results[1];
         wordItems=catalog.items||[];
         var select=document.querySelector("#category-select");
         categoryOrder.forEach(function(category){var count=wordsForCategory(category).length;select.insertAdjacentHTML("beforeend",'<option value="'+category+'">'+categoryName(category)+' · '+count+'</option>');});

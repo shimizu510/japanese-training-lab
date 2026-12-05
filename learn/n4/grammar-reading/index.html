@@ -70,7 +70,7 @@
     </style>
     <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1">
     <script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script>
-  <script defer src="/japanese-training-lab/assets/study-language.js?v=20261204zh2"></script></head>
+  <script defer src="/japanese-training-lab/assets/study-language.js?v=20261205ko4"></script></head>
   <body>
     <header class="site-header">
       <a class="brand" href="../../../" aria-label="Japanese Training Lab home">
@@ -165,26 +165,70 @@
         document.querySelector("[data-pattern-number]").textContent="PATTERN "+number+" / "+grammarItems.length;
         document.querySelector("[data-pattern]").textContent=item.pattern;
         document.querySelector("[data-pattern-label]").textContent="N4 GRAMMAR";
-        document.querySelector("[data-pattern-title]").textContent=item.titleEN;
+        document.querySelector("[data-pattern-title]").textContent=studyText(item.titleEN,item,"title");
         document.querySelector("[data-pattern-symbol]").textContent=patternSymbol(item);
-        document.querySelector("[data-pattern-explanation]").textContent=item.explanationEN;
+        document.querySelector("[data-pattern-explanation]").textContent=studyText(item.explanationEN,item,"explanation");
         document.querySelector("[data-sample-japanese]").textContent=item.sampleJapanese;
-        document.querySelector("[data-sample-english]").textContent=item.sampleEnglish;
+        document.querySelector("[data-sample-english]").textContent=studyText(item.sampleEnglish,item,"example");
         document.querySelector("[data-guide-pattern]").textContent=item.pattern;
-        document.querySelector("[data-guide-title]").textContent=item.titleEN;
+        document.querySelector("[data-guide-title]").textContent=studyText(item.titleEN,item,"title");
         document.querySelector("#pattern-select").value=item.sourceID;
         document.querySelectorAll("[data-grammar-id]").forEach(function(button){button.classList.toggle("active",button.dataset.grammarId===item.sourceID);});
         if(manual)window.clearInterval(grammarTimer);
       }
       function renderGrammarGrid(){
         var query=document.querySelector(".grammar-search").value.trim().toLocaleLowerCase();
-        var filtered=grammarItems.filter(function(item){return !query||[item.pattern,item.titleEN,item.explanationEN,item.sampleJapanese,item.sampleEnglish].join(" ").toLocaleLowerCase().includes(query);});
+        var filtered=grammarItems.filter(function(item){return !query||[item.pattern,studyText(item.titleEN,item,"title"),studyText(item.explanationEN,item,"explanation"),item.sampleJapanese,studyText(item.sampleEnglish,item,"example")].join(" ").toLocaleLowerCase().includes(query);});
         document.querySelector("[data-result-count]").textContent=filtered.length+(filtered.length===1?" pattern":" patterns");
-        document.querySelector("[data-grammar-grid]").innerHTML=filtered.length?filtered.map(function(item){var position=grammarItems.indexOf(item);return '<button type="button" data-grammar-id="'+escapeHtml(item.sourceID)+'" data-grammar-index="'+position+'" class="'+(position===grammarIndex?'active':'')+'"><small>PATTERN '+String(position+1).padStart(2,'0')+'</small><strong>'+escapeHtml(item.pattern)+'</strong><span class="grammar-title">'+escapeHtml(item.titleEN)+'</span><span class="grammar-example">'+escapeHtml(item.sampleJapanese)+'<br>'+escapeHtml(item.sampleEnglish)+'</span></button>';}).join(""):'<p class="empty-results">No grammar patterns match this search.</p>';
+        document.querySelector("[data-grammar-grid]").innerHTML=filtered.length?filtered.map(function(item){var position=grammarItems.indexOf(item);return '<button type="button" data-grammar-id="'+escapeHtml(item.sourceID)+'" data-grammar-index="'+position+'" class="'+(position===grammarIndex?'active':'')+'"><small>PATTERN '+String(position+1).padStart(2,'0')+'</small><strong>'+escapeHtml(item.pattern)+'</strong><span class="grammar-title">'+escapeHtml(studyText(item.titleEN,item,"title"))+'</span><span class="grammar-example">'+escapeHtml(item.sampleJapanese)+'<br>'+escapeHtml(studyText(item.sampleEnglish,item,"example"))+'</span></button>';}).join(""):'<p class="empty-results">No grammar patterns match this search.</p>';
       }
-      fetch("StreamingAssets/Content/n4_grammar_reading.json?v=2026101904").then(function(response){if(!response.ok)throw new Error("N4 grammar content could not be loaded.");return response.json();}).then(function(catalog){
+      var chinese=false,korean=false,translations={};
+      try {
+        var studyLanguage=localStorage.getItem("dramap.studyLanguage");
+        chinese=studyLanguage==="zh-CN";
+        korean=studyLanguage==="ko-KR";
+      } catch {}
+      if(chinese){
+        var heading=document.getElementById("today-title");
+        heading.textContent="通过例句掌握 N4 文法";
+        heading.lang="zh-CN";
+      }
+      if(korean){
+        document.getElementById("today-title").textContent="예문으로 익히는 N4 문법";
+        document.querySelector(".encouragement").textContent="문형 하나씩, 뜻과 구조를 문맥 속에서 익혀요.";
+        document.querySelector(".grammar-search").placeholder="문형, 예문 또는 한국어 설명 검색";
+        var narration=document.createElement("button");
+        narration.type="button";
+        narration.className="chart-open";
+        narration.textContent="한국어 설명 듣기";
+        document.querySelector("[data-pattern-explanation]").after(narration);
+        narration.addEventListener("click",function(){
+          var item=grammarItems[grammarIndex];
+          var text=item&&translations[item.sourceID]?.explanation;
+          var synthesis=window.speechSynthesis;
+          if(!text||!synthesis||typeof SpeechSynthesisUtterance==="undefined")return;
+          var voice=synthesis.getVoices().find(function(candidate){return /^ko(?:[-_]|$)/i.test(candidate.lang);});
+          if(!voice)return;
+          window.clearInterval(grammarTimer);
+          var utterance=new SpeechSynthesisUtterance(text);
+          utterance.lang="ko-KR";
+          utterance.voice=voice;
+          synthesis.speak(utterance);
+        });
+      }
+      function studyText(english,item,field){
+        if(korean) return translations[item.sourceID]?.[field]||english;
+        return Object.hasOwn(translations,english)?translations[english]:english;
+      }
+      var translationRequest=(chinese||korean)?fetch("StreamingAssets/Content/"+
+        (korean?"n4_grammar_reading_ko.json?v=1":"n4_grammar_reading_zh_hans.json"))
+        .then(function(response){return response.ok?response.json():{};}).catch(function(){return {};}):Promise.resolve({});
+      var catalogRequest=fetch("StreamingAssets/Content/n4_grammar_reading.json?v=2026101904").then(function(response){if(!response.ok)throw new Error("N4 grammar content could not be loaded.");return response.json();});
+      Promise.all([catalogRequest,translationRequest]).then(function(results){
+        var catalog=results[0];
+        translations=results[1]||{};
         grammarItems=catalog.grammar||[];
-        document.querySelector("#pattern-select").innerHTML=grammarItems.map(function(item,index){return '<option value="'+escapeHtml(item.sourceID)+'">'+String(index+1).padStart(2,'0')+' · '+escapeHtml(item.pattern)+' · '+escapeHtml(item.titleEN)+'</option>';}).join("");
+        document.querySelector("#pattern-select").innerHTML=grammarItems.map(function(item,index){return '<option value="'+escapeHtml(item.sourceID)+'">'+String(index+1).padStart(2,'0')+' · '+escapeHtml(item.pattern)+' · '+escapeHtml(studyText(item.titleEN,item,"title"))+'</option>';}).join("");
         renderGrammarGrid();selectPattern(0,false);
         grammarTimer=window.setInterval(function(){selectPattern(grammarIndex+1,false);},9000);
       }).catch(function(error){document.querySelector("[data-grammar-grid]").innerHTML='<p class="empty-results">'+escapeHtml(error.message)+'</p>';});
@@ -194,7 +238,7 @@
       document.querySelector(".grammar-search").addEventListener("input",renderGrammarGrid);
       var guideDialog=document.querySelector("#grammar-guide");
       function openGuide(){renderGrammarGrid();guideDialog.showModal();}
-      document.querySelector(".chart-open").addEventListener("click",openGuide);
+      document.querySelector('[aria-controls="grammar-guide"]').addEventListener("click",openGuide);
       document.querySelector("[data-pattern-open]").addEventListener("click",openGuide);
       document.querySelector(".chart-close").addEventListener("click",function(){guideDialog.close();});
       guideDialog.addEventListener("click",function(event){if(event.target===guideDialog)guideDialog.close();var button=event.target.closest("[data-grammar-index]");if(button){selectPattern(Number(button.dataset.grammarIndex),true);guideDialog.close();}});

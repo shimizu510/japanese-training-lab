@@ -68,7 +68,7 @@
         .word-controls { top:49px; }
       }
     </style>
-  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261204zh2"></script></head>
+  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261205ko4"></script></head>
   <body>
     <header class="site-header">
       <a class="brand" href="../../../" aria-label="Japanese Training Lab home">
@@ -146,8 +146,43 @@
       window.history.replaceState(null, "", lessonUrl);
 
       var wordItems=[], currentWord=null, wordIndex=0, wordTimer, selectedCategory="all";
+      var chinese=false,korean=false,localizedMeanings={};
+      try {
+        var studyLanguage=localStorage.getItem("dramap.studyLanguage");
+        chinese=studyLanguage==="zh-CN";
+        korean=studyLanguage==="ko-KR";
+      } catch {}
+      if(chinese){
+        var title=document.getElementById("today-title");
+        title.textContent="练习 N4 日语词汇";
+        title.lang="zh-CN";
+      }
+      if(korean){
+        document.getElementById("today-title").textContent="N4 일본어 어휘 익히기";
+        document.querySelector('[aria-controls="word-chart"]').textContent="N4 어휘 목록";
+        document.querySelector(".word-search").placeholder="일본어, 로마자, 한국어 뜻으로 검색";
+        var speaker=document.createElement("button");
+        speaker.type="button";
+        speaker.className="chart-open";
+        speaker.textContent="한국어 뜻 듣기";
+        document.querySelector("[data-focus-meaning]").after(speaker);
+        speaker.addEventListener("click",function(){
+          var synthesis=window.speechSynthesis;
+          var text=currentWord&&localizedMeanings[currentWord.id.replace(/^n4:/,"")];
+          if(!synthesis||!text||typeof SpeechSynthesisUtterance==="undefined")return;
+          var voice=synthesis.getVoices().find(function(candidate){return /^ko(?:[-_]|$)/i.test(candidate.lang);});
+          if(!voice)return;
+          window.clearInterval(wordTimer);
+          var utterance=new SpeechSynthesisUtterance(text);
+          utterance.lang="ko-KR";
+          utterance.voice=voice;
+          synthesis.speak(utterance);
+        });
+      }
+      function meaning(item){return localizedMeanings[item.id.replace(/^n4:/,"")]||item.english;}
       var categoryOrder=["verbs","daily","abstract","adjectives","adverbs","compounds","school","transport","nature","health","work","synonyms","conversation"];
       var categoryNames={verbs:"Verbs",daily:"Daily Life",abstract:"Abstract",adjectives:"Adjectives",adverbs:"Adverbs",compounds:"Compounds",school:"School",transport:"Transport",nature:"Nature",health:"Health",work:"Work",synonyms:"Synonyms",conversation:"Conversation"};
+      if(korean) categoryNames={verbs:"동사",daily:"일상생활",abstract:"추상 표현",adjectives:"형용사",adverbs:"부사",compounds:"합성어",school:"학교",transport:"교통",nature:"자연",health:"건강",work:"일",synonyms:"유의어",conversation:"회화"};
       function escapeHtml(value){var el=document.createElement("span");el.textContent=value||"";return el.innerHTML;}
       function imageUrl(item){if(item.imageResource)return "assets/images/"+encodeURIComponent(item.imageResource)+".png";var emoji=item.emoji||"語";return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#fff7e8"/><text x="48" y="63" text-anchor="middle" font-size="48">'+emoji+'</text></svg>');}
       function categoryName(value){return categoryNames[value]||value||"Other";}
@@ -158,16 +193,16 @@
         currentWord=item;
         var src=imageUrl(item),label=categoryName(item.category);
         document.querySelectorAll("[data-focus-japanese]").forEach(function(el){el.childNodes[0].nodeValue=item.japanese;});
-        document.querySelector("[data-focus-meaning]").textContent=item.english;
+        document.querySelector("[data-focus-meaning]").textContent=meaning(item);
         document.querySelector("[data-focus-romaji]").textContent=item.romaji;
         document.querySelector("[data-focus-reading]").textContent=item.reading;
         document.querySelector("[data-focus-category]").textContent=label;
-        document.querySelector("[data-focus-summary]").textContent=item.romaji+" · "+item.english;
+        document.querySelector("[data-focus-summary]").textContent=item.romaji+" · "+meaning(item);
         document.querySelector("[data-focus-image]").src=src;
         document.querySelector("[data-detail-image]").src=src;
         document.querySelector("[data-detail-image]").alt="Illustration for "+item.japanese;
         document.querySelector("[data-chart-word]").textContent=item.japanese;
-        document.querySelector("[data-chart-reading]").textContent=item.romaji+" · "+item.english;
+        document.querySelector("[data-chart-reading]").textContent=item.romaji+" · "+meaning(item);
         document.querySelectorAll("[data-word-id]").forEach(function(button){button.classList.toggle("active",button.dataset.wordId===id);});
         renderQuickWords(item.category,id);
         if(manual)window.clearInterval(wordTimer);
@@ -183,9 +218,9 @@
       }
       function renderWordGrid(){
         var query=document.querySelector(".word-search").value.trim().toLocaleLowerCase();
-        var filtered=wordsForCategory(selectedCategory).filter(function(item){return !query||[item.japanese,item.reading,item.romaji,item.english].join(" ").toLocaleLowerCase().includes(query);});
+        var filtered=wordsForCategory(selectedCategory).filter(function(item){return !query||[item.japanese,item.reading,item.romaji,meaning(item)].join(" ").toLocaleLowerCase().includes(query);});
         document.querySelector("[data-result-count]").textContent=filtered.length+(filtered.length===1?" word":" words");
-        document.querySelector("[data-word-grid]").innerHTML=filtered.length?filtered.map(function(item){return '<button type="button" data-word-id="'+escapeHtml(item.id)+'" class="'+(currentWord&&currentWord.id===item.id?"active":"")+'"><img loading="lazy" src="'+imageUrl(item)+'" alt=""><strong>'+escapeHtml(item.japanese)+'</strong><span class="card-romaji">'+escapeHtml(item.romaji)+'</span><span class="card-meaning">'+escapeHtml(item.english)+'</span><span class="card-category">'+escapeHtml(categoryName(item.category))+'</span></button>';}).join(""):'<p class="empty-results">No words match this search.</p>';
+        document.querySelector("[data-word-grid]").innerHTML=filtered.length?filtered.map(function(item){return '<button type="button" data-word-id="'+escapeHtml(item.id)+'" class="'+(currentWord&&currentWord.id===item.id?"active":"")+'"><img loading="lazy" src="'+imageUrl(item)+'" alt=""><strong>'+escapeHtml(item.japanese)+'</strong><span class="card-romaji">'+escapeHtml(item.romaji)+'</span><span class="card-meaning">'+escapeHtml(meaning(item))+'</span><span class="card-category">'+escapeHtml(categoryName(item.category))+'</span></button>';}).join(""):'<p class="empty-results">No words match this search.</p>';
       }
       function setCategory(category){
         selectedCategory=category;
@@ -195,7 +230,13 @@
         var pool=wordsForCategory(category),next=pool.includes(currentWord)?currentWord:pool[0];
         if(next)selectWord(next.id,true);
       }
-      fetch("StreamingAssets/Content/n4_vocabulary.json?v=20261018100000").then(function(response){if(!response.ok)throw new Error("N4 Vocabulary content could not be loaded.");return response.json();}).then(function(catalog){
+      var translations=(chinese||korean)?fetch("StreamingAssets/Content/"+
+        (korean?"n4_vocabulary_ko.json?v=2":"n4_vocabulary_zh_hans.json"))
+        .then(function(response){return response.ok?response.json():{};}).catch(function(){return {};}):Promise.resolve({});
+      var catalogRequest=fetch("StreamingAssets/Content/n4_vocabulary.json?v=20261018100000").then(function(response){if(!response.ok)throw new Error("N4 Vocabulary content could not be loaded.");return response.json();});
+      Promise.all([catalogRequest,translations]).then(function(results){
+        var catalog=results[0];
+        localizedMeanings=results[1]||{};
         wordItems=catalog.items||[];
         var select=document.querySelector("#category-select");
         categoryOrder.forEach(function(category){var count=wordsForCategory(category).length;select.insertAdjacentHTML("beforeend",'<option value="'+category+'">'+categoryName(category)+' · '+count+'</option>');});
@@ -207,7 +248,7 @@
       document.querySelector("#category-select").addEventListener("change",function(event){setCategory(event.target.value);});
       document.querySelector(".word-search").addEventListener("input",renderWordGrid);
       var chartDialog=document.querySelector("#word-chart");
-      document.querySelector(".chart-open").addEventListener("click",function(){renderWordGrid();chartDialog.showModal();});
+      document.querySelector('[aria-controls="word-chart"]').addEventListener("click",function(){renderWordGrid();chartDialog.showModal();});
       document.querySelector(".chart-close").addEventListener("click",function(){chartDialog.close();});
       chartDialog.addEventListener("click",function(event){if(event.target===chartDialog)chartDialog.close();});
 

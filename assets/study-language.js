@@ -495,44 +495,179 @@
   "＋ TAP TO ADD A LESSON": "＋点此添加课程",
   "Understand manga and anime in Japanese": "读懂日语漫画，看懂日语动画"
 }));
+  const koreanEntries = new Map(Object.entries({
+    "Japanese Training Lab":"일본어 학습 연구소","Japanese training designed in Japan":"일본에서 만든 일본어 학습",
+    "BY YUJI @ JAPAN":"일본의 YUJI 제작","Assessment":"레벨 체크","Courses":"강좌","All courses":"전체 강좌",
+    "Method":"학습 방법","Community":"학습 커뮤니티","Learn in the app":"앱에서 학습","Learn in App":"앱에서 학습",
+    "Start in app":"앱에서 시작","Continue in the app":"앱에서 계속","START LEARNING":"일본어 학습 시작",
+    "Learn here. Talk with Yuji.":"여기서 배우고, 유우지와 이야기해 보세요.",
+    "LEARN JAPANESE FROM JAPAN":"일본에서 전하는 일본어 학습",
+    "Free lessons · Real Japanese on TikTok":"무료 강좌 · TikTok에서 만나는 생생한 일본어",
+    "Find my level":"내 레벨 확인하기","Find my level · 3 min":"3분 만에 내 레벨 확인하기",
+    "NEW MANGA · JAPANESE READING":"새 만화 · 일본어 독해",
+    "The Doll in the Box":"상자 속 인형",
+    "YUJI visits a temple to see a mermaid mummy. Then its shadow moves.":"유우지는 인어 미라를 보러 절에 갔어요. 그때 미라의 그림자가 움직였어요.",
+    "Open the latest Japanese learning manga":"최신 일본어 학습 만화 열기","Read this manga →":"이 만화 읽기 →",
+    "Find my starting point":"나에게 맞는 시작점 찾기","Find my starting level":"시작 레벨 찾기","Choose a skill":"학습 내용 선택",
+    "What do you want to practice?":"무엇을 연습할까요?","Characters":"문자","Words":"단어","Vocabulary":"어휘","Kanji":"한자",
+    "Grammar":"문법","Reading":"독해","Grammar & Reading":"문법·독해","Grammar &\nReading":"문법·독해","Manga":"만화",
+    "Choose a level":"레벨 선택","Foundation to JLPT N1":"기초부터 JLPT N1까지","Foundation":"기초","Hiragana":"히라가나",
+    "Katakana":"가타카나","Basic Words":"기초 어휘","Basic Vocabulary":"기초 어휘","Foundation Grammar & Reading":"기초 문법·독해",
+    "Word list":"단어 목록","Grammar guide":"문법 가이드","Open course":"강좌 열기","Read the manga":"만화 읽기",
+    "Choose a word category":"단어 분류 선택",
+    "DraMap basic Japanese words learning game":"DraMap 일본어 기초 어휘 연습",
+    "DraMap N5 Japanese vocabulary learning game":"DraMap N5 일본어 어휘 연습",
+    "DraMap N4 Japanese vocabulary learning game":"DraMap N4 일본어 어휘 연습",
+    "DraMap N5 Kanji learning game":"DraMap N5 한자 연습",
+    "DraMap Hiragana learning game":"DraMap 히라가나 연습",
+    "DraMap Katakana learning game":"DraMap 가타카나 연습",
+    "DraMap basic Japanese grammar and reading game":"DraMap 기초 일본어 문법·독해 연습",
+    "All 345 foundational words used by the DraMap Basic Words course.":"DraMap 기초 어휘 과정에서 배우는 단어 345개를 모두 볼 수 있어요.",
+    "GRAMMAR & READING QUEST":"문법·독해 연습","TODAY'S QUEST":"오늘의 학습",
+    "N5 GRAMMAR & READING QUEST":"N5 문법·독해 연습","N5 GRAMMAR":"N5 문법",
+    "N4 GRAMMAR & READING QUEST":"N4 문법·독해 연습","N4 GRAMMAR":"N4 문법",
+    "N4 grammar guide":"N4 문법 가이드",
+    "All 88 grammar patterns used by the DraMap N4 Grammar & Reading course.":"DraMap N4 문법·독해 과정의 문형 88개를 모두 볼 수 있어요.",
+    "N4 Japanese grammar and reading game":"N4 일본어 문법·독해 연습",
+    "DraMap N4 Japanese grammar and reading game":"DraMap N4 일본어 문법·독해 연습",
+    "N4 grammar content could not be loaded.":"N4 문법 자료를 불러오지 못했습니다.",
+    "N5 grammar guide":"N5 문법 가이드",
+    "All 37 grammar patterns used by the DraMap N5 Grammar & Reading course.":"DraMap N5 문법·독해 과정의 문형 37개를 모두 볼 수 있어요.",
+    "Connect vocabulary, kanji and grammar, then apply each pattern in focused reading practice.":"어휘·한자·문법을 연결해 익히고, 독해 연습에서 문형을 활용해 보세요.",
+    "N5 Japanese grammar and reading game":"N5 일본어 문법·독해 연습",
+    "DraMap N5 Japanese grammar and reading game":"DraMap N5 일본어 문법·독해 연습",
+    "N5 grammar content could not be loaded.":"N5 문법 자료를 불러오지 못했습니다.",
+    "Learn each pattern, hear it in context, then build and read the sentence for yourself.":"문형을 익히고 문장 속에서 들어 보세요. 그다음 직접 문장을 만들고 읽어 보세요.",
+    "CHOOSE A PATTERN":"문형 선택","Choose a grammar pattern":"문형 선택",
+    "Move between grammar patterns":"다른 문형 보기","Previous pattern":"이전 문형","Next pattern":"다음 문형",
+    "View in guide":"가이드에서 보기","Read in chunks":"구절 단위로 읽기",
+    "Notice the job of each phrase instead of translating one word at a time.":"단어를 하나씩 옮기기보다 구절마다 어떤 역할을 하는지 살펴보세요.",
+    "Preparing your grammar quest…":"문법 연습을 준비하고 있어요…","GRAMMAR FOCUS":"핵심 문형",
+    "The game uses the same portrait layout as the mobile app.":"모바일 앱과 같은 세로 화면으로 학습합니다.",
+    "HOW IT WORKS":"문형 설명","EXAMPLE IN CONTEXT":"예문","FOUNDATION GRAMMAR":"기초 문법",
+    "Meet the pattern, then retrieve it inside a complete sentence.":"문형을 익힌 뒤 완성된 문장 속에서 떠올려 보세요.",
+    "APP CONTENT GUIDE":"앱 학습 가이드","Basic grammar guide":"기초 문법 가이드",
+    "All 64 sentence patterns used by the DraMap foundation grammar course.":"DraMap 기초 문법 과정의 문형 64개를 모두 볼 수 있어요.",
+    "Close grammar guide":"문법 가이드 닫기","Current focus":"현재 문형",
+    "Search pattern, example or English explanation":"문형, 예문 또는 영어 설명 검색",
+    "Search grammar patterns":"문형 검색","No grammar patterns match this search.":"검색 결과가 없습니다.",
+    "Grammar content could not be loaded.":"문법 자료를 불러오지 못했습니다.",
+    "If you cannot hear the audio, click the game screen once.":"소리가 들리지 않으면 학습 화면을 한 번 눌러 주세요.",
+    "BASIC WORDS QUEST":"기초 어휘 연습","Back to Training Lab":"학습 홈으로","Back to Japanese Training Lab":"일본어 학습 홈으로",
+    "Japanese Training Lab home":"일본어 학습 홈","No words match this search.":"검색 결과가 없습니다.",
+    "Today's 10-minute session":"오늘의 10분 학습","TODAY'S 10-MINUTE SESSION":"오늘의 10분 학습","Finish & save":"마치고 저장",
+    "Start now":"지금 시작","Today's plan":"오늘의 계획","Start today's lesson →":"오늘의 학습 시작 →","Lesson Schedule":"학습 일정",
+    "Study plan":"학습 계획","Study habit":"학습 습관","Study targets":"학습 목표","Edit schedule":"일정 편집","Level check":"레벨 체크",
+    "Choose your goal":"목표 선택","Current goal":"현재 목표","CURRENT GOAL":"현재 목표","Make this my goal":"이 목표로 설정",
+    "Continue where you left off":"이어서 학습","Study on the web":"웹에서 학습","Open lesson on the web":"웹에서 강좌 열기",
+    "No answers recorded":"답안 기록 없음","Start review":"복습 시작","Time to review":"복습할 시간이에요","Review":"복습",
+    "Course checkpoint":"강좌 복습","Practice item":"연습 문제",
+    "Review on web →":"웹에서 복습 →","Review this in DraMap":"DraMap에서 이 문제 복습",
+    "Open in DraMap":"DraMap에서 열기","SPACED REVIEW COACH":"간격 복습",
+    "Nothing is due yet":"지금 복습할 문제가 없어요","READY":"복습 가능",
+    "DO THESE FIRST":"먼저 복습할 문제","Review queue clear":"복습을 모두 마쳤어요",
+    "Keep the habit easy today.":"오늘도 부담 없이 학습을 이어 가세요.",
+    "Start at the top. The shortest overdue memory comes first.":"목록 위에서부터 복습하세요.",
+    "YOUR REVIEW QUEUE IS READY":"복습을 시작할 준비가 됐어요",
+    "Finish one short lesson to start the cycle.":"짧은 강좌를 하나 마치면 복습을 시작할 수 있어요.",
+    "Build your review schedule":"복습 일정 만들기","Start assessment":"레벨 체크 시작",
+    "Save":"저장","Cancel":"취소","Delete":"삭제","Done":"완료","Close":"닫기","Clear":"지우기","Time":"시간",
+    "Choose a lesson":"강좌 선택","Edit lesson":"강좌 편집","Custom goal":"직접 입력한 목표","Save custom goal":"목표 저장",
+    "Monday":"월요일","Tuesday":"화요일","Wednesday":"수요일","Thursday":"목요일","Friday":"금요일","Saturday":"토요일","Sunday":"일요일",
+    "Choose a starting point":"시작 레벨 선택","Where should the check begin?":"어느 레벨부터 확인할까요?","RECOMMENDED START":"추천 시작점",
+    "correct":"정답","Saved":"저장됨","on this device":"이 기기에","This manga could not be loaded.":"만화를 불러오지 못했습니다.",
+    "Trace it":"따라 쓰세요","Write it":"직접 써 보세요","Finished writing":"쓰기를 마쳤어요","Again":"다시","Continue":"계속",
+    "Great work!":"잘했어요!","Nice work!":"잘했어요!","Position":"진행률","What does it mean?":"무슨 뜻일까요?",
+    "Which Japanese word?":"어떤 일본어 단어일까요?","Choose the Japanese word":"해당하는 일본어 단어를 고르세요.",
+    "What does this kanji mean?":"이 한자는 무슨 뜻일까요?","Which kanji?":"해당하는 한자를 고르세요.",
+    "Correct!":"정답이에요!","See the correct answer.":"정답을 확인하세요.","Try again":"다시 시도"
+  }));
   const key = "dramap.studyLanguage";
-  const button = document.getElementById("study-language");
-  function usesChinese() {
-    try { return localStorage.getItem(key) === "zh-CN"; } catch { return false; }
+  function studyLanguage() {
+    try { const value=localStorage.getItem(key); return value === "zh-CN" || value === "ko-KR" ? value : "en"; } catch { return "en"; }
   }
-  const chinese = usesChinese();
+  const language = studyLanguage(), chinese = language === "zh-CN", korean = language === "ko-KR";
+  const activeEntries = korean ? koreanEntries : entries;
   function restoreLanguage() {
-    if (usesChinese() !== chinese) location.reload();
-    else if (chinese) localize(document.body);
+    if (studyLanguage() !== language) location.reload();
+    else if (chinese || korean) localize(document.body);
   }
   window.addEventListener("pageshow", restoreLanguage);
   window.addEventListener("storage", event => {
     if (event.key === key || event.key === null) restoreLanguage();
   });
-  if (button) {
-    button.setAttribute("aria-pressed", String(chinese));
-    const label = button.querySelector("span");
-    if (label) {
-      label.textContent = chinese ? "English" : "中文";
-      label.lang = chinese ? "en" : "zh-CN";
+  function mountLanguagePicker() {
+    const button = document.querySelector("#study-language, #basic-study-language");
+    const host = document.querySelector(".site-header .header-actions") ||
+      document.querySelector(".site-header nav, header");
+    if (!button && !host) return;
+    const picker = document.createElement("select");
+    picker.id = button?.id || "study-language";
+    picker.className = button?.className || "chart-open";
+    picker.setAttribute("aria-label", korean ? "학습 언어" : chinese ? "学习语言" : "Study language");
+    for (const [value, label] of [["en", "English"], ["zh-CN", "中文"], ["ko-KR", "한국어"]]) {
+      const option = new Option(label, value);
+      option.lang = value;
+      picker.add(option);
     }
-    button.addEventListener("click", () => {
+    picker.value = language;
+    picker.addEventListener("change", () => {
       try {
-        localStorage.setItem(key, chinese ? "en" : "zh-CN");
+        localStorage.setItem(key, picker.value);
         location.reload();
       } catch {
-        alert(chinese ? "当前浏览器无法保存语言设置。" : "This browser could not save the language setting.");
+        picker.value = language;
+        alert(korean ? "이 브라우저에 언어 설정을 저장할 수 없습니다." : chinese ? "当前浏览器无法保存语言设置。" : "This browser could not save the language setting.");
       }
     });
+    if (button) button.replaceWith(picker);
+    else host.append(picker);
   }
-  if (!chinese) return;
-  document.documentElement.lang = "zh-CN";
-  const excluded = "script, style, noscript, canvas, svg, textarea, [contenteditable], [data-study-language], #study-language, #basic-study-language";
+  mountLanguagePicker();
+  if (!chinese && !korean) return;
+  document.documentElement.lang = language;
+  const excluded = "script, style, noscript, svg, textarea, [contenteditable], [data-study-language], #study-language, #basic-study-language";
   function translate(value) {
     const normalized = value.trim().replace(/\s+/g, " ");
-    if (/^(?:[+＋]\s*)?tap to add a lesson$/i.test(normalized)) return "＋点此添加课程";
-    const exact = entries.get(normalized);
+    if (/^(?:[+＋]\s*)?tap to add a lesson$/i.test(normalized)) return korean ? "＋ 눌러서 강좌 추가" : "＋点此添加课程";
+    const exact = activeEntries.get(normalized);
     if (exact) return value.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, before, after) => before + exact + after);
+    if (korean) {
+      let match = normalized.match(/^(\d+):(\d{2}) of (\d+) min$/);
+      if (match) return `목표 ${match[3]}분 중 ${match[1]}분 ${match[2]}초 학습`;
+      match = normalized.match(/^All (?:· )?(\d+)(?: words)?$/);
+      if (match) return `전체 · ${match[1]}개`;
+      match = normalized.match(/^(\d+) words?$/);
+      if (match) return `단어 ${match[1]}개`;
+      match = normalized.match(/^(\d+) reviews? left today$/);
+      if (match) return `오늘 남은 복습 ${match[1]}개`;
+      match = normalized.match(/^(\d+) reviews? (?:is|are) ready now$/);
+      if (match) return `지금 복습할 문제 ${match[1]}개`;
+      match = normalized.match(/^(\d+) due$/);
+      if (match) return `복습할 문제 ${match[1]}개`;
+      match = normalized.match(/^(.+) · (\d+) miss(?:es)?$/);
+      if (match) return `${activeEntries.get(match[1]) || match[1]} · 오답 ${match[2]}회`;
+      match = normalized.match(/^(\d+)% complete · Start$/);
+      if (match) return `${match[1]}% 완료 · 시작`;
+      match = normalized.match(/^(\d+)s$/);
+      if (match) return `${match[1]}초`;
+      match = normalized.match(/^PATTERN (\d+)(?: \/ (\d+))?$/);
+      if (match) return match[2] ? `문형 ${match[1]} / ${match[2]}` : `문형 ${match[1]}`;
+      match = normalized.match(/^(\d+) patterns?$/);
+      if (match) return `문형 ${match[1]}개`;
+      match = normalized.match(/^(\d+)\/(\d+) active days this week$/);
+      if (match) return `이번 주 학습 ${match[1]}/${match[2]}일`;
+      match = normalized.match(/^(\d+)\/(\d+) days · about (\d+) min left(?: · DraMap active days synced)?$/);
+      if (match) return `학습 ${match[1]}/${match[2]}일 · 약 ${match[3]}분 남음` +
+        (normalized.endsWith("synced") ? " · DraMap 학습 기록 동기화됨" : "");
+      match = normalized.match(/^(.+) · REPEATS WEEKLY$/i);
+      if (match && activeEntries.has(match[1])) return `${activeEntries.get(match[1])} · 매주 반복`;
+      match = normalized.match(/^Save (.+)$/);
+      if (match && activeEntries.has(match[1])) return `${activeEntries.get(match[1])} 계획 저장`;
+      match = normalized.match(/^(.*?\d{1,2}:\d{2}) · (.+)$/);
+      if (match && activeEntries.has(match[2])) return `${match[1]} · ${activeEntries.get(match[2])}`;
+      return value;
+    }
     let match = normalized.match(/^(\d+:\d{2}) of (\d+) min$/);
     if (match) return `已练习 ${match[1]}，目标 ${match[2]} 分钟`;
     match = normalized.match(/^(\d+)% complete · Start$/);
@@ -559,13 +694,13 @@
     if (match) return `已学习 ${match[1]}/${match[2]} 天 · 还差约 ${match[3]} 分钟` +
       (normalized.endsWith("synced") ? " · 已同步 DraMap 学习天数" : "");
     match = normalized.match(/^(.*\d{1,2}:\d{2} · )(.+)$/);
-    if (match && entries.has(match[2])) return match[1] + entries.get(match[2]);
+    if (match && activeEntries.has(match[2])) return match[1] + activeEntries.get(match[2]);
     match = normalized.match(/^(\w+) · REPEATS WEEKLY$/);
-    if (match) return `${entries.get(match[1]) || match[1]} · 每周重复`;
+    if (match) return korean ? `${activeEntries.get(match[1]) || match[1]} · 매주 반복` : `${activeEntries.get(match[1]) || match[1]} · 每周重复`;
     match = normalized.match(/^Save (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/);
-    if (match) return `保存${entries.get(match[1])}的计划`;
+    if (match) return korean ? `${activeEntries.get(match[1])} 계획 저장` : `保存${activeEntries.get(match[1])}的计划`;
     match = normalized.match(/^QUESTION (\d+) OF (\d+) · (.+)$/);
-    if (match) return `第 ${match[1]} 题，共 ${match[2]} 题 · ${entries.get(match[3]) || match[3]}`;
+    if (match) return korean ? `${match[1]} / ${match[2]}번 문제 · ${activeEntries.get(match[3]) || match[3]}` : `第 ${match[1]} 题，共 ${match[2]} 题 · ${activeEntries.get(match[3]) || match[3]}`;
     match = normalized.match(/^Start at (.+)$/);
     if (match) return `从${entries.get(match[1]) || match[1]}开始`;
     match = normalized.match(/^The check begins at (.+)\. Correct answers can move up; difficulty moves the check down\. Each question has a 20-second limit\.$/);
@@ -573,11 +708,11 @@
     match = normalized.match(/^(\d+)s$/);
     if (match) return `${match[1]} 秒`;
     match = normalized.match(/^(.*?\d{1,2}:\d{2}) · (.+)$/);
-    if (match && entries.has(match[2])) return `${match[1]} · ${entries.get(match[2])}`;
+    if (match && activeEntries.has(match[2])) return `${match[1]} · ${activeEntries.get(match[2])}`;
     match = normalized.match(/^(.+) · REPEATS WEEKLY$/);
-    if (match && entries.has(match[1])) return `${entries.get(match[1])} · 每周重复`;
+    if (match && activeEntries.has(match[1])) return `${activeEntries.get(match[1])} · ${korean ? "매주 반복" : "每周重复"}`;
     match = normalized.match(/^Save (.+)$/);
-    if (match && entries.has(match[1])) return `保存${entries.get(match[1])}的计划`;
+    if (match && activeEntries.has(match[1])) return korean ? `${activeEntries.get(match[1])} 계획 저장` : `保存${activeEntries.get(match[1])}的计划`;
     match = normalized.match(/^(\d+)-minute plan$/);
     if (match) return `${match[1]} 分钟学习计划`;
     return value;

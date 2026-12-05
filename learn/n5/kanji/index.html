@@ -21,7 +21,7 @@
 <title>Free JLPT N5 Kanji Practice – 103 Essential Kanji | Japanese Training Lab</title>
     <link rel="shortcut icon" href="../../hiragana/favicon.ico">
     <link rel="stylesheet" href="../../hiragana/assets/style.css?v=20261017102500">
-  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261204zh2"></script></head>
+  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261205ko4"></script></head>
   <body>
     <header class="site-header">
       <a class="brand" href="../../../" aria-label="Japanese Training Lab home">
@@ -110,7 +110,39 @@
       function renderReadingList(readings) {
         return readings && readings.length ? readings.map(renderReading).join('<span class="reading-separator">, </span>') : '<span class="no-reading">—</span>';
       }
-      function renderMeaningList(meanings, fallback) {
+      var chinese=false,korean=false,chineseMeanings={},koreanKanji={};
+      try {
+        var studyLanguage=localStorage.getItem("dramap.studyLanguage");
+        chinese=studyLanguage==="zh-CN";
+        korean=studyLanguage==="ko-KR";
+      } catch {}
+      if(chinese){
+        var heading=document.getElementById("today-title");
+        heading.textContent="掌握 N5 汉字的含义和读音";
+        heading.lang="zh-CN";
+      }
+      var koreanExample="";
+      if(korean){
+        document.getElementById("today-title").textContent="N5 한자의 뜻과 읽는 법 익히기";
+        var speaker=document.createElement("button");
+        speaker.type="button";
+        speaker.textContent="한국어 예문 뜻 듣기";
+        document.querySelector("[data-word-items]").after(speaker);
+        speaker.addEventListener("click",function(){
+          var synthesis=window.speechSynthesis;
+          if(!koreanExample||!synthesis||typeof SpeechSynthesisUtterance==="undefined")return;
+          var voice=synthesis.getVoices().find(function(candidate){return /^ko(?:[-_]|$)/i.test(candidate.lang);});
+          if(!voice)return;
+          window.clearInterval(focusTimer);
+          var utterance=new SpeechSynthesisUtterance(koreanExample);
+          utterance.lang="ko-KR";
+          utterance.voice=voice;
+          synthesis.speak(utterance);
+        });
+      }
+      function renderMeaningList(meanings, fallback, character) {
+        if(koreanKanji[character]?.meaning) return escapeHtml(koreanKanji[character].meaning);
+        if(chineseMeanings[character]) return escapeHtml(chineseMeanings[character]);
         var values=meanings && meanings.length ? meanings : [fallback];
         return values.filter(Boolean).map(escapeHtml).join('<span class="meaning-separator"> · </span>');
       }
@@ -128,12 +160,15 @@
         var complete=kanjiReadings[character] || {on:item.onyomi || [],kun:item.kunyomi || []};
         document.querySelectorAll("[data-focus-kanji]").forEach(function(el){ el.textContent=item.character; });
         document.querySelector("[data-focus-reading]").textContent=item.primaryReading;
-        document.querySelector("[data-focus-meaning]").innerHTML=renderMeaningList(complete.meanings,item.englishMeaning);
+        document.querySelector("[data-focus-meaning]").innerHTML=renderMeaningList(complete.meanings,item.englishMeaning,item.character);
         document.querySelector("[data-chart-kanji]").textContent=item.character;
-        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+item.englishMeaning;
-        document.querySelector("[data-focus-strokes]").textContent="Written in "+item.strokeCount+(item.strokeCount===1?" stroke":" strokes");
-        document.querySelector("[data-focus-tip]").innerHTML='<span class="reading-line"><b>On</b> '+renderReadingList(complete.on)+'</span><span class="reading-line"><b>Kun</b> '+renderReadingList(complete.kun)+'</span>';
+        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(koreanKanji[character]?.meaning||chineseMeanings[character]||item.englishMeaning);
+        document.querySelector("[data-focus-strokes]").textContent=korean?item.strokeCount+"획":"Written in "+item.strokeCount+(item.strokeCount===1?" stroke":" strokes");
+        document.querySelector("[data-focus-tip]").innerHTML='<span class="reading-line"><b>'+(korean?"음독":"On")+'</b> '+renderReadingList(complete.on)+'</span><span class="reading-line"><b>'+(korean?"훈독":"Kun")+'</b> '+renderReadingList(complete.kun)+'</span>';
         document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+' · '+escapeHtml(item.exampleEnglish)+'</small></strong></span>';
+        koreanExample=koreanKanji[character]?.example||"";
+        if(koreanExample)
+          document.querySelector("[data-word-items]").insertAdjacentHTML("beforeend",'<span>'+escapeHtml(item.exampleSentence)+'<small>'+escapeHtml(koreanExample)+'</small></span>');
         document.querySelectorAll("[data-kanji]").forEach(function(button){ button.classList.toggle("active",button.dataset.kanji===character); });
         if (manual) window.clearInterval(focusTimer);
       }
@@ -141,13 +176,24 @@
       var chartSections=document.querySelector("[data-chart-sections]");
       Promise.all([
         fetch("StreamingAssets/Content/n5_kanji.json").then(function(response){ if (!response.ok) throw new Error("N5 Kanji list could not be loaded."); return response.json(); }),
-        fetch("StreamingAssets/Content/n5_kanji_readings.json?v=20261017103200").then(function(response){ if (!response.ok) throw new Error("Complete Kanji readings could not be loaded."); return response.json(); })
+        fetch("StreamingAssets/Content/n5_kanji_readings.json?v=20261017103200").then(function(response){ if (!response.ok) throw new Error("Complete Kanji readings could not be loaded."); return response.json(); }),
+        (chinese||korean) ? fetch("StreamingAssets/Content/"+(korean?"n5_kanji_ko.json?v=1":"n5_kanji_zh_hans.json")).then(function(response){
+          return response.ok ? response.json() : {};
+        }).catch(function(){ return {}; }) : Promise.resolve({})
       ]).then(function(results){
         kanjiItems=results[0].items || [];
         kanjiReadings=results[1].characters || {};
-        chartSections.innerHTML='<section><h3>APP N5 KANJI · '+kanjiItems.length+' CHARACTERS</h3><div class="chart-grid">'+kanjiItems.map(function(item){ var complete=kanjiReadings[item.character] || {on:[],kun:[],meanings:[item.englishMeaning]}; return '<button type="button" data-kanji="'+escapeHtml(item.character)+'"><span class="chart-kanji">'+escapeHtml(item.character)+'</span><span class="chart-meaning"><b>Meaning</b> '+renderMeaningList(complete.meanings,item.englishMeaning)+'</span><span class="chart-reading"><b>On</b> '+renderReadingList(complete.on)+'</span><span class="chart-reading"><b>Kun</b> '+renderReadingList(complete.kun)+'</span></button>'; }).join("")+'</div></section>';
-        selectKanji(kanjiItems[0].character,false);
-        focusTimer=window.setInterval(function(){ kanjiIndex=(kanjiIndex+1)%kanjiItems.length; selectKanji(kanjiItems[kanjiIndex].character,false); },8000);
+        if(korean) koreanKanji=results[2]||{};
+        else chineseMeanings=results[2]||{};
+        chartSections.innerHTML='<section><h3>APP N5 KANJI · '+kanjiItems.length+' CHARACTERS</h3><div class="chart-grid">'+kanjiItems.map(function(item){ var complete=kanjiReadings[item.character] || {on:[],kun:[],meanings:[item.englishMeaning]}; return '<button type="button" data-kanji="'+escapeHtml(item.character)+'"><span class="chart-kanji">'+escapeHtml(item.character)+'</span><span class="chart-meaning"><b>Meaning</b> '+renderMeaningList(complete.meanings,item.englishMeaning,item.character)+'</span><span class="chart-reading"><b>On</b> '+renderReadingList(complete.on)+'</span><span class="chart-reading"><b>Kun</b> '+renderReadingList(complete.kun)+'</span></button>'; }).join("")+'</div></section>';
+        var requested=lessonUrl.searchParams.get("review")==="1" ? lessonUrl.searchParams.get("item") : null;
+        var targetIndex=requested ? kanjiItems.findIndex(function(item){
+          return item.id===requested || item.character===requested;
+        }) : -1;
+        if(!kanjiItems.length)return;
+        kanjiIndex=Math.max(0,targetIndex);
+        selectKanji(kanjiItems[kanjiIndex].character,false);
+        if(targetIndex<0) focusTimer=window.setInterval(function(){ kanjiIndex=(kanjiIndex+1)%kanjiItems.length; selectKanji(kanjiItems[kanjiIndex].character,false); },8000);
       }).catch(function(error){ chartSections.innerHTML='<p class="focus-note">'+escapeHtml(error.message)+'</p>'; });
       document.addEventListener("click",function(event){ var button=event.target.closest("[data-kanji]"); if(button) selectKanji(button.dataset.kanji,true); });
       var chartDialog=document.querySelector("#kanji-chart");
