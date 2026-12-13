@@ -493,7 +493,56 @@
   "Practice advanced vocabulary and nuanced sentence comprehension.": "练习高级词汇，理解句子中的细微差别。",
   "This manga could not be loaded.": "漫画加载失败。",
   "＋ TAP TO ADD A LESSON": "＋点此添加课程",
-  "Understand manga and anime in Japanese": "读懂日语漫画，看懂日语动画"
+  "Understand manga and anime in Japanese": "读懂日语漫画，看懂日语动画",
+  "TARGETED REVIEW": "专项复习",
+  "Review this course.": "复习这门课程。",
+  "Resume regular study": "继续常规学习",
+  "Finding your saved position…": "正在查找上次保存的位置…",
+  "Pick up from the same part of this course.": "从上次的位置继续本课程。",
+  "Your saved position could not be opened. You can still study this course.": "无法打开已保存的位置，你仍可以学习这门课程。",
+  "← Review queue": "← 返回复习队列",
+  "TODAY'S PARTIAL RESULT": "今日阶段性结果",
+  "TODAY'S RESULT": "今日学习结果",
+  "Hard": "困难",
+  "Review in 10 min": "10 分钟后复习",
+  "10 MIN": "10 分钟",
+  "Your review queue is clear for today.": "今天的复习已全部完成。",
+  "Continue one more round": "再练一轮",
+  "Remember it when you need it": "需要时就能想起来",
+  "Review Japanese at the right time.": "在合适的时间复习日语。",
+  "COMING UP": "即将复习",
+  "Due now": "现在可复习",
+  "Course checkpoint": "课程检查点",
+  "Review on web →": "在网页上复习 →",
+  "Open in DraMap": "在 DraMap 中打开",
+  "Nothing is due yet": "暂时没有到期的复习",
+  "DO THESE FIRST": "优先复习",
+  "YOUR REVIEW QUEUE IS READY": "复习队列已准备好",
+  "Finish one short lesson to start the cycle.": "完成一节短课，开启复习循环。",
+  "Build your review schedule": "制定复习计划",
+  "Use my goal": "使用我的目标",
+  "YOUR WEEK + ROUTINE": "本周计划与学习习惯",
+  "Each weekday repeats next week until you change it.": "每天的安排会按周重复，可以随时修改。",
+  "+ PLAN": "＋ 添加计划",
+  "YOUR NEXT 7 DAYS": "未来 7 天",
+  "See the full route →": "查看完整学习路线 →",
+  "Weekly rhythm complete": "本周学习安排已完成",
+  "Start on Web": "在网页上开始",
+  "Lesson icon": "课程图标",
+  "Trace it": "沿着范字描写",
+  "Great work!": "做得好！",
+  "Which Japanese word?": "请选择对应的日语单词。",
+  "Correct!": "答对了！",
+  "TODAY'S GOAL REACHED": "今日目标已达成",
+  "3-MINUTE START": "开始 3 分钟练习",
+  "WATCH & LEARN": "看视频学日语",
+  "Japanese from Japan": "在日本学日语",
+  "Continue today’s lesson": "继续今天的课程",
+  "Talk with Yuji or learn in the app": "跟 YUJI 交流或在应用中学习",
+  "No grammar patterns match this search.": "未找到匹配的句型。",
+  "Search pattern, example or English explanation": "搜索句型、例句或中文说明",
+  "PATTERN": "句型",
+  "N4 grammar content could not be loaded.": "N4 语法教材加载失败。"
 }));
   const koreanEntries = new Map(Object.entries({
     "Japanese Training Lab":"일본어 학습 연구소","Japanese training designed in Japan":"일본에서 만든 일본어 학습",
@@ -668,8 +717,8 @@
       if (match && activeEntries.has(match[2])) return `${match[1]} · ${activeEntries.get(match[2])}`;
       return value;
     }
-    let match = normalized.match(/^(\d+:\d{2}) of (\d+) min$/);
-    if (match) return `已练习 ${match[1]}，目标 ${match[2]} 分钟`;
+    let match = normalized.match(/^(\d+:\d{2}) of (\d+) min( · goal reached)?$/);
+    if (match) return `已练习 ${match[1]}，目标 ${match[2]} 分钟` + (match[3] ? " · 已达成目标" : "");
     match = normalized.match(/^(\d+)% complete · Start$/);
     if (match) return `已完成 ${match[1]}% · 开始`;
     match = normalized.match(/^JLPT (N[1-5]) · (AVAILABLE|NEW MANGA LESSON|MANGA COLLECTION)$/);

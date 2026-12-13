@@ -70,7 +70,7 @@
     </style>
     <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1">
     <script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script>
-  <script defer src="/japanese-training-lab/assets/study-language.js?v=20261205ko4"></script></head>
+  <script defer src="/japanese-training-lab/assets/study-language.js?v=20261213-zh-lesson"></script></head>
   <body>
     <header class="site-header">
       <a class="brand" href="../../../" aria-label="Japanese Training Lab home">
@@ -180,14 +180,15 @@
         var query=document.querySelector(".grammar-search").value.trim().toLocaleLowerCase();
         var filtered=grammarItems.filter(function(item){return !query||[item.pattern,studyText(item.titleEN,item,"title"),studyText(item.explanationEN,item,"explanation"),item.sampleJapanese,studyText(item.sampleEnglish,item,"example")].join(" ").toLocaleLowerCase().includes(query);});
         document.querySelector("[data-result-count]").textContent=filtered.length+(filtered.length===1?" pattern":" patterns");
-        document.querySelector("[data-grammar-grid]").innerHTML=filtered.length?filtered.map(function(item){var position=grammarItems.indexOf(item);return '<button type="button" data-grammar-id="'+escapeHtml(item.sourceID)+'" data-grammar-index="'+position+'" class="'+(position===grammarIndex?'active':'')+'"><small>PATTERN '+String(position+1).padStart(2,'0')+'</small><strong>'+escapeHtml(item.pattern)+'</strong><span class="grammar-title">'+escapeHtml(studyText(item.titleEN,item,"title"))+'</span><span class="grammar-example">'+escapeHtml(item.sampleJapanese)+'<br>'+escapeHtml(studyText(item.sampleEnglish,item,"example"))+'</span></button>';}).join(""):'<p class="empty-results">No grammar patterns match this search.</p>';
+        document.querySelector("[data-grammar-grid]").innerHTML=filtered.length?filtered.map(function(item){var position=grammarItems.indexOf(item);return '<button type="button" data-grammar-id="'+escapeHtml(item.sourceID)+'" data-grammar-index="'+position+'" class="'+(position===grammarIndex?'active':'')+'"><small>'+(chinese?'句型 ':'PATTERN ')+String(position+1).padStart(2,'0')+'</small><strong>'+escapeHtml(item.pattern)+'</strong><span class="grammar-title">'+escapeHtml(studyText(item.titleEN,item,"title"))+'</span><span class="grammar-example">'+escapeHtml(item.sampleJapanese)+'<br>'+escapeHtml(studyText(item.sampleEnglish,item,"example"))+'</span></button>';}).join(""):'<p class="empty-results">No grammar patterns match this search.</p>';
       }
       var chinese=false,korean=false,translations={};
-      try {
-        var studyLanguage=localStorage.getItem("dramap.studyLanguage");
-        chinese=studyLanguage==="zh-CN";
-        korean=studyLanguage==="ko-KR";
-      } catch {}
+      var selectedStudyLanguage=lessonUrl.searchParams.get("studyLanguage");
+      if(!["en","zh-CN","ko-KR"].includes(selectedStudyLanguage)){
+        try { selectedStudyLanguage=localStorage.getItem("dramap.studyLanguage"); } catch {}
+      }
+      chinese=selectedStudyLanguage==="zh-CN";
+      korean=selectedStudyLanguage==="ko-KR";
       if(chinese){
         var heading=document.getElementById("today-title");
         heading.textContent="通过例句掌握 N4 文法";
@@ -197,21 +198,23 @@
         document.getElementById("today-title").textContent="예문으로 익히는 N4 문법";
         document.querySelector(".encouragement").textContent="문형 하나씩, 뜻과 구조를 문맥 속에서 익혀요.";
         document.querySelector(".grammar-search").placeholder="문형, 예문 또는 한국어 설명 검색";
+      }
+      if(chinese||korean){
         var narration=document.createElement("button");
         narration.type="button";
         narration.className="chart-open";
-        narration.textContent="한국어 설명 듣기";
+        narration.textContent=korean?"한국어 설명 듣기":"朗读中文说明";
         document.querySelector("[data-pattern-explanation]").after(narration);
         narration.addEventListener("click",function(){
           var item=grammarItems[grammarIndex];
-          var text=item&&translations[item.sourceID]?.explanation;
+          var text=item&&(korean?translations[item.sourceID]?.explanation:translations[item.explanationEN]);
           var synthesis=window.speechSynthesis;
           if(!text||!synthesis||typeof SpeechSynthesisUtterance==="undefined")return;
-          var voice=synthesis.getVoices().find(function(candidate){return /^ko(?:[-_]|$)/i.test(candidate.lang);});
+          var voice=synthesis.getVoices().find(function(candidate){return (korean?/^ko(?:[-_]|$)/i:/^zh[-_]CN$/i).test(candidate.lang);});
           if(!voice)return;
           window.clearInterval(grammarTimer);
           var utterance=new SpeechSynthesisUtterance(text);
-          utterance.lang="ko-KR";
+          utterance.lang=korean?"ko-KR":"zh-CN";
           utterance.voice=voice;
           synthesis.speak(utterance);
         });
@@ -221,7 +224,7 @@
         return Object.hasOwn(translations,english)?translations[english]:english;
       }
       var translationRequest=(chinese||korean)?fetch("StreamingAssets/Content/"+
-        (korean?"n4_grammar_reading_ko.json?v=1":"n4_grammar_reading_zh_hans.json"))
+        (korean?"n4_grammar_reading_ko.json?v=1":"n4_grammar_reading_zh_hans.json?v=20261213-zh-lesson"))
         .then(function(response){return response.ok?response.json():{};}).catch(function(){return {};}):Promise.resolve({});
       var catalogRequest=fetch("StreamingAssets/Content/n4_grammar_reading.json?v=2026101904").then(function(response){if(!response.ok)throw new Error("N4 grammar content could not be loaded.");return response.json();});
       Promise.all([catalogRequest,translationRequest]).then(function(results){
