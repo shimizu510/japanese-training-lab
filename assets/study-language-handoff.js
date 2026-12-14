@@ -1,7 +1,7 @@
 (() => {
   const url = new URL(location.href);
   const language = url.searchParams.get("studyLanguage");
-  if (!["en", "zh-CN", "ko-KR"].includes(language)) return;
+  if (!["en", "zh-CN", "ko-KR", "id-ID"].includes(language)) return;
 
   try {
     localStorage.setItem("dramap.studyLanguage", language);

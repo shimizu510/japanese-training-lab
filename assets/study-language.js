@@ -1479,17 +1479,65 @@
   "Read three N3 stories—from a convenience store and a school commute to the supernatural caller Satoru-kun. Start in Japanese, switch to English whenever needed, then check what you understood.": "편의점, 통학길, 정체불명의 전화 상대 사토루 군까지 N3 이야기 세 편을 읽어 보세요. 일본어판부터 읽고 필요할 때 영어판을 본 뒤 내용을 확인해 보세요.",
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
+  const indonesianEntries = new Map(Object.entries({
+    "N1 KANJI QUEST": "LATIHAN KANJI N1", "N1 KANJI FOCUS": "KANJI PILIHAN N1",
+    "TODAY'S QUEST": "LATIHAN HARI INI", "Kanji list": "Daftar kanji", "N1 Kanji list": "Daftar kanji N1",
+    "Connect each character with its meaning, reading, and a useful example word.": "Pelajari arti dan cara baca setiap kanji lewat contoh kata.",
+    "Learn in context": "Belajar lewat konteks",
+    "A reading is easier to remember when you meet it inside a real word.": "Cara baca lebih mudah diingat jika Anda menemukannya dalam sebuah kata.",
+    "READING & SHAPE": "CARA BACA & BENTUK", "EXAMPLE WORD": "CONTOH KATA",
+    "Preparing your quest…": "Menyiapkan latihan…",
+    "The game uses the same portrait layout as the mobile app.": "Latihan memakai tata letak potret seperti di aplikasi.",
+    "If you cannot hear the audio, click the game screen once.": "Jika suara tidak terdengar, ketuk layar latihan sekali.",
+    "Japanese Training Lab": "Laboratorium Belajar Bahasa Jepang",
+    "Japanese training designed in Japan": "Pelatihan bahasa Jepang yang dirancang di Jepang",
+    "Learn in the app": "Belajar di aplikasi", "Learn in App": "Belajar di aplikasi",
+    "Start in app": "Mulai di aplikasi", "Continue in the app": "Lanjutkan di aplikasi",
+    "Assessment": "Tes tingkat", "Courses": "Kursus", "All courses": "Semua kursus",
+    "Share": "Bagikan", "Method": "Metode", "Community": "Komunitas",
+    "Find my starting point": "Temukan titik awal saya", "Find my starting level": "Temukan tingkat awal saya",
+    "START LEARNING": "MULAI BELAJAR", "Find my level · 3 min": "Cari tahu tingkat saya · 3 menit",
+    "Choose a skill": "Pilih keterampilan", "What do you want to practice?": "Apa yang ingin Anda latih?",
+    "Characters": "Aksara", "Words": "Kosakata", "Vocabulary": "Kosakata", "Kanji": "Kanji",
+    "Grammar": "Tata bahasa", "Reading": "Membaca", "Grammar & Reading": "Tata bahasa & Membaca",
+    "Manga": "Manga", "Choose a level": "Pilih tingkat", "Foundation to JLPT N1": "Dasar hingga JLPT N1",
+    "Foundation": "Dasar", "Hiragana": "Hiragana", "Katakana": "Katakana", "Basic Words": "Kosakata dasar",
+    "Complete Hiragana Course": "Kursus Hiragana Lengkap", "Complete Katakana Course": "Kursus Katakana Lengkap",
+    "Basic Vocabulary": "Kosakata Dasar", "Foundation Grammar & Reading": "Tata Bahasa & Membaca Dasar",
+    "Foundation Manga": "Manga Dasar", "Read this manga →": "Baca manga ini →",
+    "Word list": "Daftar kata", "Grammar guide": "Panduan tata bahasa",
+    "Back to Training Lab": "Kembali ke Laboratorium Belajar", "Back to Japanese Training Lab": "Kembali ke Laboratorium Belajar Bahasa Jepang",
+    "Japanese Training Lab home": "Beranda Laboratorium Belajar Bahasa Jepang", "Open navigation": "Buka navigasi",
+    "Today's 10-minute session": "Sesi 10 menit hari ini", "TODAY'S 10-MINUTE SESSION": "SESI 10 MENIT HARI INI",
+    "Finish & save": "Selesai & simpan", "Start today's lesson →": "Mulai pelajaran hari ini →", "Start now": "Mulai sekarang",
+    "Lesson Schedule": "Jadwal Pelajaran", "Study plan": "Rencana belajar", "Study habit": "Kebiasaan belajar",
+    "Study targets": "Target belajar", "Edit study targets": "Ubah target belajar", "Edit schedule": "Ubah jadwal",
+    "Level check": "Tes tingkat", "Future Goal": "Tujuan masa depan", "CURRENT GOAL": "TUJUAN SAAT INI",
+    "Choose your goal": "Pilih tujuan Anda", "Make this my goal": "Jadikan ini tujuan saya",
+    "Continue where you left off": "Lanjutkan dari terakhir kali", "Study on the web": "Belajar di web",
+    "Open lesson on the web": "Buka pelajaran di web", "Close Japanese learning": "Tutup pembelajaran bahasa Jepang",
+    "No answers recorded": "Belum ada jawaban", "Start review": "Mulai ulasan", "Time to review": "Saatnya mengulas",
+    "Save": "Simpan", "Cancel": "Batal", "Delete": "Hapus", "Done": "Selesai", "Close": "Tutup", "Time": "Waktu",
+    "No reminders": "Tanpa pengingat", "Turn on": "Aktifkan", "Study reminders": "Pengingat belajar",
+    "Choose a lesson": "Pilih pelajaran", "Edit lesson": "Ubah pelajaran", "Study place / situation": "Tempat / situasi belajar",
+    "Loading manga…": "Memuat manga…", "Manga unavailable": "Manga tidak tersedia",
+    "Loading lesson…": "Memuat pelajaran…", "Lesson unavailable": "Pelajaran tidak tersedia", "Try again": "Coba lagi",
+    "Correct!": "Benar!", "See the correct answer.": "Lihat jawaban yang benar.", "Listen again": "Dengarkan lagi",
+    "Settings": "Pengaturan", "Exit": "Keluar", "Complete": "Selesai", "Continue": "Lanjutkan",
+    "Monday": "Senin", "Tuesday": "Selasa", "Wednesday": "Rabu", "Thursday": "Kamis",
+    "Friday": "Jumat", "Saturday": "Sabtu", "Sunday": "Minggu"
+  }));
   const key = "dramap.studyLanguage";
   function studyLanguage() {
     const incoming = new URLSearchParams(location.search).get("studyLanguage");
-    if (["en", "zh-CN", "ko-KR"].includes(incoming)) return incoming;
-    try { const value=localStorage.getItem(key); return value === "zh-CN" || value === "ko-KR" ? value : "en"; } catch { return "en"; }
+    if (["en", "zh-CN", "ko-KR", "id-ID"].includes(incoming)) return incoming;
+    try { const value=localStorage.getItem(key); return value === "zh-CN" || value === "ko-KR" || value === "id-ID" ? value : "en"; } catch { return "en"; }
   }
-  const language = studyLanguage(), chinese = language === "zh-CN", korean = language === "ko-KR";
-  const activeEntries = korean ? koreanEntries : entries;
+  const language = studyLanguage(), chinese = language === "zh-CN", korean = language === "ko-KR", indonesian = language === "id-ID";
+  const activeEntries = indonesian ? indonesianEntries : korean ? koreanEntries : entries;
   function restoreLanguage() {
     if (studyLanguage() !== language) location.reload();
-    else if (chinese || korean) localize(document.body);
+    else if (chinese || korean || indonesian) localize(document.body);
   }
   window.addEventListener("pageshow", restoreLanguage);
   window.addEventListener("storage", event => {
@@ -1503,8 +1551,8 @@
     const picker = document.createElement("select");
     picker.id = button?.id || "study-language";
     picker.className = button?.className || "chart-open";
-    picker.setAttribute("aria-label", korean ? "학습 언어" : chinese ? "学习语言" : "Study language");
-    for (const [value, label] of [["en", "English"], ["zh-CN", "中文"], ["ko-KR", "한국어"]]) {
+    picker.setAttribute("aria-label", indonesian ? "Bahasa belajar" : korean ? "학습 언어" : chinese ? "学习语言" : "Study language");
+    for (const [value, label] of [["en", "English"], ["zh-CN", "中文"], ["ko-KR", "한국어"], ["id-ID", "Bahasa Indonesia"]]) {
       const option = new Option(label, value);
       option.lang = value;
       picker.add(option);
@@ -1522,21 +1570,38 @@
         }
       } catch {
         picker.value = language;
-        alert(korean ? "이 브라우저에 언어 설정을 저장할 수 없습니다." : chinese ? "当前浏览器无法保存语言设置。" : "This browser could not save the language setting.");
+        alert(indonesian ? "Pengaturan bahasa tidak dapat disimpan di browser ini." : korean ? "이 브라우저에 언어 설정을 저장할 수 없습니다." : chinese ? "当前浏览器无法保存语言设置。" : "This browser could not save the language setting.");
       }
     });
     if (button) button.replaceWith(picker);
     else host.append(picker);
   }
   mountLanguagePicker();
-  if (!chinese && !korean) return;
+  if (!chinese && !korean && !indonesian) return;
   document.documentElement.lang = language;
   const excluded = "script, style, noscript, svg, textarea, [contenteditable], [data-user-text], [data-study-language], #study-language, #basic-study-language";
   function translate(value) {
     const normalized = value.trim().replace(/\s+/g, " ");
-    if (/^(?:[+＋]\s*)?tap to add a lesson$/i.test(normalized)) return korean ? "＋ 눌러서 강좌 추가" : "＋点此添加课程";
+    if (/^(?:[+＋]\s*)?tap to add a lesson$/i.test(normalized)) return indonesian ? "＋ Ketuk untuk menambah pelajaran" : korean ? "＋ 눌러서 강좌 추가" : "＋点此添加课程";
     const exact = activeEntries.get(normalized);
     if (exact) return value.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, before, after) => before + exact + after);
+    if (indonesian) {
+      let match = normalized.match(/^TODAY'S (\d+)-MINUTE SESSION$/);
+      if (match) return `SESI ${match[1]} MENIT HARI INI`;
+      match = normalized.match(/^(\d+):(\d{2}) of (\d+) min( · goal reached)?$/);
+      if (match) return `${match[1]}:${match[2]} dari ${match[3]} menit` + (match[4] ? " · target tercapai" : "");
+      match = normalized.match(/^(\d+)\/(\d+) correct$/);
+      if (match) return `${match[1]} dari ${match[2]} benar`;
+      match = normalized.match(/^(\d+) reviews? left today$/);
+      if (match) return `${match[1]} ulasan tersisa hari ini`;
+      match = normalized.match(/^Written in (\d+) strokes?$/);
+      if (match) return `Ditulis dengan ${match[1]} goresan`;
+      match = normalized.match(/^PATTERN (\d+)(?: \/ (\d+))?$/);
+      if (match) return match[2] ? `POLA ${match[1]} / ${match[2]}` : `POLA ${match[1]}`;
+      match = normalized.match(/^([\d,]+) (patterns|words|kanji|items)$/);
+      if (match) return `${match[1]} ${{patterns: "pola", words: "kata", kanji: "kanji", items: "item"}[match[2]]}`;
+      return value;
+    }
     let assessmentMatch = normalized.match(/^Start at (.+)$/);
     if (assessmentMatch) return korean ? `${activeEntries.get(assessmentMatch[1]) || assessmentMatch[1]}부터 시작` : `从${entries.get(assessmentMatch[1]) || assessmentMatch[1]}开始`;
     assessmentMatch = normalized.match(/^The check begins at (.+)\. Correct answers can move up; difficulty moves the check down\. Each question has a 20-second limit\.$/);
