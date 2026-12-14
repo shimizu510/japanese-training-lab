@@ -1480,6 +1480,27 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "BY YUJI @ JAPAN": "OLEH YUJI DI JEPANG",
+    "Train one small step. Keep moving.": "Berlatih sedikit demi sedikit. Terus maju.",
+    "Your result will shape the next step.": "Hasil latihan menentukan langkah berikutnya.",
+    "Learn with Yuji": "Belajar bersama Yuji",
+    "Japanese from Japan": "Bahasa Jepang dari Jepang",
+    "WATCH & LEARN": "TONTON & PELAJARI",
+    "LEARN IN THE APP": "BELAJAR DI APLIKASI",
+    "Continue today’s lesson": "Lanjutkan pelajaran hari ini",
+    "One Kanji at a time.": "Pelajari satu kanji setiap kali.",
+    "Meaning, reading, context.": "Arti, cara baca, dan konteks.",
+    "APP CONTENT LIST": "DAFTAR MATERI APLIKASI",
+    "Current focus": "Kanji yang dipilih",
+    "Reading stem": "Bagian dasar bacaan",
+    "Black underlined kana show the ending written after a Kanji, as in つ": "Kana bergaris bawah menunjukkan akhiran setelah kanji, seperti つ",
+    "Choose a featured N1 Kanji": "Pilih kanji N1 unggulan",
+    "N1 Kanji learning game": "Latihan interaktif kanji N1",
+    "DraMap N1 Kanji learning game": "Latihan interaktif kanji N1 DraMap",
+    "Shape of the featured Kanji": "Bentuk kanji yang dipilih",
+    "Example word for the featured Kanji": "Contoh kata untuk kanji yang dipilih",
+    "Close N1 Kanji list": "Tutup daftar kanji N1",
+    "Free JLPT N1 Kanji Practice – 1,136 Essential Kanji | Japanese Training Lab": "Latihan kanji JLPT N1 gratis – 1.136 kanji | Laboratorium Belajar Bahasa Jepang",
     "N1 KANJI QUEST": "LATIHAN KANJI N1", "N1 KANJI FOCUS": "KANJI PILIHAN N1",
     "TODAY'S QUEST": "LATIHAN HARI INI", "Kanji list": "Daftar kanji", "N1 Kanji list": "Daftar kanji N1",
     "Connect each character with its meaning, reading, and a useful example word.": "Pelajari arti dan cara baca setiap kanji lewat contoh kata.",
@@ -1778,6 +1799,12 @@
     return value;
   }
   function localize(node) {
+    if (indonesian && node.nodeType === Node.ELEMENT_NODE) {
+      const heading = node.matches("#today-title") ? node : node.querySelector("#today-title");
+      if (heading && heading.textContent.replace(/\s+/g, " ").trim() === "Master N1 Kanjimeanings andreadings.") {
+        heading.textContent = "Pelajari arti dan cara baca kanji N1";
+      }
+    }
     const element = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
     if (!element || element.closest(excluded)) return;
     if (node.nodeType === Node.TEXT_NODE) {
