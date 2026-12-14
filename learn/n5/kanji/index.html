@@ -21,7 +21,7 @@
 <title>Free JLPT N5 Kanji Practice – 103 Essential Kanji | Japanese Training Lab</title>
     <link rel="shortcut icon" href="../../hiragana/favicon.ico">
     <link rel="stylesheet" href="../../hiragana/assets/style.css?v=20261017102500">
-  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261213-zh-lesson"></script></head>
+  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script src="/japanese-training-lab/assets/study-language-handoff.js?v=20261207"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261214-ko-study"></script></head>
   <body>
     <header class="site-header">
       <a class="brand" href="../../../" aria-label="Japanese Training Lab home">
@@ -91,6 +91,8 @@
 
     <footer class="page-footer"><p>If you cannot hear the audio, click the game screen once.</p><p>© DraMap / Learn Japanese</p></footer>
     <script src="../../../assets/app.js?v=2026112102"></script>
+    <script defer src="../../../assets/unity-page-scroll.js?v=1"></script>
+    <script src="../../../assets/lesson-load-error.js"></script>
     <script>
 
       // This page is dedicated to N5 Kanji. Add a WebGL-only deep link before
@@ -112,10 +114,33 @@
       }
       var chinese=false,korean=false,chineseMeanings={},koreanKanji={};
       try {
-        var studyLanguage=localStorage.getItem("dramap.studyLanguage");
+        var studyLanguage=new URLSearchParams(location.search).get("studyLanguage") || localStorage.getItem("dramap.studyLanguage");
         chinese=studyLanguage==="zh-CN";
         korean=studyLanguage==="ko-KR";
       } catch {}
+      if(korean){
+        document.title="JLPT N5 한자 연습 | 일본어 학습 연구소";
+        const labels={
+          "#today-title":"N5 한자의 뜻과 읽는 법 익히기",
+          ".lesson-label":"N5 한자 연습",
+          ".chart-open":"한자 목록",
+          ".panel-copy":"한자의 뜻과 읽는 법을 예시 단어와 함께 익혀 보세요.",
+          ".panel-right .panel-kicker":"오늘의 한자",
+          ".stroke-card small":"읽는 법과 글자 모양",
+          ".word-list > p":"예시 단어",
+          ".tip-card strong":"문맥 속에서 익히기",
+          ".tip-card p":"단어 속에서 한자의 뜻과 읽는 법을 살펴보세요.",
+          ".encouragement":"한자 하나씩 뜻과 읽는 법을 문맥 속에서 익혀요.",
+          "#chart-title":"N5 한자 목록",
+          ".chart-heading .panel-kicker":"강좌 수록 한자",
+          ".chart-heading div > p:last-child":"DraMap N5 강좌에 수록된 한자 103자입니다.",
+          ".chart-current small":"선택한 한자",
+        };
+        for(const [selector,label] of Object.entries(labels)){
+          const node=document.querySelector(selector);
+          if(node)node.textContent=label;
+        }
+      }
       if(chinese){
         var heading=document.getElementById("today-title");
         heading.textContent="掌握 N5 汉字的含义和读音";
@@ -163,9 +188,9 @@
         document.querySelector("[data-focus-meaning]").innerHTML=renderMeaningList(complete.meanings,item.englishMeaning,item.character);
         document.querySelector("[data-chart-kanji]").textContent=item.character;
         document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(koreanKanji[character]?.meaning||chineseMeanings[character]||item.englishMeaning);
-        document.querySelector("[data-focus-strokes]").textContent=korean?item.strokeCount+"획":"Written in "+item.strokeCount+(item.strokeCount===1?" stroke":" strokes");
+        document.querySelector("[data-focus-strokes]").textContent=chinese ? "共 "+item.strokeCount+" 画" : korean ? item.strokeCount+"획" : "Written in "+item.strokeCount+(item.strokeCount===1?" stroke":" strokes");
         document.querySelector("[data-focus-tip]").innerHTML='<span class="reading-line"><b>'+(korean?"음독":"On")+'</b> '+renderReadingList(complete.on)+'</span><span class="reading-line"><b>'+(korean?"훈독":"Kun")+'</b> '+renderReadingList(complete.kun)+'</span>';
-        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+' · '+escapeHtml(item.exampleEnglish)+'</small></strong></span>';
+        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(item.exampleEnglish))+'</small></strong></span>';
         koreanExample=koreanKanji[character]?.example||"";
         if(koreanExample)
           document.querySelector("[data-word-items]").insertAdjacentHTML("beforeend",'<span>'+escapeHtml(item.exampleSentence)+'<small>'+escapeHtml(koreanExample)+'</small></span>');
@@ -173,14 +198,23 @@
         if (manual) window.clearInterval(focusTimer);
       }
 
+      var chineseExamples={}, koreanExampleWords={};
       var chartSections=document.querySelector("[data-chart-sections]");
       Promise.all([
         fetch("StreamingAssets/Content/n5_kanji.json").then(function(response){ if (!response.ok) throw new Error("N5 Kanji list could not be loaded."); return response.json(); }),
         fetch("StreamingAssets/Content/n5_kanji_readings.json?v=20261017103200").then(function(response){ if (!response.ok) throw new Error("Complete Kanji readings could not be loaded."); return response.json(); }),
-        (chinese||korean) ? fetch("StreamingAssets/Content/"+(korean?"n5_kanji_ko.json?v=1":"n5_kanji_zh_hans.json")).then(function(response){
+        (chinese||korean) ? fetch("StreamingAssets/Content/"+(korean?"n5_kanji_ko.json?v=1":"n5_kanji_zh_hans.json?v=20261214-zh-kanji")).then(function(response){
+          return response.ok ? response.json() : {};
+        }).catch(function(){ return {}; }) : Promise.resolve({}),
+        chinese ? fetch("StreamingAssets/Content/n5_kanji_examples_zh_hans.json?v=20261214").then(function(response){
+          return response.ok ? response.json() : {};
+        }).catch(function(){ return {}; }) : Promise.resolve({}),
+        korean ? fetch("StreamingAssets/Content/n5_kanji_example_words_ko.json?v=20261214").then(function(response){
           return response.ok ? response.json() : {};
         }).catch(function(){ return {}; }) : Promise.resolve({})
       ]).then(function(results){
+        chineseExamples=results[results.length-2] || {};
+        koreanExampleWords=results[results.length-1] || {};
         kanjiItems=results[0].items || [];
         kanjiReadings=results[1].characters || {};
         if(korean) koreanKanji=results[2]||{};
@@ -194,7 +228,7 @@
         kanjiIndex=Math.max(0,targetIndex);
         selectKanji(kanjiItems[kanjiIndex].character,false);
         if(targetIndex<0) focusTimer=window.setInterval(function(){ kanjiIndex=(kanjiIndex+1)%kanjiItems.length; selectKanji(kanjiItems[kanjiIndex].character,false); },8000);
-      }).catch(function(error){ chartSections.innerHTML='<p class="focus-note">'+escapeHtml(error.message)+'</p>'; });
+      }).catch(function(error){ if(window.showKoreanLessonLoadError?.(chartSections,"catalog"))return; chartSections.innerHTML='<p class="focus-note">'+escapeHtml(error.message)+'</p>'; });
       document.addEventListener("click",function(event){ var button=event.target.closest("[data-kanji]"); if(button) selectKanji(button.dataset.kanji,true); });
       var chartDialog=document.querySelector("#kanji-chart");
       document.querySelector(".chart-open").addEventListener("click",function(){ chartDialog.showModal(); });
@@ -276,13 +310,14 @@
 
       var script = document.createElement("script");
       script.src = loaderUrl;
+      script.addEventListener("error",function(){window.showKoreanLessonLoadError?.(loadingBar,"player");});
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           progressBarFull.style.width = 100 * progress + "%";
               }).then((unityInstance) => {
                 loadingBar.style.display = "none";
               }).catch((message) => {
-                alert(message);
+                if(!window.showKoreanLessonLoadError?.(loadingBar,"player")) alert(message);
               });
             };
 
