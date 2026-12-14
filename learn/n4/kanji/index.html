@@ -113,10 +113,34 @@
         return readings && readings.length ? readings.map(renderReading).join('<span class="reading-separator">, </span>') : '<span class="no-reading">—</span>';
       }
       var chinese=false, korean=false, translatedMeanings={};
+      const indonesianFeatured = {
+        "不": { meaning: "tidak · bukan", word: "tidak praktis", example: "Kota ini kurang praktis untuk ditinggali." },
+        "世": { meaning: "dunia · zaman", word: "dunia", example: "Saya ingin berkeliling dunia." },
+        "主": { meaning: "utama · pemilik", word: "suami saya", example: "Suami saya pandai memasak." },
+        "事": { meaning: "hal · urusan", word: "pekerjaan", example: "Saya memulai pekerjaan baru." },
+        "京": { meaning: "ibu kota", word: "Tokyo", example: "Saya akan bertemu teman di Tokyo." },
+        "仕": { meaning: "melayani · bekerja", word: "pekerjaan", example: "Kakak perempuan saya berangkat kerja." },
+        "代": { meaning: "menggantikan · generasi", word: "zaman", example: "Saya sedang meneliti zaman itu." },
+        "以": { meaning: "dari · berdasarkan", word: "sekurang-kurangnya", example: "Harap datang dalam rombongan tiga orang atau lebih." },
+        "住": { meaning: "tinggal · menetap", word: "alamat", example: "Silakan tulis alamat Anda di sini." },
+        "体": { meaning: "tubuh · bentuk", word: "tubuh", example: "Saya beristirahat agar tubuh pulih." },
+        "作": { meaning: "membuat · karya", word: "membuat", example: "Saya menyiapkan sarapan." },
+        "使": { meaning: "menggunakan · mengutus", word: "menggunakan", example: "Saya menggunakan pulpen ini." },
+        "借": { meaning: "meminjam", word: "meminjam", example: "Saya meminjam buku di perpustakaan." },
+        "元": { meaning: "asal · semula", word: "sehat · bersemangat", example: "Hari ini saya merasa bugar." },
+        "兄": { meaning: "kakak laki-laki", word: "kakak laki-laki saya", example: "Kakak laki-laki saya seorang mahasiswa." },
+        "公": { meaning: "umum · resmi", word: "taman", example: "Anak-anak sedang bermain di taman." },
+        "写": { meaning: "menyalin · memotret", word: "foto", example: "Saya mengambil satu foto." },
+        "冬": { meaning: "musim dingin", word: "musim dingin", example: "Salju turun pada musim dingin." },
+        "切": { meaning: "memotong", word: "memotong", example: "Saya menggunting kertas." },
+        "別": { meaning: "terpisah · berbeda", word: "secara terpisah", example: "Keduanya datang secara terpisah." },
+      };
+      let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
         var language=new URLSearchParams(window.location.search).get("studyLanguage") || localStorage.getItem("dramap.studyLanguage");
         chinese=language==="zh-CN";
         korean=language==="ko-KR";
+        indonesian=language==="id-ID";
       } catch {}
       if(korean){
         document.title="JLPT N4 한자 연습 | 일본어 학습 연구소";
@@ -177,6 +201,7 @@
         document.querySelector("[data-word-items]").after(exampleOriginal,exampleTranslation,exampleSpeaker);
       }
       function renderMeaningList(meanings, fallback, character) {
+        if (indonesian && indonesianFeatured[character]) return escapeHtml(indonesianFeatured[character].meaning);
         if(translatedMeanings[character]) return escapeHtml(translatedMeanings[character]);
         var values=meanings && meanings.length ? meanings : [fallback];
         return values.filter(Boolean).map(escapeHtml).join('<span class="meaning-separator"> · </span>');
@@ -201,10 +226,15 @@
         }
         document.querySelector("[data-focus-meaning]").innerHTML=renderMeaningList(complete.meanings,item.englishMeaning,item.character);
         document.querySelector("[data-chart-kanji]").textContent=item.character;
-        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(translatedMeanings[item.character]||item.englishMeaning);
+        const localized = indonesian ? indonesianFeatured[character] : undefined;
+        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(localized?.meaning || translatedMeanings[item.character] || item.englishMeaning);
         document.querySelector("[data-focus-strokes]").textContent=chinese ? "共 "+item.strokeCount+" 画" : korean ? item.strokeCount+"획" : "Written in "+item.strokeCount+(item.strokeCount===1?" stroke":" strokes");
         document.querySelector("[data-focus-tip]").innerHTML='<span class="reading-line"><b>On</b> '+renderReadingList(complete.on)+'</span><span class="reading-line"><b>Kun</b> '+renderReadingList(complete.kun)+'</span>';
-        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(item.exampleEnglish))+'</small></strong></span>';
+        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(localized?.word || item.exampleEnglish))+'</small></strong></span>';
+        if (localized?.example) {
+          document.querySelector("[data-word-items]").insertAdjacentHTML("beforeend",
+            '<span lang="ja">'+escapeHtml(item.exampleSentence)+'<small lang="id-ID">'+escapeHtml(localized.example)+'</small></span>');
+        }
         document.querySelectorAll("[data-kanji]").forEach(function(button){ button.classList.toggle("active",button.dataset.kanji===character); });
         if(exampleSpeaker){
           currentKoreanExample=koreanExamples[item.character];
@@ -280,7 +310,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261214-unity-id1";
+      var webglBuildVersion = "20261214-unity-id2";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
