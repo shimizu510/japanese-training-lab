@@ -113,10 +113,38 @@
         return readings && readings.length ? readings.map(renderReading).join('<span class="reading-separator">, </span>') : '<span class="no-reading">—</span>';
       }
       var chinese=false,korean=false,chineseMeanings={},koreanKanji={};
+      const indonesianFeatured = {
+        "一": { meaning: "satu", word: "nomor satu · paling", example: "Pilih nomor satu." },
+        "二": { meaning: "dua", word: "Februari", example: "Pergi ke Jepang pada bulan Februari." },
+        "三": { meaning: "tiga", word: "tiga orang", example: "Bermain bertiga." },
+        "四": { meaning: "empat", word: "nomor empat", example: "Pilih nomor empat." },
+        "五": { meaning: "lima", word: "lima yen", example: "Ada koin lima yen." },
+        "六": { meaning: "enam", word: "pukul enam", example: "Bangun pukul enam." },
+        "七": { meaning: "tujuh", word: "tujuh batang", example: "Ada tujuh batang pensil." },
+        "八": { meaning: "delapan", word: "pukul delapan", example: "Pergi ke sekolah pukul delapan." },
+        "九": { meaning: "sembilan", word: "nomor sembilan", example: "Pilih nomor sembilan." },
+        "十": { meaning: "sepuluh", word: "sepuluh orang", example: "Ada sepuluh siswa." },
+        "百": { meaning: "seratus", word: "seratus yen", example: "Ini seratus yen." },
+        "千": { meaning: "seribu", word: "seribu yen", example: "Harga bukunya seribu yen." },
+        "万": { meaning: "sepuluh ribu", word: "sepuluh ribu yen", example: "Ini sepuluh ribu yen." },
+        "円": { meaning: "yen · lingkaran", word: "seratus yen", example: "Harga rotinya seratus yen." },
+        "日": { meaning: "hari · matahari", word: "setiap hari", example: "Membaca buku setiap hari." },
+        "月": { meaning: "bulan", word: "Senin", example: "Pergi ke sekolah pada hari Senin." },
+        "火": { meaning: "api", word: "Selasa", example: "Bertemu teman pada hari Selasa." },
+        "水": { meaning: "air", word: "Rabu", example: "Membeli air pada hari Rabu." },
+        "木": { meaning: "pohon · kayu", word: "Kamis", example: "Membaca buku pada hari Kamis." },
+        "金": { meaning: "emas · uang", word: "uang", example: "Membayar." },
+        "土": { meaning: "tanah", word: "Sabtu", example: "Beristirahat pada hari Sabtu." },
+        "年": { meaning: "tahun", word: "tahun ini", example: "Tahun ini adalah tahun yang baik." },
+        "時": { meaning: "waktu · jam", word: "pukul satu", example: "Sekarang pukul satu." },
+        "分": { meaning: "menit · bagian", word: "lima menit", example: "Tunggu lima menit lagi." }
+      };
+      let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
         var studyLanguage=new URLSearchParams(location.search).get("studyLanguage") || localStorage.getItem("dramap.studyLanguage");
         chinese=studyLanguage==="zh-CN";
         korean=studyLanguage==="ko-KR";
+        indonesian=studyLanguage==="id-ID";
       } catch {}
       if(korean){
         document.title="JLPT N5 한자 연습 | 일본어 학습 연구소";
@@ -166,6 +194,7 @@
         });
       }
       function renderMeaningList(meanings, fallback, character) {
+        if (indonesian && indonesianFeatured[character]) return escapeHtml(indonesianFeatured[character].meaning);
         if(koreanKanji[character]?.meaning) return escapeHtml(koreanKanji[character].meaning);
         if(chineseMeanings[character]) return escapeHtml(chineseMeanings[character]);
         var values=meanings && meanings.length ? meanings : [fallback];
@@ -187,10 +216,15 @@
         document.querySelector("[data-focus-reading]").textContent=item.primaryReading;
         document.querySelector("[data-focus-meaning]").innerHTML=renderMeaningList(complete.meanings,item.englishMeaning,item.character);
         document.querySelector("[data-chart-kanji]").textContent=item.character;
-        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(koreanKanji[character]?.meaning||chineseMeanings[character]||item.englishMeaning);
+        const localized = indonesian ? indonesianFeatured[character] : undefined;
+        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(localized?.meaning||koreanKanji[character]?.meaning||chineseMeanings[character]||item.englishMeaning);
         document.querySelector("[data-focus-strokes]").textContent=chinese ? "共 "+item.strokeCount+" 画" : korean ? item.strokeCount+"획" : "Written in "+item.strokeCount+(item.strokeCount===1?" stroke":" strokes");
         document.querySelector("[data-focus-tip]").innerHTML='<span class="reading-line"><b>'+(korean?"음독":"On")+'</b> '+renderReadingList(complete.on)+'</span><span class="reading-line"><b>'+(korean?"훈독":"Kun")+'</b> '+renderReadingList(complete.kun)+'</span>';
-        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(item.exampleEnglish))+'</small></strong></span>';
+        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(localized?.word || item.exampleEnglish))+'</small></strong></span>';
+        if (localized?.example) {
+          document.querySelector("[data-word-items]").insertAdjacentHTML("beforeend",
+            '<span lang="ja">'+escapeHtml(item.exampleSentence)+'<small lang="id-ID">'+escapeHtml(localized.example)+'</small></span>');
+        }
         koreanExample=koreanKanji[character]?.example||"";
         if(koreanExample)
           document.querySelector("[data-word-items]").insertAdjacentHTML("beforeend",'<span>'+escapeHtml(item.exampleSentence)+'<small>'+escapeHtml(koreanExample)+'</small></span>');
