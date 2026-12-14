@@ -1480,6 +1480,14 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "Meaning": "Arti", "On": "On’yomi", "Kun": "Kun’yomi",
+    "Repeat": "Ulangi", "Resume": "Lanjutkan", "Start Over": "Mulai dari awal",
+    "No results": "Tidak ada hasil", "Open course": "Buka kursus",
+    "Read manga": "Baca manga", "Read the manga": "Baca manga", "Open lesson": "Buka pelajaran",
+    "See every course": "Lihat semua kursus", "Today's plan": "Rencana hari ini",
+    "Build my plan": "Susun rencana belajar saya",
+    "Choose when and where to start": "Pilih waktu dan tempat belajar",
+    "Choose when and where you will start": "Pilih waktu dan tempat belajar",
     "BY YUJI @ JAPAN": "OLEH YUJI DI JEPANG",
     "Train one small step. Keep moving.": "Berlatih sedikit demi sedikit. Terus maju.",
     "Your result will shape the next step.": "Hasil latihan menentukan langkah berikutnya.",
@@ -1607,6 +1615,15 @@
     const exact = activeEntries.get(normalized);
     if (exact) return value.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, before, after) => before + exact + after);
     if (indonesian) {
+      let chart = normalized.match(/^APP (N[1-5]) KANJI · ([\d,]+) CHARACTERS$/);
+      if (chart) return `Kanji ${chart[1]} di aplikasi · ${chart[2]} aksara`;
+      chart = normalized.match(/^All ([\d,]+) characters used by the DraMap (N[1-5]) Kanji course\.$/);
+      if (chart) return `Semua ${chart[1]} aksara dalam kursus kanji ${chart[2]} DraMap.`;
+      chart = normalized.match(/^(?:(Close) )?(N[1-5]) (Kanji list|KANJI QUEST|KANJI FOCUS)$/);
+      if (chart) {
+        const label = { "Kanji list": "Daftar kanji", "KANJI QUEST": "Latihan kanji", "KANJI FOCUS": "Kanji pilihan" }[chart[3]];
+        return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
+      }
       let match = normalized.match(/^TODAY'S (\d+)-MINUTE SESSION$/);
       if (match) return `SESI ${match[1]} MENIT HARI INI`;
       match = normalized.match(/^(\d+):(\d{2}) of (\d+) min( · goal reached)?$/);
@@ -1801,8 +1818,9 @@
   function localize(node) {
     if (indonesian && node.nodeType === Node.ELEMENT_NODE) {
       const heading = node.matches("#today-title") ? node : node.querySelector("#today-title");
-      if (heading && heading.textContent.replace(/\s+/g, " ").trim() === "Master N1 Kanjimeanings andreadings.") {
-        heading.textContent = "Pelajari arti dan cara baca kanji N1";
+      const kanjiHeading = heading?.textContent.replace(/\s+/g, " ").trim().match(/^Master (N[1-5]) Kanji\s*meanings and\s*readings\.$/);
+      if (kanjiHeading) {
+        heading.textContent = `Pelajari arti dan cara baca kanji ${kanjiHeading[1]}`;
       }
     }
     const element = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
