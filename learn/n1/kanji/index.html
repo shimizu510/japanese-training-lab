@@ -114,11 +114,11 @@
       }
       var chinese=false, korean=false, translatedMeanings={};
       const indonesianFeatured = {
-        "亜": { meaning: "Asia (singkatan) · tingkat kedua", word: "seng" },
-        "哀": { meaning: "kesedihan · duka · rasa iba", word: "kesedihan yang mendalam" },
-        "挨": { meaning: "mendekat · mendesak", word: "salam · sapaan" },
-        "曖": { meaning: "samar · tidak jelas", word: "samar · ambigu" },
-        "握": { meaning: "menggenggam · memegang erat", word: "kekuatan genggaman" }
+        "亜": { meaning: "Asia (singkatan) · tingkat kedua", word: "seng", example: "Logam ini disebut seng." },
+        "哀": { meaning: "kesedihan · duka · rasa iba", word: "kesedihan yang mendalam", example: "Orang zaman dahulu membangun mercusuar bernuansa sendu untuk memandu kapal kayu yang tampak lusuh." },
+        "挨": { meaning: "mendekat · mendesak", word: "salam · sapaan", example: "Saya bingung bagaimana harus menyapa." },
+        "曖": { meaning: "samar · tidak jelas", word: "samar · ambigu", example: "Arti kalimat ini tidak jelas." },
+        "握": { meaning: "menggenggam · memegang erat", word: "kekuatan genggaman", example: "Genggamannya sangat kuat." }
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -178,23 +178,24 @@
         legend.lastChild.nodeValue="。";
       }
       var koreanExamples={}, translatedExample, japaneseExample, exampleSpeaker;
-      if(korean){
+      if(korean || indonesian){
         japaneseExample=document.createElement("p");
         japaneseExample.lang="ja";
         translatedExample=document.createElement("p");
         exampleSpeaker=document.createElement("button");
         exampleSpeaker.type="button";
-        exampleSpeaker.textContent="한국어로 예문 뜻 듣기";
+        exampleSpeaker.textContent=indonesian ? "Dengarkan arti contoh kalimat" : "한국어로 예문 뜻 듣기";
         exampleSpeaker.hidden=true;
         document.querySelector("[data-word-items]").after(japaneseExample,translatedExample,exampleSpeaker);
         exampleSpeaker.addEventListener("click",function(){
           var synthesis=window.speechSynthesis;
           if(exampleSpeaker.hidden||!synthesis||typeof SpeechSynthesisUtterance==="undefined")return;
-          var voice=synthesis.getVoices().find(function(candidate){return /^ko(?:[-_]|$)/i.test(candidate.lang);});
+          var voicePattern=indonesian ? /^id(?:[-_]|$)/i : /^ko(?:[-_]|$)/i;
+          var voice=synthesis.getVoices().find(function(candidate){return voicePattern.test(candidate.lang);});
           if(!voice)return;
           window.clearInterval(focusTimer);
           var utterance=new SpeechSynthesisUtterance(translatedExample.textContent);
-          utterance.lang="ko-KR";
+          utterance.lang=indonesian ? "id-ID" : "ko-KR";
           utterance.voice=voice;
           synthesis.speak(utterance);
         });
@@ -216,11 +217,11 @@
       function selectKanji(character, manual) {
         var item=kanjiItems.find(function(entry){ return entry.character===character; });
         if (!item) return;
-        if(korean){
-          var example=koreanExamples[item.character];
+        if(korean || indonesian){
+          var example=indonesian ? indonesianFeatured[item.character]?.example : koreanExamples[item.character];
           japaneseExample.textContent=item.exampleSentence;
-          translatedExample.textContent=example||"";
-          translatedExample.lang=example?"ko-KR":"en";
+          translatedExample.textContent=example || (indonesian ? item.exampleSentenceEnglish || "" : "");
+          translatedExample.lang=example ? (indonesian ? "id-ID" : "ko-KR") : "en";
           exampleSpeaker.hidden=!example;
         }
         var complete=kanjiReadings[character] || {on:item.onyomi || [],kun:item.kunyomi || []};
