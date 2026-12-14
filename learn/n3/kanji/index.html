@@ -113,10 +113,39 @@
         return readings && readings.length ? readings.map(renderReading).join('<span class="reading-separator">, </span>') : '<span class="no-reading">—</span>';
       }
       var chinese=false, korean=false, translatedMeanings={};
+      const indonesianFeatured = {
+        "身": { meaning: "tubuh · diri", word: "tubuh", example: "Saya menggerakkan tubuh setiap hari." },
+        "無": { meaning: "tidak ada · tanpa", word: "memaksakan diri · mustahil", example: "Jangan memaksakan diri." },
+        "台": { meaning: "alas · panggung · pencacah mesin", word: "dapur", example: "Saya memasak di dapur." },
+        "可": { meaning: "boleh · dapat", word: "mungkin · bisa", example: "Saya bisa ikut kalau pekan depan." },
+        "合": { meaning: "cocok · bergabung", word: "lulus", example: "Saya lulus ujian." },
+        "部": { meaning: "bagian · divisi", word: "bagian", example: "Tolong baca bagian ini." },
+        "彼": { meaning: "dia laki-laki", word: "dia laki-laki", example: "Dia akan datang ke Jepang bulan depan." },
+        "内": { meaning: "dalam · bagian dalam", word: "isi", example: "Saya memeriksa isinya." },
+        "実": { meaning: "kenyataan · buah", word: "dalam praktik", example: "Saya akan mencoba memakainya langsung." },
+        "当": { meaning: "tepat · mengenai", word: "benar · sungguh", example: "Itu kisah nyata." },
+        "戦": { meaning: "bertempur · perang", word: "perang", example: "Saya mempelajari sejarah perang." },
+        "性": { meaning: "sifat · jenis kelamin", word: "kepribadian", example: "Dia berkepribadian ceria." },
+        "対": { meaning: "lawan · pasangan", word: "menentang · tidak setuju", example: "Saya tidak setuju dengan pendapat itu." },
+        "関": { meaning: "berkaitan · penghalang", word: "hubungan", example: "Hubungan mereka berdua berubah." },
+        "感": { meaning: "perasaan · kesan", word: "merasakan", example: "Saya merasakan hangatnya musim semi." },
+        "定": { meaning: "menetapkan · tetap", word: "rencana", example: "Saya menentukan rencana untuk besok." },
+        "政": { meaning: "pemerintahan · politik", word: "politik", example: "Kami membicarakan politik." },
+        "経": { meaning: "melewati · mengelola", word: "pengalaman", example: "Pengalaman itu berguna." },
+        "法": { meaning: "hukum · cara", word: "cara · metode", example: "Saya memikirkan cara lain." },
+        "取": { meaning: "mengambil · memperoleh", word: "menerima", example: "Saya sudah menerima paketnya." },
+        "所": { meaning: "tempat · lokasi", word: "tempat", example: "Mari tentukan tempat bertemu." },
+        "現": { meaning: "muncul · sekarang", word: "saat ini", example: "Saat ini saya tinggal di Tokyo." },
+        "最": { meaning: "paling · ter-", word: "akhir-akhir ini", example: "Akhir-akhir ini saya semakin sibuk." },
+        "化": { meaning: "berubah · menjadi", word: "perubahan", example: "Saya terkejut melihat perubahan kota ini." },
+        "民": { meaning: "rakyat · warga", word: "warga kota", example: "Warga kota berkumpul di taman." },
+      };
+      let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
         var studyLanguage=new URLSearchParams(location.search).get("studyLanguage") || localStorage.getItem("dramap.studyLanguage");
         chinese=studyLanguage==="zh-CN";
         korean=studyLanguage==="ko-KR";
+        indonesian=studyLanguage==="id-ID";
       } catch {}
       if(korean){
         document.title="JLPT N3 한자 연습 | 일본어 학습 연구소";
@@ -169,6 +198,7 @@
         });
       }
       function renderMeaningList(meanings, fallback, character) {
+        if (indonesian && indonesianFeatured[character]) return escapeHtml(indonesianFeatured[character].meaning);
         if(translatedMeanings[character]) return escapeHtml(translatedMeanings[character]);
         var values=meanings && meanings.length ? meanings : [fallback];
         return values.filter(Boolean).map(escapeHtml).join('<span class="meaning-separator"> · </span>');
@@ -196,10 +226,15 @@
         document.querySelector("[data-focus-reading]").textContent=item.primaryReading;
         document.querySelector("[data-focus-meaning]").innerHTML=renderMeaningList(complete.meanings,item.englishMeaning,item.character);
         document.querySelector("[data-chart-kanji]").textContent=item.character;
-        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(translatedMeanings[item.character]||item.englishMeaning);
+        const localized = indonesian ? indonesianFeatured[character] : undefined;
+        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(localized?.meaning || translatedMeanings[item.character] || item.englishMeaning);
         document.querySelector("[data-focus-strokes]").textContent=chinese ? "共 "+item.strokeCount+" 画" : (korean?item.strokeCount+"획":"Written in "+item.strokeCount+(item.strokeCount===1?" stroke":" strokes"));
         document.querySelector("[data-focus-tip]").innerHTML='<span class="reading-line"><b>On</b> '+renderReadingList(complete.on)+'</span><span class="reading-line"><b>Kun</b> '+renderReadingList(complete.kun)+'</span>';
-        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(item.exampleEnglish))+'</small></strong></span>';
+        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(localized?.word || item.exampleEnglish))+'</small></strong></span>';
+        if (localized?.example) {
+          document.querySelector("[data-word-items]").insertAdjacentHTML("beforeend",
+            '<span lang="ja">'+escapeHtml(item.exampleSentence)+'<small lang="id-ID">'+escapeHtml(localized.example)+'</small></span>');
+        }
         document.querySelectorAll("[data-kanji]").forEach(function(button){ button.classList.toggle("active",button.dataset.kanji===character); });
         if (manual) window.clearInterval(focusTimer);
       }
