@@ -148,7 +148,17 @@
         "唄": { meaning: "lagu · nyanyian", word: "nyanyian", example: "Nyanyikan lagu pengantar tidur." },
         "鬱": { meaning: "murung · depresi", word: "kemurungan · depresi", example: "Aku jadi murung." },
         "畝": { meaning: "guludan · bedengan", word: "guludan", example: "Dalam perkuliahan, diperkenalkan contoh konkret guludan." },
-        "浦": { meaning: "teluk · pesisir", word: "teluk · pesisir", example: "Bulan lalu kakak laki-laki saya membangun rumah sendiri di Urawa." }
+        "浦": { meaning: "teluk · pesisir", word: "teluk · pesisir", example: "Bulan lalu kakak laki-laki saya membangun rumah sendiri di Urawa." },
+        "詠": { meaning: "menggubah atau melantunkan puisi", word: "pelantunan puisi", example: "Saya membaca artikel koran tentang pelantunan puisi." },
+        "影": { meaning: "bayangan · sosok", word: "bayangan", example: "Itu bayangan." },
+        "衛": { meaning: "menjaga · melindungi", word: "pengawal pribadi", example: "Pengawal raja menjadi pokok pembicaraan." },
+        "疫": { meaning: "wabah · penyakit menular", word: "pengendalian penyakit menular", example: "Laporan itu menganalisis kondisi pengendalian penyakit menular saat ini, misalnya lewat karantina dan disinfeksi." },
+        "益": { meaning: "manfaat · laba", word: "laba", example: "Apakah laba itu belum termasuk pajak?" },
+        "悦": { meaning: "gembira · senang", word: "sangat gembira", example: "Dia duduk di sana, gembira melihat kegagalan saya." },
+        "謁": { meaning: "menghadap penguasa", word: "audiensi", example: "Pembawa berita itu mendapat kesempatan menghadap raja." },
+        "閲": { meaning: "memeriksa · membaca", word: "membaca di tempat", example: "Terbitan berkala tidak boleh dibawa keluar dari ruang baca." },
+        "沿": { meaning: "menyusuri · di sepanjang", word: "di sepanjang jalur kereta", example: "Upacara penerimaan mahasiswa baru sudah selesai. Kampusnya berada di sepanjang jalur kereta yang sama." },
+        "炎": { meaning: "nyala api · radang", word: "nyala api", example: "Kecilkan apinya." },
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -208,24 +218,24 @@
         legend.lastChild.nodeValue="。";
       }
       var koreanExamples={}, translatedExample, japaneseExample, exampleSpeaker;
-      if(korean || indonesian){
+      if(korean){
         japaneseExample=document.createElement("p");
         japaneseExample.lang="ja";
         translatedExample=document.createElement("p");
         exampleSpeaker=document.createElement("button");
         exampleSpeaker.type="button";
-        exampleSpeaker.textContent=indonesian ? "Dengarkan arti contoh kalimat" : "한국어로 예문 뜻 듣기";
+        exampleSpeaker.textContent="한국어로 예문 뜻 듣기";
         exampleSpeaker.hidden=true;
         document.querySelector("[data-word-items]").after(japaneseExample,translatedExample,exampleSpeaker);
         exampleSpeaker.addEventListener("click",function(){
           var synthesis=window.speechSynthesis;
           if(exampleSpeaker.hidden||!synthesis||typeof SpeechSynthesisUtterance==="undefined")return;
-          var voicePattern=indonesian ? /^id(?:[-_]|$)/i : /^ko(?:[-_]|$)/i;
+          var voicePattern=/^ko(?:[-_]|$)/i;
           var voice=synthesis.getVoices().find(function(candidate){return voicePattern.test(candidate.lang);});
           if(!voice)return;
           window.clearInterval(focusTimer);
           var utterance=new SpeechSynthesisUtterance(translatedExample.textContent);
-          utterance.lang=indonesian ? "id-ID" : "ko-KR";
+          utterance.lang="ko-KR";
           utterance.voice=voice;
           synthesis.speak(utterance);
         });
@@ -246,14 +256,37 @@
       }
       if (indonesian) document.title = "Latihan Kanji JLPT N1 Gratis – 1.136 Kanji Penting | Laboratorium Belajar Bahasa Jepang";
 
+      const exampleAudio = indonesian ? [
+        ["ja-JP", "Dengarkan kalimat bahasa Jepang", /^ja(?:[-_]|$)/i],
+        ["id-ID", "Dengarkan arti contoh kalimat", /^id(?:[-_]|$)/i],
+      ].map(([locale, label, voicePattern]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.hidden = true;
+        let text = "";
+        button.addEventListener("click", () => {
+          const synthesis = window.speechSynthesis;
+          if (!text || !synthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+          const voice = synthesis.getVoices().find(candidate => voicePattern.test(candidate.lang));
+          if (!voice) return;
+          window.clearInterval(focusTimer);
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = locale;
+          utterance.voice = voice;
+          synthesis.speak(utterance);
+        });
+        return { button, update(value) { text = value || ""; button.hidden = !text; } };
+      }) : [];
+
       function selectKanji(character, manual) {
         var item=kanjiItems.find(function(entry){ return entry.character===character; });
         if (!item) return;
-        if(korean || indonesian){
-          var example=indonesian ? indonesianFeatured[item.character]?.example : koreanExamples[item.character];
+        if(korean){
+          var example=koreanExamples[item.character];
           japaneseExample.textContent=item.exampleSentence;
-          translatedExample.textContent=example || (indonesian ? item.exampleSentenceEnglish || "" : "");
-          translatedExample.lang=example ? (indonesian ? "id-ID" : "ko-KR") : "en";
+          translatedExample.textContent=example || "";
+          translatedExample.lang=example ? "ko-KR" : "en";
           exampleSpeaker.hidden=!example;
         }
         var complete=kanjiReadings[character] || {on:item.onyomi || [],kun:item.kunyomi || []};
@@ -267,6 +300,17 @@
         document.querySelector("[data-focus-tip]").innerHTML='<span class="reading-line"><b>'+(chinese?"音读":korean?"음독":"On")+'</b> '+renderReadingList(complete.on)+'</span><span class="reading-line"><b>'+(chinese?"训读":korean?"훈독":"Kun")+'</b> '+renderReadingList(complete.kun)+'</span>';
         document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml((indonesian && indonesianFeatured[item.character]?.word) || item.exampleEnglish))+'</small></strong></span>';
         document.querySelectorAll("[data-kanji]").forEach(function(button){ button.classList.toggle("active",button.dataset.kanji===character); });
+        if (indonesian) {
+          const translatedSentence = indonesianFeatured[character]?.example;
+          const exampleBox = document.querySelector("[data-word-items]");
+          exampleBox.insertAdjacentHTML("beforeend", '<span lang="ja">'+escapeHtml(item.exampleSentence)+'</span>');
+          const sentence = translatedSentence || item.exampleSentenceEnglish;
+          if (sentence) exampleBox.insertAdjacentHTML("beforeend",
+            '<span lang="'+(translatedSentence ? "id-ID" : "en")+'">'+escapeHtml(sentence)+'</span>');
+          exampleAudio[0].update(item.exampleSentence);
+          exampleAudio[1].update(translatedSentence);
+          document.querySelector("[data-word-items]").append(...exampleAudio.map(control => control.button));
+        }
         if (manual) window.clearInterval(focusTimer);
       }
 
@@ -334,7 +378,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261214-unity-id4";
+      var webglBuildVersion = "20261215-unity-id5";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {

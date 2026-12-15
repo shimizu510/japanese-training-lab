@@ -174,6 +174,16 @@
         "担": { meaning: "memikul · bertanggung jawab", word: "bertanggung jawab", example: "Saya yang bertugas di bagian penerimaan." },
         "効": { meaning: "efek · khasiat", word: "dampak", example: "Metode ini memberikan dampak yang besar." },
         "賞": { meaning: "hadiah · penghargaan", word: "penghargaan", example: "Karya itu meraih penghargaan besar." },
+        "星": { meaning: "bintang", word: "bintang", example: "Bintang yang terang terlihat di langit." },
+        "復": { meaning: "kembali · pulih", word: "pemulihan", example: "Kondisi tubuh saya berangsur pulih." },
+        "片": { meaning: "sebelah · pecahan", word: "salah satu dari sepasang", example: "Saya tidak bisa menemukan sebelah sepatu saya." },
+        "並": { meaning: "berbaris · biasa", word: "mengantre", example: "Orang-orang sedang mengantre di depan toko." },
+        "底": { meaning: "dasar · bagian terbawah", word: "dasar", example: "Ada kunci di dasar kotak." },
+        "温": { meaning: "hangat", word: "suhu", example: "Saya mengatur suhu ruangan." },
+        "軽": { meaning: "ringan · kecil", word: "ringan", example: "Tas ini ringan dan mudah dibawa." },
+        "録": { meaning: "mencatat · merekam", word: "pencatatan", example: "Saya mencatat suhu setiap hari." },
+        "腰": { meaning: "pinggang · punggung bawah", word: "pinggang", example: "Pinggang saya sakit setelah duduk lama." },
+        "著": { meaning: "penulis · mencolok", word: "penulis", example: "Saya bertemu penulis buku itu di sebuah ceramah." },
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -270,6 +280,29 @@
       }
       if (indonesian) document.title = "Latihan Kanji JLPT N2 Gratis – 350 Kanji Penting | Laboratorium Belajar Bahasa Jepang";
 
+      const exampleAudio = indonesian ? [
+        ["ja-JP", "Dengarkan kalimat bahasa Jepang", /^ja(?:[-_]|$)/i],
+        ["id-ID", "Dengarkan arti contoh kalimat", /^id(?:[-_]|$)/i],
+      ].map(([locale, label, voicePattern]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.hidden = true;
+        let text = "";
+        button.addEventListener("click", () => {
+          const synthesis = window.speechSynthesis;
+          if (!text || !synthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+          const voice = synthesis.getVoices().find(candidate => voicePattern.test(candidate.lang));
+          if (!voice) return;
+          window.clearInterval(focusTimer);
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = locale;
+          utterance.voice = voice;
+          synthesis.speak(utterance);
+        });
+        return { button, update(value) { text = value || ""; button.hidden = !text; } };
+      }) : [];
+
       function selectKanji(character, manual) {
         var item=kanjiItems.find(function(entry){ return entry.character===character; });
         if (!item) return;
@@ -295,6 +328,12 @@
             '<span lang="ja">'+escapeHtml(item.exampleSentence)+'<small lang="id-ID">'+escapeHtml(localized.example)+'</small></span>');
         }
         document.querySelectorAll("[data-kanji]").forEach(function(button){ button.classList.toggle("active",button.dataset.kanji===character); });
+        if (indonesian) {
+          const translatedSentence = indonesianFeatured[character]?.example;
+          exampleAudio[0].update(item.exampleSentence);
+          exampleAudio[1].update(translatedSentence);
+          document.querySelector("[data-word-items]").append(...exampleAudio.map(control => control.button));
+        }
         if (manual) window.clearInterval(focusTimer);
       }
 
@@ -362,7 +401,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261214-unity-id4";
+      var webglBuildVersion = "20261215-unity-id5";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {

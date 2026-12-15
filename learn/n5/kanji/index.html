@@ -289,6 +289,29 @@
       }
       if (indonesian) document.title = "Latihan Kanji JLPT N5 Gratis – 103 Kanji Penting | Laboratorium Belajar Bahasa Jepang";
 
+      const exampleAudio = indonesian ? [
+        ["ja-JP", "Dengarkan kalimat bahasa Jepang", /^ja(?:[-_]|$)/i],
+        ["id-ID", "Dengarkan arti contoh kalimat", /^id(?:[-_]|$)/i],
+      ].map(([locale, label, voicePattern]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.hidden = true;
+        let text = "";
+        button.addEventListener("click", () => {
+          const synthesis = window.speechSynthesis;
+          if (!text || !synthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+          const voice = synthesis.getVoices().find(candidate => voicePattern.test(candidate.lang));
+          if (!voice) return;
+          window.clearInterval(focusTimer);
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = locale;
+          utterance.voice = voice;
+          synthesis.speak(utterance);
+        });
+        return { button, update(value) { text = value || ""; button.hidden = !text; } };
+      }) : [];
+
       function selectKanji(character, manual) {
         var item=kanjiItems.find(function(entry){ return entry.character===character; });
         if (!item) return;
@@ -310,6 +333,12 @@
         if(koreanExample)
           document.querySelector("[data-word-items]").insertAdjacentHTML("beforeend",'<span>'+escapeHtml(item.exampleSentence)+'<small>'+escapeHtml(koreanExample)+'</small></span>');
         document.querySelectorAll("[data-kanji]").forEach(function(button){ button.classList.toggle("active",button.dataset.kanji===character); });
+        if (indonesian) {
+          const translatedSentence = indonesianFeatured[character]?.example;
+          exampleAudio[0].update(item.exampleSentence);
+          exampleAudio[1].update(translatedSentence);
+          document.querySelector("[data-word-items]").append(...exampleAudio.map(control => control.button));
+        }
         if (manual) window.clearInterval(focusTimer);
       }
 
@@ -380,7 +409,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261214-unity-id4";
+      var webglBuildVersion = "20261215-unity-id5";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
