@@ -380,9 +380,10 @@
         document.querySelector("[data-focus-strokes]").textContent=chinese ? "共 "+item.strokeCount+" 画" : korean ? item.strokeCount+"획" : "Written in "+item.strokeCount+(item.strokeCount===1?" stroke":" strokes");
         document.querySelector("[data-focus-tip]").innerHTML='<span class="reading-line"><b>On</b> '+renderReadingList(complete.on)+'</span><span class="reading-line"><b>Kun</b> '+renderReadingList(complete.kun)+'</span>';
         document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(localized?.word || item.exampleEnglish))+'</small></strong></span>';
-        if (localized?.example) {
+        if (indonesian) {
+          const sentence = localized?.example || item.exampleSentenceEnglish || "";
           document.querySelector("[data-word-items]").insertAdjacentHTML("beforeend",
-            '<span lang="ja">'+escapeHtml(item.exampleSentence)+'<small lang="id-ID">'+escapeHtml(localized.example)+'</small></span>');
+            '<span lang="ja">'+escapeHtml(item.exampleSentence)+'<small lang="'+(localized?.example ? "id-ID" : "en")+'">'+escapeHtml(sentence)+'</small></span>');
         }
         document.querySelectorAll("[data-kanji]").forEach(function(button){ button.classList.toggle("active",button.dataset.kanji===character); });
         if(exampleSpeaker){
@@ -437,6 +438,7 @@
 
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");
+      if (indonesian) canvas.setAttribute("aria-label", "Latihan kanji N4 di DraMap");
       var loadingBar = document.querySelector("#unity-loading-bar");
       var progressBarFull = document.querySelector("#unity-progress-bar-full");
       var warningBanner = document.querySelector("#unity-warning");
