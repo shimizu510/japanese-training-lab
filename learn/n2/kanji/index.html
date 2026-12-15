@@ -113,10 +113,24 @@
         return readings && readings.length ? readings.map(renderReading).join('<span class="reading-separator">, </span>') : '<span class="no-reading">—</span>';
       }
       var chinese=false, korean=false, translatedMeanings={};
+      const indonesianFeatured = {
+        "谷": { meaning: "lembah", word: "lembah", example: "Sungai mengalir melalui lembah." },
+        "奥": { meaning: "bagian terdalam · belakang", word: "bagian belakang", example: "Ada meja di bagian belakang ruangan." },
+        "再": { meaning: "lagi · kembali", word: "melanjutkan kembali", example: "Kami akan melanjutkan pelajaran pekan depan." },
+        "血": { meaning: "darah", word: "darah", example: "Jari saya berdarah." },
+        "算": { meaning: "menghitung", word: "menghitung", example: "Saya menghitung jumlah keseluruhannya." },
+        "象": { meaning: "gajah · gejala", word: "fenomena", example: "Saya menyelidiki fenomena ini." },
+        "清": { meaning: "bersih · jernih", word: "kebersihan", example: "Saya menjaga kebersihan ruangan." },
+        "技": { meaning: "teknik · keterampilan", word: "teknologi", example: "Saya mempelajari teknologi baru." },
+        "州": { meaning: "negara bagian · wilayah", word: "negara bagian", example: "Ada danau besar di negara bagian itu." },
+        "領": { meaning: "wilayah · bidang", word: "bidang", example: "Ini bidang keahlian saya." },
+      };
+      let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
         var studyLanguage=new URLSearchParams(location.search).get("studyLanguage") || localStorage.getItem("dramap.studyLanguage");
         chinese=studyLanguage==="zh-CN";
         korean=studyLanguage==="ko-KR";
+        indonesian=studyLanguage==="id-ID";
       } catch {}
       if(korean){
         document.title="JLPT N2 한자 연습 | 일본어 학습 연구소";
@@ -191,6 +205,7 @@
         });
       }
       function renderMeaningList(meanings, fallback, character) {
+        if (indonesian && indonesianFeatured[character]) return escapeHtml(indonesianFeatured[character].meaning);
         if(translatedMeanings[character]) return escapeHtml(translatedMeanings[character]);
         var values=meanings && meanings.length ? meanings : [fallback];
         return values.filter(Boolean).map(escapeHtml).join('<span class="meaning-separator"> · </span>');
@@ -218,10 +233,15 @@
         document.querySelector("[data-focus-reading]").textContent=item.primaryReading;
         document.querySelector("[data-focus-meaning]").innerHTML=renderMeaningList(complete.meanings,item.englishMeaning,item.character);
         document.querySelector("[data-chart-kanji]").textContent=item.character;
-        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(translatedMeanings[item.character]||item.englishMeaning);
+        const localized = indonesian ? indonesianFeatured[character] : undefined;
+        document.querySelector("[data-chart-reading]").textContent=item.primaryReading+" · "+(localized?.meaning || translatedMeanings[item.character] || item.englishMeaning);
         document.querySelector("[data-focus-strokes]").textContent=chinese ? "共 "+item.strokeCount+" 画" : (korean?item.strokeCount+"획":"Written in "+item.strokeCount+(item.strokeCount===1?" stroke":" strokes"));
         document.querySelector("[data-focus-tip]").innerHTML='<span class="reading-line"><b>'+(chinese?"音读":korean?"음독":"On")+'</b> '+renderReadingList(complete.on)+'</span><span class="reading-line"><b>'+(chinese?"训读":korean?"훈독":"Kun")+'</b> '+renderReadingList(complete.kun)+'</span>';
-        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(item.exampleEnglish))+'</small></strong></span>';
+        document.querySelector("[data-word-items]").innerHTML='<span><strong>'+renderExampleWord(item)+'<small>'+escapeHtml(item.exampleReading)+(chinese?(chineseExamples[item.character]?" · "+escapeHtml(chineseExamples[item.character]):""):korean?(koreanExampleWords[item.character]?" · "+escapeHtml(koreanExampleWords[item.character]):""):" · "+escapeHtml(localized?.word || item.exampleEnglish))+'</small></strong></span>';
+        if (localized?.example) {
+          document.querySelector("[data-word-items]").insertAdjacentHTML("beforeend",
+            '<span lang="ja">'+escapeHtml(item.exampleSentence)+'<small lang="id-ID">'+escapeHtml(localized.example)+'</small></span>');
+        }
         document.querySelectorAll("[data-kanji]").forEach(function(button){ button.classList.toggle("active",button.dataset.kanji===character); });
         if (manual) window.clearInterval(focusTimer);
       }
