@@ -244,6 +244,8 @@
         var isOkurigana=index===0 && after && /^[ぁ-ゖゝゞ]+$/.test(after);
         return before+'<span class="example-kanji">'+escapeHtml(item.character)+'</span>'+(isOkurigana?'<span class="example-okurigana">'+escapeHtml(after)+'</span>':escapeHtml(after));
       }
+      if (indonesian) document.title = "Latihan Kanji JLPT N1 Gratis – 1.136 Kanji Penting | Laboratorium Belajar Bahasa Jepang";
+
       function selectKanji(character, manual) {
         var item=kanjiItems.find(function(entry){ return entry.character===character; });
         if (!item) return;
@@ -292,7 +294,7 @@
         kanjiReadings=results[1].characters || {};
         translatedMeanings=results[2] || {};
         koreanExamples=results[3] || {};
-        chartSections.innerHTML='<section><h3>'+(chinese?"N1 汉字 · "+kanjiItems.length+" 字":"APP N1 KANJI · "+kanjiItems.length+" CHARACTERS")+'</h3><div class="chart-grid">'+kanjiItems.map(function(item){ var complete=kanjiReadings[item.character] || {on:[],kun:[],meanings:[item.englishMeaning]}; return '<button type="button" data-kanji="'+escapeHtml(item.character)+'"><span class="chart-kanji">'+escapeHtml(item.character)+'</span><span class="chart-meaning"><b>'+(chinese?"含义":korean?"뜻":"Meaning")+'</b> '+renderMeaningList(complete.meanings,item.englishMeaning,item.character)+'</span><span class="chart-reading"><b>'+(chinese?"音读":korean?"음독":"On")+'</b> '+renderReadingList(complete.on)+'</span><span class="chart-reading"><b>'+(chinese?"训读":korean?"훈독":"Kun")+'</b> '+renderReadingList(complete.kun)+'</span></button>'; }).join("")+'</div></section>';
+        chartSections.innerHTML='<section><h3>'+(indonesian?"Kanji N1 · "+kanjiItems.length+" karakter":chinese?"N1 汉字 · "+kanjiItems.length+" 字":"APP N1 KANJI · "+kanjiItems.length+" CHARACTERS")+'</h3><div class="chart-grid">'+kanjiItems.map(function(item){ var complete=kanjiReadings[item.character] || {on:[],kun:[],meanings:[item.englishMeaning]}; return '<button type="button" data-kanji="'+escapeHtml(item.character)+'"><span class="chart-kanji">'+escapeHtml(item.character)+'</span><span class="chart-meaning"><b>'+(chinese?"含义":korean?"뜻":"Meaning")+'</b> '+renderMeaningList(complete.meanings,item.englishMeaning,item.character)+'</span><span class="chart-reading"><b>'+(chinese?"音读":korean?"음독":"On")+'</b> '+renderReadingList(complete.on)+'</span><span class="chart-reading"><b>'+(chinese?"训读":korean?"훈독":"Kun")+'</b> '+renderReadingList(complete.kun)+'</span></button>'; }).join("")+'</div></section>';
         selectKanji(kanjiItems[0].character,false);
         focusTimer=window.setInterval(function(){ kanjiIndex=(kanjiIndex+1)%kanjiItems.length; selectKanji(kanjiItems[kanjiIndex].character,false); },8000);
       }).catch(function(error){ if(window.showKoreanLessonLoadError?.(chartSections,"catalog"))return; chartSections.innerHTML='<p class="focus-note">'+escapeHtml(error.message)+'</p>'; });
