@@ -254,7 +254,10 @@
         var isOkurigana=index===0 && after && /^[ぁ-ゖゝゞ]+$/.test(after);
         return before+'<span class="example-kanji">'+escapeHtml(item.character)+'</span>'+(isOkurigana?'<span class="example-okurigana">'+escapeHtml(after)+'</span>':escapeHtml(after));
       }
-      if (indonesian) document.title = "Latihan Kanji JLPT N1 Gratis – 1.136 Kanji Penting | Laboratorium Belajar Bahasa Jepang";
+      if (indonesian) {
+        document.title = "Latihan Kanji JLPT N1 Gratis – 1.136 Kanji Penting | Laboratorium Belajar Bahasa Jepang";
+        document.querySelector(".page-footer p:last-child").textContent = "© DraMap / Belajar Bahasa Jepang";
+      }
 
       const exampleAudio = indonesian ? [
         ["ja-JP", "Dengarkan kalimat bahasa Jepang", /^ja(?:[-_]|$)/i],
@@ -379,7 +382,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261215-unity-id6";
+      var webglBuildVersion = "20261215-unity-id7";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
