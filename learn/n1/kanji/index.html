@@ -268,6 +268,16 @@
         "緩": { meaning: "longgar · mengendur", word: "pelonggaran", example: "Tekanan antara pasokan dan permintaan mulai mereda." },
         "憾": { meaning: "menyesalkan", word: "penyesalan", example: "Hal ini sungguh sangat disayangkan." },
         "還": { meaning: "kembali · mengembalikan", word: "ulang tahun ke-60", example: "Besok kakek dari pihak ibu saya merayakan ulang tahunnya yang ke-60." },
+        "環": { meaning: "cincin · lingkaran", word: "lingkungan", example: "Dia menyesuaikan diri dengan lingkungannya." },
+        "艦": { meaning: "kapal perang", word: "kapal perang", example: "Kami berhasil menghancurkan kapal utama musuh!" },
+        "鑑": { meaning: "cermin · teladan", word: "menikmati karya seni", example: "Hobi saya mendengarkan musik." },
+        "玩": { meaning: "bermain · mempermainkan", word: "mainan", example: "Mainan itu terbuat dari kayu." },
+        "眼": { meaning: "mata · bola mata", word: "mata", example: "Penelitian itu memperdalam pemahaman kami tentang bagian mata." },
+        "頑": { meaning: "teguh · keras kepala", word: "keras kepala", example: "Dia keras kepala." },
+        "企": { meaning: "merencanakan · mengupayakan", word: "perusahaan", example: "Kitab Undang-Undang Dagang dapat dianggap sebagai hukum yang mengatur perusahaan." },
+        "伎": { meaning: "keterampilan · seni pertunjukan", word: "kabuki", example: "Kamu tahu kabuki?" },
+        "岐": { meaning: "persimpangan · cabang", word: "Gifu", example: "Kami pergi ke Gifu." },
+        "忌": { meaning: "berpantang · berkabung", word: "peringatan hari wafat", example: "Peringatan hari wafat menjadi pokok pembahasan." },
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -494,7 +504,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261215-unity-id18";
+      var webglBuildVersion = "20261215-unity-id19";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
