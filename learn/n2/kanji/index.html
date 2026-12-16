@@ -296,6 +296,9 @@
       if (indonesian) {
         document.title = "Latihan Kanji JLPT N2 Gratis – 350 Kanji Penting | Laboratorium Belajar Bahasa Jepang";
         document.querySelector(".page-footer p:last-child").textContent = "© DraMap / Belajar Bahasa Jepang";
+        document.querySelector(".kana-row").setAttribute("aria-label", "Pilih kanji pilihan N2");
+        document.querySelector(".player-column").setAttribute("aria-label", "Permainan belajar kanji N2");
+        document.querySelector(".global-promo-dock")?.setAttribute("aria-label", "Bicara dengan Yuji atau belajar lewat aplikasi");
       }
 
       const exampleAudio = indonesian ? [
