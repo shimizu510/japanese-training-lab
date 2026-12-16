@@ -231,6 +231,16 @@
         "補": { meaning: "melengkapi · menambah", word: "melengkapi", example: "Saya melengkapi informasi yang masih kurang." },
         "暴": { meaning: "kekerasan · menyingkap", word: "kekerasan", example: "Kami ingin mewujudkan masyarakat yang bebas dari kekerasan." },
         "課": { meaning: "bagian · pelajaran", word: "tugas", example: "Saya sudah mengumpulkan tugas minggu ini." },
+        "跡": { meaning: "jejak · bekas", word: "jejak kaki", example: "Jejak kaki masih terlihat di salju." },
+        "触": { meaning: "menyentuh · bersentuhan", word: "menyentuh", example: "Tolong jangan sentuh benda pameran." },
+        "玉": { meaning: "bola · permata", word: "bola", example: "Saya memasukkan bola kecil itu ke dalam kotak." },
+        "震": { meaning: "guncangan · gemetar", word: "gempa bumi", example: "Kami menyimpan persediaan air untuk berjaga-jaga jika terjadi gempa bumi." },
+        "億": { meaning: "seratus juta", word: "seratus juta", example: "Jumlah penduduknya melebihi seratus juta jiwa." },
+        "肩": { meaning: "bahu", word: "bahu", example: "Bahu saya sakit karena membawa tas yang berat." },
+        "劇": { meaning: "drama · pertunjukan", word: "pertunjukan teater", example: "Saya menonton pertunjukan teater di sekolah." },
+        "刺": { meaning: "menusuk · menyengat", word: "menyengat", example: "Seekor serangga menyengat lengan saya." },
+        "述": { meaning: "menyatakan · menguraikan", word: "menyatakan", example: "Saya menyampaikan pendapat saya dalam rapat." },
+        "輪": { meaning: "cincin · roda", word: "lingkaran", example: "Semua orang duduk membentuk lingkaran." },
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -456,7 +466,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261215-unity-id12";
+      var webglBuildVersion = "20261215-unity-id13";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
