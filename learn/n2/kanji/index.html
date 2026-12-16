@@ -313,6 +313,14 @@
         "希": { meaning: "berharap · langka", word: "harapan · pilihan", example: "Tolong tuliskan waktu yang Anda inginkan." },
         "甘": { meaning: "manis", word: "manis", example: "Buah ini sangat manis." },
         "湾": { meaning: "teluk", word: "teluk", example: "Ombak di dalam teluk tenang." },
+        "沈": { meaning: "tenggelam · terbenam", word: "terbenam", example: "Matahari terbenam di balik laut." },
+        "販": { meaning: "menjual", word: "penjualan", example: "Tiket dijual di stasiun." },
+        "欧": { meaning: "Eropa", word: "Eropa", example: "Saya mempelajari sejarah Eropa." },
+        "砂": { meaning: "pasir", word: "pasir", example: "Seorang anak sedang membuat bukit dari pasir." },
+        "尊": { meaning: "menghormati · mulia", word: "rasa hormat", example: "Saya menghormati senior saya yang berpengalaman." },
+        "紅": { meaning: "merah tua", word: "teh hitam", example: "Saya minum teh hitam pada sore hari." },
+        "複": { meaning: "ganda · lebih dari satu", word: "beberapa", example: "Saya memilih satu dari beberapa usulan." },
+        "泊": { meaning: "menginap · berlabuh", word: "menginap", example: "Saya menginap di hotel dekat stasiun." },
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -538,7 +546,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261215-unity-id20";
+      var webglBuildVersion = "20261215-unity-id21";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
