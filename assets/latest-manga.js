@@ -2,15 +2,19 @@
   'use strict';
   var root = document.querySelector('[data-latest-manga]');
   if (!root) return;
-  var chinese = false;
-  try { chinese = localStorage.getItem('dramap.studyLanguage') === 'zh-CN'; } catch (_) {}
+  var studyLanguage = new URLSearchParams(location.search).get('studyLanguage');
+  if (!['en', 'zh-CN', 'ko-KR', 'id-ID'].includes(studyLanguage)) {
+    try { studyLanguage = localStorage.getItem('dramap.studyLanguage'); } catch (_) {}
+  }
+  var chinese = studyLanguage === 'zh-CN';
+  var indonesian = studyLanguage === 'id-ID';
   var isReader = root.hasAttribute('data-manga-reader');
   var storyId = new URLSearchParams(location.search).get('story');
   var summary = root.querySelector('[data-latest-manga-summary]');
   var image = root.querySelector('[data-latest-manga-image]');
   var buttons = root.querySelectorAll('[data-latest-manga-language]');
 
-  fetch(new URL('assets/manga-catalog.json', document.baseURI), { cache: 'no-cache' })
+  fetch(new URL('assets/manga-catalog.json?v=20261217-id-manga', document.baseURI), { cache: 'no-cache' })
     .then(function (response) {
       if (!response.ok) throw new Error('Catalog unavailable');
       return response.json();
@@ -28,10 +32,10 @@
       var title = root.querySelector('[data-latest-manga-title]');
       function setLanguage(language) {
         var japanese = language === 'ja';
-        title.textContent = chinese && manga.titleZh ? manga.titleZh : japanese && manga.titleJa ? manga.titleJa : manga.title;
-        summary.textContent = chinese && manga.summaryZh ? manga.summaryZh : japanese && manga.summaryJa ? manga.summaryJa : manga.summary;
+        title.textContent = indonesian && manga.titleId ? manga.titleId : chinese && manga.titleZh ? manga.titleZh : japanese && manga.titleJa ? manga.titleJa : manga.title;
+        summary.textContent = indonesian && manga.summaryId ? manga.summaryId : chinese && manga.summaryZh ? manga.summaryZh : japanese && manga.summaryJa ? manga.summaryJa : manga.summary;
         image.src = manga.images[language];
-        image.alt = (japanese ? '日本語版：' : 'English edition: ') + title.textContent;
+        image.alt = (indonesian ? (japanese ? 'Edisi bahasa Jepang: ' : 'Edisi bahasa Inggris: ') : japanese ? '日本語版：' : 'English edition: ') + title.textContent;
         image.hidden = false;
         buttons.forEach(function (button) {
           var active = button.dataset.latestMangaLanguage === language;
@@ -49,9 +53,9 @@
       buttons.forEach(function (button) {
         button.addEventListener('click', function () { setLanguage(button.dataset.latestMangaLanguage); });
       });
-      setLanguage(isReader || chinese ? 'ja' : 'en');
+      setLanguage(isReader || indonesian || chinese ? 'ja' : 'en');
       root.hidden = false;
       root.style.removeProperty('display');
     })
-    .catch(function () { if (isReader) summary.textContent = 'This manga could not be loaded.'; });
+    .catch(function () { if (isReader) summary.textContent = (indonesian ? 'Manga ini gagal dimuat.' : 'This manga could not be loaded.'); });
 })();

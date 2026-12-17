@@ -1602,6 +1602,16 @@
     "N3 Grammar & Reading": "Tata Bahasa & Membaca N3",
     "N4 Grammar & Reading": "Tata Bahasa & Membaca N4",
     "N5 Grammar & Reading": "Tata Bahasa & Membaca N5",
+    "TODAY’S ONE NEXT STEP": "LANGKAH BELAJAR HARI INI",
+    "TODAY'S ONE NEXT STEP": "LANGKAH BELAJAR HARI INI",
+    "Read from the upper right toward the lower left.": "Baca dari kanan atas ke kiri bawah.",
+    "Look for evidence in the story.": "Cari petunjuk dalam cerita untuk menjawab soal.",
+    "Read the Japanese edition first.": "Baca edisi bahasa Jepang terlebih dahulu.",
+    "Start the questions →": "Mulai menjawab soal →",
+    "▣ Read the manga again": "▣ Baca ulang manga",
+    "This manga could not be loaded.": "Manga ini gagal dimuat.",
+    "Japanese edition:": "Edisi bahasa Jepang:",
+    "English edition:": "Edisi bahasa Inggris:",
     "Learn in the app": "Belajar di aplikasi", "Learn in App": "Belajar di aplikasi",
     "Start in app": "Mulai di aplikasi", "Continue in the app": "Lanjutkan di aplikasi",
     "Assessment": "Tes tingkat", "Courses": "Kursus", "All courses": "Semua kursus",
@@ -1707,6 +1717,8 @@
         return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
       }
       const levelName = level => activeEntries.get(level) || level;
+      const weeklyDays = normalized.match(/^(\d+)\/(\d+) active days? this week$/);
+      if (weeklyDays) return `${weeklyDays[1]} dari ${weeklyDays[2]} hari belajar minggu ini`;
       const sessionPlan = normalized.match(/^(\d+)-minute plan$/);
       if (sessionPlan) return `Rencana ${sessionPlan[1]} menit`;
       if (normalized.toLowerCase() === "correct") return "benar";
