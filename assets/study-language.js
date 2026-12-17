@@ -1612,6 +1612,14 @@
     "This manga could not be loaded.": "Manga ini gagal dimuat.",
     "Japanese edition:": "Edisi bahasa Jepang:",
     "English edition:": "Edisi bahasa Inggris:",
+    "Manga language": "Bahasa edisi manga",
+    "Read the related feature →": "Baca artikel terkait →",
+    "Start at the upper right and follow panels 1–6.": "Mulai dari kanan atas, lalu ikuti panel 1–6.",
+    "WEB + DRAMAP · LAST 7 DAYS": "WEB + DRAMAP · 7 HARI TERAKHIR",
+    "TAP ANY DAY TO EDIT TIME · ICON · LESSONS": "PILIH HARI UNTUK MENGUBAH WAKTU, IKON, ATAU PELAJARAN",
+    "My plan": "Rencana saya",
+    "Review": "Ulasan",
+    "Roadmap": "Peta belajar",
     "Learn in the app": "Belajar di aplikasi", "Learn in App": "Belajar di aplikasi",
     "Start in app": "Mulai di aplikasi", "Continue in the app": "Lanjutkan di aplikasi",
     "Assessment": "Tes tingkat", "Courses": "Kursus", "All courses": "Semua kursus",
@@ -1717,6 +1725,13 @@
         return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
       }
       const levelName = level => activeEntries.get(level) || level;
+      const remaining = normalized.match(/^(\d+)\/(\d+) days? · about (\d+) min left$/);
+      if (remaining) return `${remaining[1]} dari ${remaining[2]} hari · tersisa sekitar ${remaining[3]} menit`;
+      const markedLesson = normalized.match(/^(.* · )(N[1-5]) (Kanji|Vocabulary|Grammar & Reading)$/);
+      if (markedLesson) {
+        const skill = { Kanji: "Kanji", Vocabulary: "Kosakata", "Grammar & Reading": "Tata Bahasa & Membaca" }[markedLesson[3]];
+        return `${markedLesson[1]}${skill} ${markedLesson[2]}`;
+      }
       const weeklyDays = normalized.match(/^(\d+)\/(\d+) active days? this week$/);
       if (weeklyDays) return `${weeklyDays[1]} dari ${weeklyDays[2]} hari belajar minggu ini`;
       const sessionPlan = normalized.match(/^(\d+)-minute plan$/);
@@ -1726,7 +1741,7 @@
       if (question) return `SOAL ${question[1]} DARI ${question[2]} · ${levelName(question[3])}`;
       const seconds = normalized.match(/^(\d+)s$/);
       if (seconds) return `${seconds[1]} dtk`;
-      const assessmentStart = normalized.match(/^Start at (.+)$/);
+      const assessmentStart = normalized.match(/^Start at (Foundation|Hiragana|Katakana|N[1-5])$/);
       if (assessmentStart) return `Mulai dari tingkat ${levelName(assessmentStart[1])}`;
       const assessmentIntro = normalized.match(/^The check begins at (.+)\. Correct answers can move up; difficulty moves the check down\. Each question has a 20-second limit\.$/);
       if (assessmentIntro) return `Tes dimulai dari tingkat ${levelName(assessmentIntro[1])}. Jawaban benar dapat menaikkan tingkat kesulitan. Jika soal terlalu sulit, tingkat kesulitan akan turun. Waktu untuk setiap soal adalah 20 detik.`;

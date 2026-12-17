@@ -39,6 +39,14 @@
         image.hidden = false;
         buttons.forEach(function (button) {
           var active = button.dataset.latestMangaLanguage === language;
+          if (indonesian) {
+            const label = button.dataset.latestMangaLanguage === 'ja' ? 'Bahasa Jepang' : 'Bahasa Inggris';
+            const level = button.querySelector('[data-latest-manga-ja-level]');
+            if (level) {
+              const firstText = Array.from(button.childNodes).find(node => node.nodeType === Node.TEXT_NODE);
+              if (firstText) firstText.textContent = label + ' ';
+            } else button.textContent = label;
+          }
           button.classList.toggle('active', active);
           button.setAttribute('aria-pressed', String(active));
         });
