@@ -9,7 +9,7 @@
   function storyIndex(){return Math.min(config.stories.length-1,readerOverride===null?Math.floor(index/2):readerOverride);} function localIndex(){return index%2;} function story(){return config.stories[storyIndex()];}
   function text(selector,value){var node=root.querySelector(selector);if(node)node.textContent=value;}
   var language=query.get('studyLanguage');
-  if(!['en','ko-KR','zh-CN'].includes(language)){
+  if(!['en','ko-KR','zh-CN','id-ID'].includes(language)){
     try{language=localStorage.getItem('dramap.studyLanguage');}catch(_){}
   }
   var chinese=language==='zh-CN';
@@ -17,31 +17,41 @@
     button.textContent=button.dataset.mangaLanguage==='ja'?'日文版':'英文版';
   });
   var korean=language==='ko-KR' && config.stories.some(function(item){return item.ko;});
+  var indonesian=language==='id-ID';
+  if(indonesian)root.querySelectorAll('[data-manga-language]').forEach(function(button){
+    button.textContent=button.dataset.mangaLanguage==='ja'?'Bahasa Jepang':'Bahasa Inggris';
+  });
+  var indonesianLabels={
+    'Loading manga…':'Memuat manga…','The manga image could not be loaded.':'Gambar manga gagal dimuat.',
+    'Start the questions →':'Mulai menjawab soal →','▣ Read the manga again':'▣ Baca ulang manga',
+    'Correct! ':'Benar! ','Not quite. ':'Belum tepat. ','Look for evidence in the story.':'Cari petunjuk dalam cerita.'
+  };
   var koreanCourseTitle=(config.level==='FOUNDATION'?'기초':config.level)+' 만화';
-  function storyTranslation(){return korean?story().ko:chinese?story().zh:null;}
+  function storyTranslation(){return indonesian?story().id:korean?story().ko:chinese?story().zh:null;}
   function localized(english,chineseText,koreanText){
+    if(indonesian)return indonesianLabels[english]||english;
     return korean?koreanText||english:chinese?chineseText||english:english;
   }
   function speakGuidance(text) {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
     var voices=speechSynthesis.getVoices();
-    var voice=korean?voices.find(function(v){return /^ko(?:[-_]|$)/i.test(v.lang);}):
+    var voice=indonesian?voices.find(function(v){return /^id(?:[-_]|$)/i.test(v.lang);}):korean?voices.find(function(v){return /^ko(?:[-_]|$)/i.test(v.lang);}):
       voices.find(function(v){return /^zh[-_]CN$/i.test(v.lang);}) ||
       voices.find(function(v){return /^zh[-_]Hans(?:[-_]CN)?$/i.test(v.lang);});
     if (!voice) return;
     var utterance=new SpeechSynthesisUtterance(text);
-    utterance.lang=korean?'ko-KR':voice.lang;
+    utterance.lang=indonesian?'id-ID':korean?'ko-KR':voice.lang;
     utterance.voice=voice;
     speechSynthesis.cancel();
     speechSynthesis.speak(utterance);
   }
   var speakButton;
-  if (config.stories.some(function(item){return item.zh||item.ko;})) {
+  if (config.stories.some(function(item){return item.zh||item.ko||item.id;})) {
     speakButton = document.createElement('button');
     speakButton.type = 'button';
     speakButton.className = 'manga-secondary';
-    speakButton.textContent = korean?'문제와 어휘 듣기':'朗读';
-    speakButton.lang = korean?'ko-KR':'zh-CN';
+    speakButton.textContent = indonesian?'Dengarkan soal dan kosakata':korean?'문제와 어휘 듣기':'朗读';
+    speakButton.lang = indonesian?'id-ID':korean?'ko-KR':'zh-CN';
     root.querySelector('[data-question]').after(speakButton);
     speakButton.onclick = function() {
       var translation = storyTranslation();
@@ -56,8 +66,8 @@
     var item=story(), translation=storyTranslation();
     text('[data-ui="lessonTitle"]',translation ? translation.title : item.title);
     text('[data-ui="quizRail"]',localized(item.rail||initialRail||'Look for evidence in the story.','请在漫画中找出答题依据。','만화에서 답의 근거를 찾아보세요.'));
-    text('[data-ui="readerHint"]',translation ? (korean?'오른쪽 위에서 왼쪽 아래로 읽으세요. ':'请从右上角读到左下角。') + translation.notes : item.hint||'Read from the upper right toward the lower left.');
-    if(korean||chinese)text('[data-ui="readerTitle"]',korean?'일본어판부터 읽어 보세요.':'请先阅读日文版。');
+    text('[data-ui="readerHint"]',translation ? (indonesian?'Baca dari kanan atas ke kiri bawah. ':korean?'오른쪽 위에서 왼쪽 아래로 읽으세요. ':'请从右上角读到左下角。') + translation.notes : item.hint||'Read from the upper right toward the lower left.');
+    if(indonesian||korean||chinese)text('[data-ui="readerTitle"]',indonesian?'Baca edisi bahasa Jepang terlebih dahulu.':korean?'일본어판부터 읽어 보세요.':'请先阅读日文版。');
     if(initialReaderKicker) text('[data-ui="readerKicker"]',localized(initialReaderKicker,'阅读漫画','만화 읽기'));
     text('[data-start-questions]',localized('Start the questions →','开始答题 →','문제 풀기 →'));
     text('[data-reread]',localized('▣ Read the manga again','▣ 重读漫画','▣ 만화 다시 읽기'));
@@ -65,9 +75,16 @@
   }
   function showReader(){update();reader.hidden=false;quiz.hidden=true;complete.hidden=true;progress.style.width=Math.round(index*100/questions.length)+'%';load('ja');reader.scrollIntoView({behavior:'smooth',block:'start'});}
   function showQuiz(){if(readerOverride!==null){index=storyTranslation() ? (Math.floor(saved/2)===readerOverride && saved<questions.length ? saved : readerOverride*2) : (saved<questions.length?Math.min(questions.length-1,saved):readerOverride*2);readerOverride=null;}update();reader.hidden=true;quiz.hidden=false;complete.hidden=true;render();quiz.scrollIntoView({behavior:'smooth',block:'start'});}
-  function render(){locked=false;var translation=storyTranslation(),item=translation ? translation.questions[localIndex()] : questions[index];if(speakButton)speakButton.hidden=!translation;text('[data-question-count]',localized('Question '+(localIndex()+1)+' of 2','第 '+(localIndex()+1)+' 题，共 2 题','문제 '+(localIndex()+1)+' / 2'));text('[data-question-number]',String(localIndex()+1).padStart(2,'0'));text('[data-question]',item.q);var feedback=root.querySelector('[data-feedback]');feedback.textContent='';feedback.className='quiz-feedback';var choices=root.querySelector('[data-choices]');choices.innerHTML='';item.c.forEach(function(label,i){var button=document.createElement('button');button.type='button';button.className='quiz-choice';button.textContent=label;button.onclick=function(){choose(i);};choices.appendChild(button);});}
+  function render(){locked=false;var translation=storyTranslation(),item=translation ? translation.questions[localIndex()] : questions[index];if(speakButton)speakButton.hidden=!translation;text('[data-question-count]',indonesian?'Soal '+(localIndex()+1)+' dari 2':localized('Question '+(localIndex()+1)+' of 2','第 '+(localIndex()+1)+' 题，共 2 题','문제 '+(localIndex()+1)+' / 2'));text('[data-question-number]',String(localIndex()+1).padStart(2,'0'));text('[data-question]',item.q);var feedback=root.querySelector('[data-feedback]');feedback.textContent='';feedback.className='quiz-feedback';var choices=root.querySelector('[data-choices]');choices.innerHTML='';item.c.forEach(function(label,i){var button=document.createElement('button');button.type='button';button.className='quiz-choice';button.textContent=label;button.onclick=function(){choose(i);};choices.appendChild(button);});}
   function showCompletion() {
-    if (korean) {
+    if (indonesian) {
+      text('[data-complete] .complete-mark','Selesai');
+      text('[data-complete] .manga-kicker','Latihan manga selesai');
+      text('[data-complete] h2','Semua cerita sudah dibaca!');
+      text('[data-complete] h2 + p','Anda telah membaca '+config.stories.length+' cerita dan menjawab semua soal.');
+      text('[data-read-again]','Baca lagi');
+      text('[data-complete] .manga-primary','Kembali ke daftar kursus →');
+    } else if (korean) {
       text('[data-complete] .complete-mark','완료');
       text('[data-complete] .manga-kicker',koreanCourseTitle+' 학습 완료');
       text('[data-complete] h2','모든 이야기를 읽었어요!');

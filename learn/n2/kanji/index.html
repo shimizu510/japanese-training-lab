@@ -21,7 +21,7 @@
 <title>Free JLPT N2 Kanji Practice – 350 Essential Kanji | Japanese Training Lab</title>
     <link rel="shortcut icon" href="../../hiragana/favicon.ico">
     <link rel="stylesheet" href="../../hiragana/assets/style.css?v=20261017102500">
-  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script src="/japanese-training-lab/assets/study-language-handoff.js?v=20261214-id3"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261217-id-schedule"></script></head>
+  <link rel="stylesheet" href="/japanese-training-lab/assets/live-status.css?v=1"><script defer src="/japanese-training-lab/assets/live-status.js?v=1"></script><script src="/japanese-training-lab/assets/study-language-handoff.js?v=20261214-id3"></script><script defer src="/japanese-training-lab/assets/study-language.js?v=20261217-id-editor"></script></head>
   <body>
     <header class="site-header">
       <a class="brand" href="../../../" aria-label="Japanese Training Lab home">
@@ -359,6 +359,16 @@
         "幅": { meaning: "lebar · rentang", word: "lebar", example: "Saya mengukur lebar meja." },
         "童": { meaning: "anak · kanak-kanak", word: "anak-anak", example: "Anak-anak sedang bermain di taman." },
         "虫": { meaning: "serangga · kutu", word: "serangga", example: "Ada serangga kecil di atas daun." },
+        "埋": { meaning: "mengubur · menimbun", word: "mengisi · menimbun", example: "Saya mengisi lubang itu dengan tanah." },
+        "舟": { meaning: "perahu", word: "perahu kecil", example: "Kami menyeberangi sungai dengan perahu kecil." },
+        "闇": { meaning: "kegelapan", word: "kegelapan", example: "Cahaya muncul di tengah kegelapan." },
+        "棒": { meaning: "tongkat · batang", word: "tongkat", example: "Saya menggeser ranting itu dengan tongkat panjang." },
+        "貨": { meaning: "barang dagangan · mata uang", word: "muatan barang", example: "Barang angkutan dibawa dengan kereta api." },
+        "肌": { meaning: "kulit", word: "kulit", example: "Kulit saya menjadi kering pada musim dingin." },
+        "臓": { meaning: "organ dalam", word: "organ tubuh", example: "Jantung adalah organ yang penting." },
+        "塩": { meaning: "garam", word: "garam", example: "Saya menambahkan sedikit garam ke dalam masakan." },
+        "均": { meaning: "merata · seimbang", word: "rata-rata", example: "Saya menghitung nilai rata-rata." },
+        "湖": { meaning: "danau", word: "danau", example: "Air danau itu jernih." },
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -584,7 +594,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261215-unity-id24";
+      var webglBuildVersion = "20261215-unity-id25";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {

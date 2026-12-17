@@ -1620,6 +1620,42 @@
     "My plan": "Rencana saya",
     "Review": "Ulasan",
     "Roadmap": "Peta belajar",
+    "Plan this day.": "Atur jadwal hari ini.",
+    "Add as many lessons as you need. The first lesson appears on the week card.": "Tambahkan pelajaran sesuai kebutuhan. Pelajaran pertama ditampilkan di kartu mingguan.",
+    "＋ Add another lesson": "＋ Tambahkan pelajaran lain",
+    "Monday": "Senin",
+    "Tuesday": "Selasa",
+    "Wednesday": "Rabu",
+    "Thursday": "Kamis",
+    "Friday": "Jumat",
+    "Saturday": "Sabtu",
+    "Sunday": "Minggu",
+    "MON": "SEN",
+    "TUE": "SEL",
+    "WED": "RAB",
+    "THU": "KAM",
+    "FRI": "JUM",
+    "SAT": "SAB",
+    "SUN": "MIN",
+    "Lesson time": "Waktu belajar",
+    "Study icon": "Ikon kegiatan",
+    "Lesson course": "Kursus pelajaran",
+    "Foundation Manga (manual)": "Manga Dasar (pilihan manual)",
+    "N1 Vocabulary": "Kosakata N1",
+    "N1 Kanji": "Kanji N1",
+    "N1 Manga (manual)": "Manga (pilihan manual) N1",
+    "N2 Vocabulary": "Kosakata N2",
+    "N2 Kanji": "Kanji N2",
+    "N2 Manga (manual)": "Manga (pilihan manual) N2",
+    "N3 Vocabulary": "Kosakata N3",
+    "N3 Kanji": "Kanji N3",
+    "N3 Manga (manual)": "Manga (pilihan manual) N3",
+    "N4 Vocabulary": "Kosakata N4",
+    "N4 Kanji": "Kanji N4",
+    "N4 Manga (manual)": "Manga (pilihan manual) N4",
+    "N5 Vocabulary": "Kosakata N5",
+    "N5 Kanji": "Kanji N5",
+    "N5 Manga (manual)": "Manga (pilihan manual) N5",
     "Learn in the app": "Belajar di aplikasi", "Learn in App": "Belajar di aplikasi",
     "Start in app": "Mulai di aplikasi", "Continue in the app": "Lanjutkan di aplikasi",
     "Assessment": "Tes tingkat", "Courses": "Kursus", "All courses": "Semua kursus",
@@ -1725,6 +1761,13 @@
         return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
       }
       const levelName = level => activeEntries.get(level) || level;
+      const repeatDay = normalized.match(/^([A-Z]+) · REPEATS WEEKLY$/);
+      if (repeatDay) {
+        const day = repeatDay[1][0]+repeatDay[1].slice(1).toLowerCase();
+        return `${levelName(day).toUpperCase()} · BERULANG SETIAP MINGGU`;
+      }
+      const saveDay = normalized.match(/^Save (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/);
+      if (saveDay) return `Simpan jadwal ${levelName(saveDay[1])}`;
       const remaining = normalized.match(/^(\d+)\/(\d+) days? · about (\d+) min left$/);
       if (remaining) return `${remaining[1]} dari ${remaining[2]} hari · tersisa sekitar ${remaining[3]} menit`;
       const markedLesson = normalized.match(/^(.* · )(N[1-5]) (Kanji|Vocabulary|Grammar & Reading)$/);
