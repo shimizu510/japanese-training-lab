@@ -1567,6 +1567,22 @@
     "Start my first session": "Mulai sesi pertama saya",
     "Open this plan in DraMap": "Buka rencana ini di DraMap",
     "Level, goal and weekly plan included": "Termasuk tingkat, tujuan, dan jadwal mingguan",
+    "5-day plan": "Rencana 5 hari",
+    "created for this level": "untuk tingkat ini",
+    "on this device": "di perangkat ini",
+    "Start assessment": "Mulai tes penempatan",
+    "Build your personal route": "Susun rencana belajar Anda",
+    "Take the DraMap placement test and receive one clear starting course.": "Ikuti tes penempatan DraMap untuk mendapatkan rekomendasi kursus awal.",
+    "Keep Japanese one tap away": "Buka pelajaran bahasa Jepang dengan satu ketukan",
+    "Keep Japanese one tap away.": "Buka pelajaran bahasa Jepang dengan satu ketukan.",
+    "Start again tomorrow without thinking": "Lanjutkan belajar besok dengan mudah",
+    "Add this daily coach to your Home Screen, or continue the same level, routine and weekly target in DraMap.": "Tambahkan panduan belajar harian ini ke layar utama atau lanjutkan tingkat, rutinitas, dan target mingguan yang sama di DraMap.",
+    "Install Japanese Training Lab": "Pasang Laboratorium Belajar Bahasa Jepang",
+    "Get DraMap for iOS ↗": "Unduh DraMap untuk iOS ↗",
+    "My easiest daily time": "Waktu belajar yang paling mudah bagi saya",
+    "Add daily calendar reminder": "Tambahkan pengingat harian ke kalender",
+    "Choose a realistic time. Your calendar can remind you even when this site is closed.": "Pilih waktu yang sesuai dengan jadwal Anda. Kalender dapat mengingatkan Anda meski situs ini ditutup.",
+    "Your weekly curriculum is organized around this goal.": "Jadwal belajar mingguan disusun sesuai tujuan ini.",
     "Learn in the app": "Belajar di aplikasi", "Learn in App": "Belajar di aplikasi",
     "Start in app": "Mulai di aplikasi", "Continue in the app": "Lanjutkan di aplikasi",
     "Assessment": "Tes tingkat", "Courses": "Kursus", "All courses": "Semua kursus",
@@ -1672,6 +1688,9 @@
         return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
       }
       const levelName = level => activeEntries.get(level) || level;
+      const sessionPlan = normalized.match(/^(\d+)-minute plan$/);
+      if (sessionPlan) return `Rencana ${sessionPlan[1]} menit`;
+      if (normalized.toLowerCase() === "correct") return "benar";
       const question = normalized.match(/^QUESTION (\d+) OF (\d+) · (.+)$/);
       if (question) return `SOAL ${question[1]} DARI ${question[2]} · ${levelName(question[3])}`;
       const seconds = normalized.match(/^(\d+)s$/);
