@@ -1530,6 +1530,43 @@
     "WATCH & LEARN": "TONTON & BELAJAR",
     "LEARN IN THE APP": "BELAJAR DI APLIKASI",
     "Continue today\u2019s lesson": "Lanjutkan pelajaran hari ini",
+    "Find my level": "Cari tahu tingkat saya",
+    "Choose a Japanese level": "Pilih tingkat bahasa Jepang",
+    "Placement test": "Tes penempatan",
+    "Home": "Beranda",
+    "Find where your Japanese should begin.": "Cari tahu tingkat awal belajar bahasa Jepang Anda.",
+    "Choose your goal with an image, select a starting level from Foundation through N1, then let the check move up or down with your answers.": "Pilih tujuan dan tingkat awal dari Dasar hingga N1. Tes akan menyesuaikan tingkat kesulitan sesuai jawaban Anda.",
+    "One result. One next step.": "Temukan langkah awal Anda",
+    "Start over": "Mulai ulang",
+    "GOAL": "TUJUAN",
+    "First, choose your goal": "Pilih tujuan Anda terlebih dahulu",
+    "What future do you want in Japanese?": "Apa yang ingin Anda lakukan dengan bahasa Jepang?",
+    "Understand manga & anime": "Memahami manga dan anime",
+    "Work and do business in Japan": "Bekerja dan berbisnis di Jepang",
+    "Make Japanese friends": "Berteman dengan orang Jepang",
+    "Play games in Japanese": "Bermain gim dalam bahasa Jepang",
+    "Another goal": "Tujuan lain",
+    "Use my goal": "Gunakan tujuan saya",
+    "Write your own goal in your own words": "Tulis tujuan Anda dengan kata-kata sendiri",
+    "LEVEL CHECK": "TES TINGKAT",
+    "Choose a starting point": "Pilih tingkat awal",
+    "Where should the check begin?": "Dari tingkat mana tes sebaiknya dimulai?",
+    "Choose the closest level. If it feels too hard, the check automatically moves down.": "Pilih tingkat yang paling sesuai. Jika terasa terlalu sulit, tingkat kesulitan akan turun secara otomatis.",
+    "Basic words and early grammar": "Kosakata dan tata bahasa dasar",
+    "Everyday beginner Japanese": "Bahasa Jepang sehari-hari untuk pemula",
+    "Longer sentences and conversations": "Kalimat dan percakapan yang lebih panjang",
+    "Natural everyday expression": "Ungkapan alami sehari-hari",
+    "Work and news Japanese": "Bahasa Jepang untuk pekerjaan dan berita",
+    "Advanced and nuanced Japanese": "Bahasa Jepang tingkat lanjut dengan beragam nuansa",
+    "DraMap placement test": "Tes penempatan DraMap",
+    "Now check what you can recognize.": "Sekarang, mari uji apa yang sudah Anda pahami.",
+    "YOUR STARTING PLAN": "RENCANA BELAJAR AWAL ANDA",
+    "RECOMMENDED START": "TINGKAT AWAL YANG DISARANKAN",
+    "Review and edit my week": "Lihat dan ubah jadwal mingguan saya",
+    "Change each day, time or lesson": "Ubah hari, waktu, atau pelajaran",
+    "Start my first session": "Mulai sesi pertama saya",
+    "Open this plan in DraMap": "Buka rencana ini di DraMap",
+    "Level, goal and weekly plan included": "Termasuk tingkat, tujuan, dan jadwal mingguan",
     "Learn in the app": "Belajar di aplikasi", "Learn in App": "Belajar di aplikasi",
     "Start in app": "Mulai di aplikasi", "Continue in the app": "Lanjutkan di aplikasi",
     "Assessment": "Tes tingkat", "Courses": "Kursus", "All courses": "Semua kursus",
@@ -1635,6 +1672,10 @@
         return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
       }
       const levelName = level => activeEntries.get(level) || level;
+      const question = normalized.match(/^QUESTION (\d+) OF (\d+) · (.+)$/);
+      if (question) return `SOAL ${question[1]} DARI ${question[2]} · ${levelName(question[3])}`;
+      const seconds = normalized.match(/^(\d+)s$/);
+      if (seconds) return `${seconds[1]} dtk`;
       const assessmentStart = normalized.match(/^Start at (.+)$/);
       if (assessmentStart) return `Mulai dari tingkat ${levelName(assessmentStart[1])}`;
       const assessmentIntro = normalized.match(/^The check begins at (.+)\. Correct answers can move up; difficulty moves the check down\. Each question has a 20-second limit\.$/);
