@@ -1634,6 +1634,19 @@
         const label = { "Kanji list": "Daftar kanji", "KANJI QUEST": "Latihan kanji", "KANJI FOCUS": "Kanji pilihan" }[chart[3]];
         return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
       }
+      const levelName = level => activeEntries.get(level) || level;
+      const assessmentStart = normalized.match(/^Start at (.+)$/);
+      if (assessmentStart) return `Mulai dari tingkat ${levelName(assessmentStart[1])}`;
+      const assessmentIntro = normalized.match(/^The check begins at (.+)\. Correct answers can move up; difficulty moves the check down\. Each question has a 20-second limit\.$/);
+      if (assessmentIntro) return `Tes dimulai dari tingkat ${levelName(assessmentIntro[1])}. Jawaban benar dapat menaikkan tingkat kesulitan. Jika soal terlalu sulit, tingkat kesulitan akan turun. Waktu untuk setiap soal adalah 20 detik.`;
+      const savedSession = normalized.match(/^SESSION (\d+) SAVED · (\d+) DAY CHAIN$/);
+      if (savedSession) return `SESI ${savedSession[1]} TERSIMPAN · ${savedSession[2]} HARI BERTURUT-TURUT`;
+      const weekProgress = normalized.match(/^WEB \+ DRAMAP · LAST 7 DAYS · (\d+)\/(\d+) DAYS$/);
+      if (weekProgress) return `WEB + DRAMAP · 7 HARI TERAKHIR · ${weekProgress[1]}/${weekProgress[2]} HARI`;
+      const remainingPractice = normalized.match(/^(\d+) more active days? · about (\d+) minutes$/);
+      if (remainingPractice) return `Belajar ${remainingPractice[1]} hari lagi · sekitar ${remainingPractice[2]} menit`;
+      const fromDramap = normalized.match(/^CONTINUED FROM DRAMAP · (\d+)%$/);
+      if (fromDramap) return `MELANJUTKAN DARI DRAMAP · ${fromDramap[1]}%`;
       let match = normalized.match(/^TODAY'S (\d+)-MINUTE SESSION$/);
       if (match) return `SESI ${match[1]} MENIT HARI INI`;
       match = normalized.match(/^(\d+):(\d{2}) of (\d+) min( · goal reached)?$/);
