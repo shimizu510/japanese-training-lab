@@ -1656,6 +1656,14 @@
     "N5 Vocabulary": "Kosakata N5",
     "N5 Kanji": "Kanji N5",
     "N5 Manga (manual)": "Manga (pilihan manual) N5",
+    "Start with the Japanese edition.": "Mulai dengan edisi bahasa Jepang.",
+    "READ THE STORY": "BACA CERITANYA",
+    "Lesson progress": "Kemajuan pelajaran",
+    "YOUR PROGRESS": "KEMAJUAN ANDA",
+    "Read one manga, answer two questions, then continue.": "Baca satu manga, jawab dua soal, lalu lanjutkan.",
+    "Simple words. Five visual stories.": "Kata-kata sederhana dalam lima cerita bergambar.",
+    "Read Japanese.": "Baca dalam bahasa Jepang.",
+    "Follow five stories.": "Ikuti lima cerita.",
     "Learn in the app": "Belajar di aplikasi", "Learn in App": "Belajar di aplikasi",
     "Start in app": "Mulai di aplikasi", "Continue in the app": "Lanjutkan di aplikasi",
     "Assessment": "Tes tingkat", "Courses": "Kursus", "All courses": "Semua kursus",
@@ -1761,13 +1769,13 @@
         return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
       }
       const levelName = level => activeEntries.get(level) || level;
-      const repeatDay = normalized.match(/^([A-Z]+) · REPEATS WEEKLY$/);
+      const repeatDay = normalized.match(/^([A-Z]+)( \d+)? · REPEATS WEEKLY$/);
       if (repeatDay) {
         const day = repeatDay[1][0]+repeatDay[1].slice(1).toLowerCase();
-        return `${levelName(day).toUpperCase()} · BERULANG SETIAP MINGGU`;
+        return `${(activeEntries.get(repeatDay[1]) || levelName(day)).toUpperCase()}${repeatDay[2] || ""} · BERULANG SETIAP MINGGU`;
       }
-      const saveDay = normalized.match(/^Save (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/);
-      if (saveDay) return `Simpan jadwal ${levelName(saveDay[1])}`;
+      const saveDay = normalized.match(/^Save (Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)( \d+)?$/);
+      if (saveDay) return `Simpan jadwal ${activeEntries.get(saveDay[1].toUpperCase()) || levelName(saveDay[1])}${saveDay[2] || ""}`;
       const remaining = normalized.match(/^(\d+)\/(\d+) days? · about (\d+) min left$/);
       if (remaining) return `${remaining[1]} dari ${remaining[2]} hari · tersisa sekitar ${remaining[3]} menit`;
       const markedLesson = normalized.match(/^(.* · )(N[1-5]) (Kanji|Vocabulary|Grammar & Reading)$/);
@@ -1775,6 +1783,8 @@
         const skill = { Kanji: "Kanji", Vocabulary: "Kosakata", "Grammar & Reading": "Tata Bahasa & Membaca" }[markedLesson[3]];
         return `${markedLesson[1]}${skill} ${markedLesson[2]}`;
       }
+      const startingPoint = normalized.match(/^Start from (\d+)%$/);
+      if (startingPoint) return `Mulai dari ${startingPoint[1]}%`;
       const weeklyDays = normalized.match(/^(\d+)\/(\d+) active days? this week$/);
       if (weeklyDays) return `${weeklyDays[1]} dari ${weeklyDays[2]} hari belajar minggu ini`;
       const sessionPlan = normalized.match(/^(\d+)-minute plan$/);
@@ -1971,7 +1981,7 @@
     if (match && activeEntries.has(match[2])) return match[1] + activeEntries.get(match[2]);
     match = normalized.match(/^(\w+) · REPEATS WEEKLY$/);
     if (match) return korean ? `${activeEntries.get(match[1]) || match[1]} · 매주 반복` : `${activeEntries.get(match[1]) || match[1]} · 每周重复`;
-    match = normalized.match(/^Save (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/);
+    match = normalized.match(/^Save (Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)( \d+)?$/);
     if (match) return korean ? `${activeEntries.get(match[1])} 계획 저장` : `保存${activeEntries.get(match[1])}的计划`;
     match = normalized.match(/^QUESTION (\d+) OF (\d+) · (.+)$/);
     if (match) return korean ? `${match[2]}문제 중 ${match[1]}번 · ${match[3] === "FOUNDATION" ? "기초" : match[3]}` : `第 ${match[1]} 题，共 ${match[2]} 题 · ${activeEntries.get(match[3]) || match[3]}`;
