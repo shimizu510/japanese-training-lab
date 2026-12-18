@@ -1664,6 +1664,21 @@
     "Simple words. Five visual stories.": "Kata-kata sederhana dalam lima cerita bergambar.",
     "Read Japanese.": "Baca dalam bahasa Jepang.",
     "Follow five stories.": "Ikuti lima cerita.",
+    "Free N5 Japanese Reading – Three Manga Stories | Japanese Training Lab": "Bacaan Bahasa Jepang N5 Gratis – Tiga Cerita Manga | Laboratorium Belajar Bahasa Jepang",
+    "N5 · STORY-BASED READING": "N5 · LATIHAN MEMBACA LEWAT CERITA",
+    "Follow three stories.": "Ikuti tiga cerita.",
+    "Read about a kawaii charm, Japanese school life, and a mysterious two-tailed cat. Start in Japanese and switch to English whenever you need it.": "Baca cerita tentang jimat imut, kehidupan sekolah di Jepang, dan kucing berekor dua yang misterius. Mulai dengan edisi bahasa Jepang, lalu beralih ke edisi bahasa Inggris bila diperlukan.",
+    "01 · 3 ORIGINAL MANGA": "01 · 3 MANGA ASLI",
+    "02 · 6 QUESTIONS": "02 · 6 SOAL",
+    "03 · INSTANT REVIEW": "03 · ULASAN LANGSUNG",
+    "TODAY'S QUESTION": "SOAL HARI INI",
+    "WHO MAKES": "SIAPA YANG MEMBANGUN",
+    "THE SCHOOL?": "SEKOLAH?",
+    "Five routines lead to one answer.": "Lima kegiatan sehari-hari mengarah pada satu jawaban.",
+    "CULTURE IN CONTEXT": "BUDAYA DALAM KONTEKS",
+    "School is a shared place.": "Sekolah adalah tempat milik bersama.",
+    "Indoor shoes, lunch duty, cleaning, independent journeys and clubs turn everyday school life into practice for belonging to a community.": "Sepatu dalam ruangan, piket makan siang, bersih-bersih, perjalanan mandiri, dan kegiatan klub membantu murid belajar menjadi bagian dari komunitas.",
+    "Continue in DraMap": "Lanjutkan di DraMap",
     "Learn in the app": "Belajar di aplikasi", "Learn in App": "Belajar di aplikasi",
     "Start in app": "Mulai di aplikasi", "Continue in the app": "Lanjutkan di aplikasi",
     "Assessment": "Tes tingkat", "Courses": "Kursus", "All courses": "Semua kursus",
@@ -1769,6 +1784,10 @@
         return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
       }
       const levelName = level => activeEntries.get(level) || level;
+      const mangaProgress = normalized.match(/^(\d+)% complete$/);
+      if (mangaProgress) return `${mangaProgress[1]}% selesai`;
+      const mangaChapter = normalized.match(/^(N[1-5]|FOUNDATION) MANGA · (\d+)$/);
+      if (mangaChapter) return `MANGA ${mangaChapter[1] === "FOUNDATION" ? "DASAR" : mangaChapter[1]} · ${mangaChapter[2]}`;
       const repeatDay = normalized.match(/^([A-Z]+)( \d+)? · REPEATS WEEKLY$/);
       if (repeatDay) {
         const day = repeatDay[1][0]+repeatDay[1].slice(1).toLowerCase();

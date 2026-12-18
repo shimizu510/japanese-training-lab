@@ -81,8 +81,8 @@
     if (indonesian) {
       text('[data-complete] .complete-mark','Selesai');
       text('[data-complete] .manga-kicker','Latihan manga selesai');
-      text('[data-complete] h2','Semua cerita sudah dibaca!');
-      text('[data-complete] h2 + p','Anda telah membaca '+config.stories.length+' cerita dan menjawab semua soal.');
+      text('[data-complete] h2','Latihan selesai!');
+      text('[data-complete] h2 + p','Anda sudah mencapai akhir latihan manga ini.');
       text('[data-read-again]','Baca lagi');
       text('[data-complete] .manga-primary','Kembali ke daftar kursus →');
     } else if (korean) {
