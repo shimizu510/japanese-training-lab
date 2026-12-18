@@ -123,7 +123,10 @@
         document.querySelector("[data-focus-strokes]").textContent=detail.strokes ? "Written in "+detail.strokes+" strokes" : "Study the shape and sound";
         document.querySelector("[data-focus-tip]").textContent=detail.strokes ? "Look closely at the shape, then trace it slowly with your finger." : "Compare this character with similar shapes, then say its sound aloud.";
         document.querySelector("[data-word-heading]").textContent=detail.words ? "WORDS BEGINNING WITH 「"+kana+"」" : "FEATURED CHARACTER";
-        document.querySelector("[data-word-items]").innerHTML=detail.words ? detail.words.map(function(word){ return '<span><span aria-hidden="true">'+word[0]+'</span><strong>'+word[1]+'<small>'+word[2]+'</small></strong></span>'; }).join("") : '<p class="focus-note">Find 「'+kana+'」 in the game and say <strong>'+detail.romaji+'</strong> aloud.</p>';
+        var indonesian = (lessonUrl.searchParams.get("studyLanguage") || localStorage.getItem("dramap.studyLanguage")) === "id-ID";
+        document.querySelector("[data-word-items]").innerHTML=detail.words ? detail.words.map(function(word){ return '<span><span aria-hidden="true">'+word[0]+'</span><strong>'+word[1]+'<small>'+word[2]+'</small></strong></span>'; }).join("") : indonesian
+          ? '<p class="focus-note">Cari 「'+kana+'」 dalam latihan, lalu ucapkan <strong>'+detail.romaji+'</strong>.</p>'
+          : '<p class="focus-note">Find 「'+kana+'」 in the game and say <strong>'+detail.romaji+'</strong> aloud.</p>';
         document.querySelectorAll("[data-kana]").forEach(function(button){ button.classList.toggle("active",button.dataset.kana===kana); });
         if (manual) window.clearInterval(focusTimer);
       }
@@ -172,7 +175,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261218-unity-id37";
+      var webglBuildVersion = "20261218-unity-id38";
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
