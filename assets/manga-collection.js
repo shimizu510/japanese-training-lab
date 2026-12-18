@@ -23,6 +23,7 @@
   });
   var indonesianLabels={
     'Loading manga…':'Memuat manga…','The manga image could not be loaded.':'Gambar manga gagal dimuat.',
+    'The manga could not be loaded. Please try again.':'Manga gagal dimuat. Silakan coba lagi.',
     'Start the questions →':'Mulai menjawab soal →','▣ Read the manga again':'▣ Baca ulang manga',
     'Correct! ':'Benar! ','Not quite. ':'Belum tepat. ','Look for evidence in the story.':'Cari petunjuk dalam cerita.'
   };
@@ -59,7 +60,7 @@
     };
   }
   function save(value){saved=Math.max(saved,value);try{localStorage.setItem(key,String(saved));}catch(_){}window.dispatchEvent(new CustomEvent('manga-progress',{detail:{courseId:config.courseId,completedSteps:saved,totalSteps:questions.length,progressPercent:saved*100/questions.length}}));}
-  function load(lang){var item=story();frame.classList.remove('loaded');status.textContent=localized('Loading manga…','正在加载漫画…','만화를 불러오는 중…');image.dataset.fallback='0';image.alt=localized(item.alt||item.title,lang==='ja'?'日文漫画页':'英文漫画页',lang==='ja'?'일본어판 만화':'영어판 만화');image.onload=function(){frame.classList.add('loaded');};image.onerror=function(){if(item.fallback&&image.dataset.fallback==='0'){image.dataset.fallback='1';image.src=item.fallback[lang];return;}if(window.showKoreanLessonLoadError?.(status,'manga',function(){load(lang);}))return;status.textContent=localized('The manga could not be loaded. Please try again.','漫画加载失败。请重试。','만화를 불러오지 못했어요. 다시 시도해 주세요.');};image.src=item.images[lang];root.querySelectorAll('[data-manga-language]').forEach(function(button){var active=button.dataset.mangaLanguage===lang;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');});}
+  function load(lang){var item=story();frame.classList.remove('loaded');status.textContent=localized('Loading manga…','正在加载漫画…','만화를 불러오는 중…');image.dataset.fallback='0';image.alt=indonesian?(lang==='ja'?'Halaman manga bahasa Jepang: ':'Halaman manga bahasa Inggris: ')+(storyTranslation()?.title||item.title):localized(item.alt||item.title,lang==='ja'?'日文漫画页':'英文漫画页',lang==='ja'?'일본어판 만화':'영어판 만화');image.onload=function(){frame.classList.add('loaded');};image.onerror=function(){if(item.fallback&&image.dataset.fallback==='0'){image.dataset.fallback='1';image.src=item.fallback[lang];return;}if(window.showKoreanLessonLoadError?.(status,'manga',function(){load(lang);}))return;status.textContent=localized('The manga could not be loaded. Please try again.','漫画加载失败。请重试。','만화를 불러오지 못했어요. 다시 시도해 주세요.');};image.src=item.images[lang];root.querySelectorAll('[data-manga-language]').forEach(function(button){var active=button.dataset.mangaLanguage===lang;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');});}
   var initialRail = root.querySelector('[data-ui="quizRail"]')?.textContent;
   var initialReaderKicker = root.querySelector('[data-ui="readerKicker"]')?.textContent;
   function update() {
