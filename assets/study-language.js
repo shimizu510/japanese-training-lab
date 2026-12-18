@@ -1679,6 +1679,30 @@
     "School is a shared place.": "Sekolah adalah tempat milik bersama.",
     "Indoor shoes, lunch duty, cleaning, independent journeys and clubs turn everyday school life into practice for belonging to a community.": "Sepatu dalam ruangan, piket makan siang, bersih-bersih, perjalanan mandiri, dan kegiatan klub membantu murid belajar menjadi bagian dari komunitas.",
     "Continue in DraMap": "Lanjutkan di DraMap",
+    "HIRAGANA QUEST": "LATIHAN HIRAGANA",
+    "Kana chart": "Tabel kana",
+    "HIRAGANA HINT": "PETUNJUK HIRAGANA",
+    "SHAPE HINT": "PETUNJUK BENTUK",
+    "Listen, recognize, and write at your own pace. Mistakes are part of the journey.": "Dengarkan, kenali, dan tulis hiragana sesuai ritme belajar Anda. Kesalahan adalah bagian dari belajar.",
+    "Listen carefully": "Dengarkan baik-baik",
+    "Hearing each character inside a word makes it easier to remember.": "Mendengar bunyi huruf dalam sebuah kata membantu Anda mengingatnya.",
+    "Look closely at the shape, then trace it slowly with your finger.": "Perhatikan bentuknya, lalu jiplak perlahan dengan jari.",
+    "Study the shape and sound": "Pelajari bentuk dan bunyinya",
+    "Compare this character with similar shapes, then say its sound aloud.": "Bandingkan huruf ini dengan bentuk yang mirip, lalu ucapkan bunyinya.",
+    "FEATURED CHARACTER": "HURUF PILIHAN",
+    "QUICK REFERENCE": "REFERENSI SINGKAT",
+    "Hiragana chart": "Tabel hiragana",
+    "Choose any character to feature it beside the game.": "Pilih huruf untuk menampilkannya di samping latihan.",
+    "Current focus": "Huruf pilihan",
+    "Basic Hiragana": "Hiragana dasar",
+    "Voiced & semi-voiced": "Bunyi dengan dakuten dan handakuten",
+    "Combination sounds": "Bunyi gabungan",
+    "Close Hiragana chart": "Tutup tabel hiragana",
+    "Choose a featured Hiragana character": "Pilih huruf hiragana",
+    "DraMap Hiragana learning game": "Latihan hiragana DraMap",
+    "Hiragana learning game": "Latihan hiragana",
+    "One character today is": "Satu huruf hari ini",
+    "one step into Japanese.": "adalah satu langkah belajar bahasa Jepang.",
     "Learn in the app": "Belajar di aplikasi", "Learn in App": "Belajar di aplikasi",
     "Start in app": "Mulai di aplikasi", "Continue in the app": "Lanjutkan di aplikasi",
     "Assessment": "Tes tingkat", "Courses": "Kursus", "All courses": "Semua kursus",
@@ -1784,6 +1808,12 @@
         return `${chart[1] ? "Tutup " + label.toLowerCase() : label} ${chart[2]}`;
       }
       const levelName = level => activeEntries.get(level) || level;
+      const kanaWords = normalized.match(/^WORDS BEGINNING WITH 「(.+)」$/);
+      if (kanaWords) return `KATA YANG DIAWALI 「${kanaWords[1]}」`;
+      const kanaAlt = normalized.match(/^(Shape of|Words beginning with) Hiragana (.+)$/);
+      if (kanaAlt) return (kanaAlt[1] === "Shape of" ? "Bentuk hiragana " : "Kata yang diawali hiragana ") + kanaAlt[2];
+      const kanaFocus = normalized.match(/^Find 「(.+)」 in the game and say (.+) aloud\.$/);
+      if (kanaFocus) return `Temukan 「${kanaFocus[1]}」 di latihan dan ucapkan ${kanaFocus[2]}.`;
       const mangaProgress = normalized.match(/^(\d+)% complete$/);
       if (mangaProgress) return `${mangaProgress[1]}% selesai`;
       const mangaChapter = normalized.match(/^(N[1-5]|FOUNDATION) MANGA · (\d+)$/);
@@ -2019,6 +2049,8 @@
   function localize(node) {
     if (indonesian && node.nodeType === Node.ELEMENT_NODE) {
       const heading = node.matches("#today-title") ? node : node.querySelector("#today-title");
+      const kanaHeading = heading?.closest(".study-panel") && /^Master Hiragana\s*sounds and\s*shapes\.$/.test(heading.textContent.trim());
+      if (kanaHeading) heading.textContent = "Pelajari bunyi dan bentuk hiragana.";
       const kanjiHeading = heading?.textContent.replace(/\s+/g, " ").trim().match(/^Master (N[1-5]) Kanji\s*meanings and\s*readings\.$/);
       if (kanjiHeading) {
         heading.textContent = `Pelajari arti dan cara baca kanji ${kanjiHeading[1]}`;
@@ -2030,7 +2062,9 @@
       const skill = korean && element.matches(".measured-result strong")
         ? activeEntries.get(node.data.trim().toUpperCase())
         : undefined;
-      const translated = skill || translate(node.data);
+      const kanaGloss = indonesian && element.matches("[data-word-items] strong > small") && element.closest(".panel-right")
+        ? ({"rain": "hujan", "morning": "pagi", "ant": "semut", "house": "rumah", "dog": "anjing", "color": "warna", "sea": "laut", "cow": "sapi", "song": "lagu", "picture": "gambar", "shrimp": "udang", "station": "stasiun", "tea": "teh", "moon": "bulan", "sushi": "sushi"})[node.data.trim()] : undefined;
+      const translated = kanaGloss || skill || translate(node.data);
       if (translated !== node.data) {
         if (element.tagName === "OPTION" && !element.hasAttribute("value")) element.value = element.value;
         node.data = translated;
