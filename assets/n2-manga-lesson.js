@@ -35,6 +35,9 @@
     try{language=localStorage.getItem('dramap.studyLanguage');}catch(_){}
   }
   var korean=language==='ko-KR',chinese=language==='zh-CN',indonesian=language==='id-ID';
+  if(indonesian)root.querySelectorAll('[data-manga-language]').forEach(function(button){
+    button.textContent=button.dataset.mangaLanguage==='ja'?'Bahasa Jepang':'Bahasa Inggris';
+  });
   function localized(en,zh,ko){if(indonesian)return ({'Correct! ':'Benar! ','Not quite. ':'Belum tepat. ','Loading manga…':'Memuat manga…','N2 MANGA':'MANGA N2','The manga could not be loaded. Please try again.':'Manga gagal dimuat. Silakan coba lagi.'})[en]||en;return korean?ko||en:chinese?zh:en;}
   function translation(){return indonesian?story().id:korean?story().ko:chinese?story().zh:null;}
   function displayQuestion(){var story=translation();return story?story.questions[index%2]:questions[index];}
