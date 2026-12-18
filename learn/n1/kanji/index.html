@@ -489,6 +489,38 @@
         "挫": { meaning: "terkilir, terhambat", word: "keseleo", example: "Saya terpeleset dan pergelangan kaki saya keseleo." },
         "災": { meaning: "bencana, musibah", word: "kerusakan akibat perang", example: "Dia menjadi yatim piatu akibat perang." },
         "采": { meaning: "memilih, memetik", word: "upacara lamaran resmi", example: "Laporan itu menganalisis kondisi pelaksanaan upacara lamaran resmi saat ini." },
+        "砕": { meaning: "menghancurkan, remuk", word: "aliran piroklastik", example: "Penelitian itu memperdalam pemahaman tentang aliran piroklastik." },
+        "宰": { meaning: "memimpin, mengurus", word: "perdana menteri", example: "Contoh konkret terkait jabatan perdana menteri diperkenalkan dalam kuliah." },
+        "栽": { meaning: "menanam", word: "membudidayakan", example: "Ayah saya menanam padi." },
+        "彩": { meaning: "warna, mewarnai", word: "lukisan cat minyak", example: "Saya membaca artikel tentang lukisan cat minyak di koran." },
+        "斎": { meaning: "berpuasa atau menyucikan diri", word: "ruang kerja", example: "Dia ada di ruang kerjanya." },
+        "裁": { meaning: "memotong kain, mengadili", word: "menjahit busana gaya Barat", example: "Rina terutama menjahit busana gaya Barat di klub tata boga dan kerumahtanggaan." },
+        "債": { meaning: "utang, obligasi", word: "obligasi", example: "Imbal hasil obligasinya enam persen." },
+        "催": { meaning: "menyelenggarakan, memicu", word: "memicu keluarnya air mata", example: "Polisi melemparkan banyak granat gas air mata ke arah para demonstran." },
+        "塞": { meaning: "menyumbat, menutup", word: "penyumbatan", example: "Contoh konkret penyumbatan diperkenalkan dalam kuliah." },
+        "載": { meaning: "memuat, mencantumkan", word: "pemuatan barang", example: "Penyelidikan itu menemukan persoalan baru terkait pemuatan barang." },
+        "埼": { meaning: "tanjung", word: "Saitama", example: "Saya berasal dari Saitama." },
+        "剤": { meaning: "bahan atau sediaan", word: "sediaan obat", example: "Kakek saya dulu bekerja sebagai apoteker." },
+        "崎": { meaning: "tanjung, ujung daratan", word: "tanjung", example: "Ada banyak pabrik di Kawasaki." },
+        "削": { meaning: "mengikis, mengurangi", word: "mengoreksi tulisan", example: "Nanti saya harus mengoreksinya." },
+        "柵": { meaning: "pagar, pembatas", word: "pagar", example: "Ada pagar pengamannya?" },
+        "索": { meaning: "mencari, tali", word: "indeks", example: "Apakah buku itu dilengkapi indeks?" },
+        "策": { meaning: "langkah, siasat", word: "siasat", example: "Kejujuran adalah siasat terbaik." },
+        "酢": { meaning: "cuka", word: "cuka", example: "Saya tidak suka cuka." },
+        "搾": { meaning: "memeras", word: "mengeksploitasi", example: "Majikan terkadang mengeksploitasi karyawan." },
+        "錯": { meaning: "kacau, keliru", word: "kekeliruan", example: "Kita masih coba-coba, ya." },
+        "刹": { meaning: "kuil, sekejap", word: "sekejap", example: "Saya tipe orang yang menjalani hidup dari satu momen ke momen berikutnya." },
+        "拶": { meaning: "mendesak, mendekat", word: "salam, sapaan", example: "Pidato lebih penting daripada salam." },
+        "撮": { meaning: "memotret, merekam", word: "pengambilan foto", example: "Dilarang mengambil foto." },
+        "擦": { meaning: "menggosok, bergesekan", word: "gesekan", example: "Gesekan membuat korek api menyala." },
+        "桟": { meaning: "palang, papan penyangga", word: "dermaga", example: "Saya membaca artikel tentang dermaga di koran." },
+        "蚕": { meaning: "ulat sutra", word: "ulat sutra", example: "Ulat sutra membuat kepompong." },
+        "惨": { meaning: "tragis, mengenaskan", word: "keadaan mengenaskan", example: "Apakah keadaan mengenaskan ini salahmu?" },
+        "傘": { meaning: "payung", word: "payung", example: "Mau pakai payung?" },
+        "酸": { meaning: "asam", word: "asam", example: "Asam mengikis logam." },
+        "暫": { meaning: "sementara, sejenak", word: "sementara", example: "Mari kita minta pengacara perusahaan menelaah isi kesepakatan sementara itu." },
+        "士": { meaning: "orang terpelajar, pendekar", word: "pria terhormat", example: "Dia seorang pria terhormat." },
+        "氏": { meaning: "marga, gelar sapaan", word: "sebutan untuk seseorang", example: "Kamu punya pacar?" },
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -715,7 +747,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261218-unity-id42";
+      var webglBuildVersion = "20261218-unity-id43";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
