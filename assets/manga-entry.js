@@ -4,14 +4,14 @@
   var incoming = new URLSearchParams(location.search);
   var studyLanguage = incoming.get('studyLanguage');
   var language = studyLanguage;
-  if (!['en', 'ko-KR', 'zh-CN'].includes(language)) {
+  if (!['en', 'ko-KR', 'zh-CN', 'id-ID'].includes(language)) {
     try { language = localStorage.getItem('dramap.studyLanguage'); } catch (_) {}
   }
-  var korean = language === 'ko-KR', chinese = language === 'zh-CN';
-  if (korean || chinese) {
+  var korean = language === 'ko-KR', chinese = language === 'zh-CN', indonesian = language === 'id-ID';
+  if (korean || chinese || indonesian) {
     root.querySelectorAll('[data-manga-language]').forEach(function(button) {
       var japanese = button.dataset.mangaLanguage === 'ja';
-      button.textContent = korean ? (japanese ? '일본어판' : '영어판') : (japanese ? '日文版' : '英文版');
+      button.textContent = indonesian ? (japanese ? 'Bahasa Jepang' : 'Bahasa Inggris') : korean ? (japanese ? '일본어판' : '영어판') : (japanese ? '日文版' : '英文版');
     });
   }
   var totals = {foundation_manga:10,n5_manga:6,n4_manga:10,n3_manga:8,n2_manga:10,n1_manga:8};
@@ -19,7 +19,14 @@
   var done = 0;
   try { done = Math.max(0, Math.min(total, Math.floor(Number(localStorage.getItem(key))) || 0)); } catch (_) {}
   var percent = Math.round(done * 100 / total);
-  var copy = korean ? {
+  var copy = indonesian ? {
+    progress: 'KEMAJUAN BELAJAR',
+    completion: percent + '% selesai',
+    resume: 'Lanjutkan',
+    position: 'Mulai dari ' + percent + '%',
+    reset: 'Mulai dari awal',
+    save: 'Simpan catatan belajar hari ini di DraMap'
+  } : korean ? {
     progress: '학습 진행률',
     completion: percent + '% 완료',
     resume: '계속하기',
@@ -43,7 +50,7 @@
   };
   var panel = document.createElement('section');
   panel.className = 'manga-entry';
-  if (korean || chinese) panel.lang = language;
+  if (korean || chinese || indonesian) panel.lang = language;
   panel.innerHTML = '<div><span>' + copy.progress + '</span><strong>' + copy.completion +
     '</strong></div><div class="manga-entry-actions"><button type="button" data-manga-resume>' + copy.resume +
     '</button><button type="button" data-manga-position>' + copy.position +
@@ -53,7 +60,7 @@
   if (routineToken && !/^[0-9a-f-]{36}$/.test(routineToken)) routineToken = null;
   function navigate(params) {
     var query = new URLSearchParams(params);
-    if (['en', 'ko-KR', 'zh-CN'].includes(studyLanguage)) query.set('studyLanguage', studyLanguage);
+    if (['en', 'ko-KR', 'zh-CN', 'id-ID'].includes(studyLanguage)) query.set('studyLanguage', studyLanguage);
     if (routineToken) query.set('dramapRoutine', routineToken);
     location.search = query.toString();
   }
@@ -62,7 +69,7 @@
     returnButton.type = 'button';
     returnButton.className = 'button red';
     returnButton.textContent = copy.save;
-    if (korean || chinese) returnButton.lang = language;
+    if (korean || chinese || indonesian) returnButton.lang = language;
     returnButton.hidden = true;
     panel.insertAdjacentElement('afterend', returnButton);
     var returnParams = new URLSearchParams({
