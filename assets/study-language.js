@@ -1480,6 +1480,18 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "10 MIN": "10 MENIT",
+    "3 DAYS": "3 HARI",
+    "TOMORROW": "BESOK",
+    "Review while the correction is still fresh.": "Ulas kembali selagi koreksinya masih segar dalam ingatan.",
+    "This felt stable, so the coach gives it more space.": "Materi ini sudah cukup dikuasai. Ulas kembali setelah jeda lebih panjang.",
+    "Return once before this memory starts to fade.": "Ulas lagi sebelum Anda mulai lupa.",
+    "One step closer to understand manga and anime in Japanese.": "Selangkah lebih dekat untuk memahami manga dan anime berbahasa Jepang.",
+    "One step closer to work confidently in Japanese.": "Selangkah lebih dekat untuk bekerja dengan percaya diri dalam bahasa Jepang.",
+    "One step closer to build real friendships in Japan.": "Selangkah lebih dekat untuk menjalin persahabatan di Jepang.",
+    "One step closer to enjoy games in Japanese.": "Selangkah lebih dekat untuk menikmati gim berbahasa Jepang.",
+    "One step closer to reach your JLPT goal.": "Selangkah lebih dekat ke target JLPT Anda.",
+    "One step closer to use more Japanese in your life.": "Selangkah lebih dekat untuk lebih sering memakai bahasa Jepang dalam kehidupan sehari-hari.",
     "TODAY'S PARTIAL RESULT": "HASIL SEMENTARA HARI INI",
     "You can stop here.": "Anda bisa berhenti di sini.",
     "Tell your coach how this set felt so it can schedule the next review.": "Pilih tingkat kesulitan latihan ini untuk menjadwalkan ulasan berikutnya.",
