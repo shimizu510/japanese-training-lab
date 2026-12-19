@@ -1480,6 +1480,28 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "TODAY'S PARTIAL RESULT": "HASIL SEMENTARA HARI INI",
+    "You can stop here.": "Anda bisa berhenti di sini.",
+    "Tell your coach how this set felt so it can schedule the next review.": "Pilih tingkat kesulitan latihan ini untuk menjadwalkan ulasan berikutnya.",
+    "Your work counts even though the course is not finished. Choose how it felt and the coach will save the next step.": "Latihan Anda tetap dihitung. Pilih tingkat kesulitannya untuk menyimpan langkah berikutnya.",
+    "Hard": "Sulit",
+    "Good": "Pas",
+    "Easy": "Mudah",
+    "Review in 10 min": "Ulas lagi dalam 10 menit",
+    "Review tomorrow": "Ulas lagi besok",
+    "Review in 3 days": "Ulas lagi dalam 3 hari",
+    "Your partial result is saved. You do not need to finish the full course today.": "Hasil sementara tersimpan. Anda bisa melanjutkan kursus ini lain kali.",
+    "TODAY'S RESULT": "HASIL HARI INI",
+    "STILL TODAY": "SISA HARI INI",
+    "NEXT REVIEW": "ULASAN BERIKUTNYA",
+    "Your first evidence is saved.": "Hasil latihan pertama Anda tersimpan.",
+    "Do the next one only when you have a spare minute.": "Lanjutkan saat ada waktu luang.",
+    "Your review queue is clear for today.": "Tidak ada lagi materi yang perlu diulas hari ini.",
+    "Continue one more round": "Latihan satu putaran lagi",
+    "Continue this position in DraMap": "Lanjutkan dari posisi ini di DraMap",
+    "Continue where I was going →": "Lanjutkan ke halaman tujuan →",
+    "See my complete plan": "Lihat rencana belajar saya",
+    "Learn with Yuji on TikTok": "Belajar bersama Yuji di TikTok",
     "Meaning": "Arti", "On": "On’yomi", "Kun": "Kun’yomi",
     "Repeat": "Ulangi", "Resume": "Lanjutkan", "Start Over": "Mulai dari awal",
     "No results": "Tidak ada hasil", "Open course": "Buka kursus",
@@ -1875,6 +1897,14 @@
       if (assessmentStart) return `Mulai dari tingkat ${levelName(assessmentStart[1])}`;
       const assessmentIntro = normalized.match(/^The check begins at (.+)\. Correct answers can move up; difficulty moves the check down\. Each question has a 20-second limit\.$/);
       if (assessmentIntro) return `Tes dimulai dari tingkat ${levelName(assessmentIntro[1])}. Jawaban benar dapat menaikkan tingkat kesulitan. Jika soal terlalu sulit, tingkat kesulitan akan turun. Waktu untuk setiap soal adalah 20 detik.`;
+      const reviewCount = normalized.match(/^(\d+) reviews?$/);
+      if (reviewCount) return `${reviewCount[1]} ulasan`;
+      const answerCount = normalized.match(/^from (\d+) answers?\.$/);
+      if (answerCount) return `dari ${answerCount[1]} jawaban.`;
+      const nextFocus = normalized.match(/^(.+) (?:is the next focus|needs the most attention)\.$/);
+      if (nextFocus) return `Fokus latihan berikutnya: ${activeEntries.get(nextFocus[1]) || activeEntries.get(nextFocus[1].toUpperCase()) || nextFocus[1]}.`;
+      const reviewCourse = normalized.match(/^(Repeat |Next: )(.+) →$/);
+      if (reviewCourse) return `${reviewCourse[1] === "Repeat " ? "Ulangi" : "Berikutnya:"} ${levelName(reviewCourse[2])} →`;
       const savedSession = normalized.match(/^SESSION (\d+) SAVED · (\d+) DAY CHAIN$/);
       if (savedSession) return `SESI ${savedSession[1]} TERSIMPAN · ${savedSession[2]} HARI BERTURUT-TURUT`;
       const weekProgress = normalized.match(/^WEB \+ DRAMAP · LAST 7 DAYS · (\d+)\/(\d+) DAYS$/);
