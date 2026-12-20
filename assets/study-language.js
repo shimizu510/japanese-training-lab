@@ -1768,6 +1768,7 @@
     "02 · 8 QUESTIONS": "02 · 8 SOAL",
     "NEWEST STORY": "CERITA TERBARU",
     "NEW FINAL STORY": "CERITA TERAKHIR TERBARU",
+    "Free Hiragana Practice – Learn All 46 Characters | Japanese Training Lab": "Latihan hiragana gratis – Pelajari 46 huruf | Laboratorium Belajar Bahasa Jepang",
     "HELL'S BLANK SPACE": "RUANG KOSONG DALAM LUKISAN NERAKA",
     "Can YUJI turn an all-knowing caller’s power against him?": "Bisakah Yuji memanfaatkan kekuatan penelepon yang tahu segalanya?",
     "Can YUJI turn a white lotus into a path home?": "Bisakah Yuji mengikuti petunjuk teratai putih untuk pulang?",
