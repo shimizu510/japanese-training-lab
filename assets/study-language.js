@@ -1480,6 +1480,9 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "Foundation Japanese Manga Collection | Japanese Training Lab": "Koleksi Manga Bahasa Jepang Dasar | Laboratorium Belajar Bahasa Jepang",
+    "Free N3 Japanese Reading Practice – Original Manga | Japanese Training Lab": "Latihan Membaca Bahasa Jepang N3 Gratis – Manga Orisinal | Laboratorium Belajar Bahasa Jepang",
+    "Free N4 Japanese Reading Practice – Original Manga | Japanese Training Lab": "Latihan Membaca Bahasa Jepang N4 Gratis – Manga Orisinal | Laboratorium Belajar Bahasa Jepang",
     "Free N1 Japanese Reading Practice – Manga Collection": "Latihan Membaca Bahasa Jepang N1 Gratis – Koleksi Manga",
     "Read from the upper right toward the lower left, following panels 1–6.": "Baca dari kanan atas ke kiri bawah, mengikuti panel 1–6.",
     "Four stories. Eight close-reading questions.": "Empat cerita dengan delapan soal pemahaman.",
