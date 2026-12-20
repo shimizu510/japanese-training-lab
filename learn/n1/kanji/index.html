@@ -846,6 +846,36 @@
         "緻": { meaning: "halus; teliti", word: "terperinci", example: "Dia menjalankan rencana yang telah disusunnya dengan teliti." },
         "逐": { meaning: "mengusir; mengejar; satu demi satu", word: "kapal perusak", example: "Kapal perusak menjadi pokok utama pembahasan." },
         "蓄": { meaning: "menyimpan; menimbun", word: "pengumpulan kekayaan", example: "Laporan itu menganalisis keadaan pengumpulan kekayaan saat ini." },
+        "秩": { meaning: "tata tertib; keteraturan", word: "ketertiban", example: "Polisi menjaga ketertiban." },
+        "窒": { meaning: "sesak; menyumbat", word: "nitrogen", example: "Udara mengandung banyak nitrogen." },
+        "嫡": { meaning: "sah; dari garis keturunan utama", word: "kelahiran dalam perkawinan yang sah", example: "Survei itu menemukan persoalan baru terkait kelahiran dalam perkawinan yang sah." },
+        "沖": { meaning: "lepas pantai", word: "perairan lepas pantai", example: "Demikianlah orang Okinawa bertempur." },
+        "宙": { meaning: "angkasa; ruang", word: "angkasa", example: "Alam semesta tidak berujung." },
+        "忠": { meaning: "setia; tulus", word: "nasihat", example: "Jangan anggap enteng nasihatnya." },
+        "抽": { meaning: "menarik keluar; mengambil", word: "abstrak", example: "Seni abstrak adalah sesuatu yang perlu dirasakan." },
+        "衷": { meaning: "lubuk hati; inti", word: "lubuk hati", example: "Penelitian itu memperdalam pemahaman kami tentang perasaan yang paling dalam." },
+        "酎": { meaning: "minuman beralkohol suling", word: "shōchū, minuman suling Jepang", example: "Bagaimana kalau shōchū dicampur air panas?" },
+        "鋳": { meaning: "mengecor logam", word: "benda cor", example: "Benda cor itu terlepas dengan mulus dari cetakannya." },
+        "丁": { meaning: "blok; satuan hitung", word: "blok bernomor dalam alamat Jepang", example: "Saya turun dari mobil di blok 40." },
+        "弔": { meaning: "menyampaikan belasungkawa", word: "kunjungan belasungkawa", example: "Seorang ahli menjelaskan latar belakang tradisi kunjungan belasungkawa secara terperinci." },
+        "挑": { meaning: "menantang; mencoba", word: "tantangan", example: "Mereka mencobanya." },
+        "帳": { meaning: "buku catatan; tirai", word: "kelambu", example: "Laporan itu menganalisis penggunaan kelambu saat ini." },
+        "張": { meaning: "membentangkan; menegangkan", word: "melebih-lebihkan", example: "Jangan melebih-lebihkan." },
+        "彫": { meaning: "memahat; mengukir", word: "patung; pahatan", example: "Patung-patung itu sangat bernilai." },
+        "眺": { meaning: "memandang", word: "pemandangan", example: "Survei itu menemukan persoalan baru terkait pemandangan." },
+        "釣": { meaning: "memancing; mengait", word: "keseimbangan", example: "Saya membaca artikel tentang keseimbangan di koran." },
+        "貼": { meaning: "menempelkan", word: "penempelan", example: "Seorang ahli menjelaskan latar belakang teknik penempelan secara terperinci." },
+        "腸": { meaning: "usus", word: "usus", example: "Saya memberinya enema." },
+        "跳": { meaning: "melompat", word: "lompatan", example: "Begitu mendarat, monster itu langsung melompat lagi hingga berada di atas kepala saya." },
+        "徴": { meaning: "tanda; memungut", word: "pemungutan", example: "Negara memungut pajak dari rakyatnya." },
+        "嘲": { meaning: "mengejek", word: "mengejek diri sendiri", example: "Tom khawatir ucapan Mary menyindirnya, padahal Mary hanya sedang mengejek dirinya sendiri." },
+        "潮": { meaning: "pasang surut; air laut", word: "air laut", example: "Survei itu menemukan persoalan baru terkait air laut." },
+        "澄": { meaning: "jernih; menjadi jernih", word: "kejernihan", example: "Saya membaca artikel tentang kejernihan di koran." },
+        "聴": { meaning: "menyimak; mendengarkan", word: "indra pendengaran", example: "Anak itu memiliki pendengaran yang tajam." },
+        "懲": { meaning: "menghukum; memberi pelajaran", word: "hukuman penjara", example: "Saya dijatuhi hukuman lima tahun penjara." },
+        "勅": { meaning: "titah kaisar", word: "dekret kekaisaran", example: "Dekret kekaisaran itu diumumkan secara resmi." },
+        "捗": { meaning: "maju; berjalan lancar", word: "kemajuan", example: "Tolong laporkan kemajuannya." },
+        "朕": { meaning: "aku, kata ganti kaisar", word: "aku, kata ganti kaisar", example: "Negara adalah aku!" },
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -1072,7 +1102,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261218-unity-id58";
+      var webglBuildVersion = "20261218-unity-id59";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
