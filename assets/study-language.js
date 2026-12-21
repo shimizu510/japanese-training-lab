@@ -1966,6 +1966,7 @@
       if (sessionAccuracy) {
         const skill = sessionAccuracy[3];
         const skills = {
+          kana: "Kana", mixed: "Campuran", imported: "Catatan belajar yang diimpor",
           pronunciation: "Pelafalan", listening: "Menyimak", reading: "Membaca",
           writing: "Menulis", vocabulary: "Kosakata", grammar: "Tata bahasa", kanji: "Kanji",
         };
