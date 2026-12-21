@@ -1965,7 +1965,11 @@
       const sessionAccuracy = normalized.match(/^(\d+)% today · (?:(\d+) reviews? left today|(.+) needs the most attention)$/);
       if (sessionAccuracy) {
         const skill = sessionAccuracy[3];
-        const label = skill && (activeEntries.get(skill) || activeEntries.get(skill.toUpperCase()) || skill);
+        const skills = {
+          pronunciation: "Pelafalan", listening: "Menyimak", reading: "Membaca",
+          writing: "Menulis", vocabulary: "Kosakata", grammar: "Tata bahasa", kanji: "Kanji",
+        };
+        const label = skill && (skills[skill.toLowerCase()] || activeEntries.get(skill) || skill);
         return `Ketepatan hari ini ${sessionAccuracy[1]}% · ` +
           (label ? `Fokus latihan: ${label}` : `${sessionAccuracy[2]} ulasan tersisa hari ini`);
       }
