@@ -1129,6 +1129,41 @@
         "枕": { meaning: "bantal", word: "bantal", example: "Boleh minta bantal?" },
         "又": { meaning: "lagi; juga", word: "lagi; juga", example: "Selalu ada kesempatan lain." },
         "抹": { meaning: "menghapus; mengoles", word: "secercah; sedikit", example: "Sejenak saya merasa sedikit cemas." },
+        "慢": { meaning: "lambat; lalai; angkuh", word: "kronis", example: "Saya mengalami radang kulit kronis." },
+        "漫": { meaning: "bebas; tanpa batas", word: "manga; komik Jepang", example: "Saya seorang komikus." },
+        "魅": { meaning: "memikat; daya tarik", word: "pesona; daya pikat", example: "Musik itu memikat." },
+        "岬": { meaning: "tanjung", word: "tanjung", example: "Kapal itu berlayar mengitari tanjung." },
+        "密": { meaning: "rapat; padat; rahasia", word: "kepadatan", example: "Jepang memiliki kepadatan penduduk yang tinggi." },
+        "蜜": { meaning: "madu; nektar", word: "madu", example: "Itu madu." },
+        "脈": { meaning: "denyut; pembuluh; alur", word: "denyut nadi", example: "Denyut nadi saya lambat." },
+        "妙": { meaning: "aneh; luar biasa", word: "aneh", example: "Aneh, ya." },
+        "矛": { meaning: "tombak", word: "kontradiksi", example: "Ucapannya saling bertentangan." },
+        "霧": { meaning: "kabut", word: "kabut", example: "Kabutnya tebal." },
+        "冥": { meaning: "gelap; alam baka", word: "kedamaian di alam baka", example: "Laporan itu menganalisis pandangan saat ini tentang kedamaian di alam baka." },
+        "盟": { meaning: "persekutuan; sumpah", word: "sekutu setia", example: "Penelitian itu memperdalam pemahaman kami tentang sekutu setia." },
+        "銘": { meaning: "ukiran; inskripsi", word: "kesan mendalam", example: "Penonton sangat terkesan." },
+        "滅": { meaning: "musnah; memusnahkan", word: "kehancuran total", example: "Raja menghancurkan pasukan musuh." },
+        "免": { meaning: "membebaskan; menghindari", word: "pemberhentian dari jabatan", example: "Saya membaca artikel tentang pemberhentian dari jabatan di koran." },
+        "麺": { meaning: "mi", word: "mi", example: "Saya suka berbagai jenis mi." },
+        "茂": { meaning: "tumbuh lebat", word: "pertumbuhan yang lebat", example: "Pertumbuhan tanaman yang lebat menjadi pokok utama pembahasan." },
+        "模": { meaning: "model; pola; meniru", word: "simulasi", example: "Terus terang, olahraga adalah simulasi pertempuran." },
+        "妄": { meaning: "khayalan; tanpa dasar", word: "delusi", example: "Penelitian itu memperdalam pemahaman kami tentang delusi." },
+        "盲": { meaning: "buta; tunanetra", word: "penyandang tunanetra", example: "Membantu penyandang tunanetra adalah perbuatan baik." },
+        "耗": { meaning: "aus; habis", word: "pengurasan; kelelahan", example: "Survei itu menemukan persoalan baru terkait kelelahan." },
+        "猛": { meaning: "ganas; dahsyat", word: "serangan dahsyat", example: "Saya membaca artikel tentang serangan dahsyat di koran." },
+        "網": { meaning: "jaring; jaringan", word: "jaring", example: "Dia memasang jaring." },
+        "黙": { meaning: "diam; membisu", word: "tersirat; tanpa kata", example: "Saya memahami maksudnya tanpa perlu diucapkan." },
+        "紋": { meaning: "corak; lambang", word: "corak; lambang", example: "Batu itu menimbulkan riak di kolam." },
+        "冶": { meaning: "melebur; mengolah logam", word: "metalurgi", example: "Paduan super ODS dibuat dengan metode pemaduan mekanis yang melibatkan teknik metalurgi serbuk." },
+        "弥": { meaning: "semakin; meluas", word: "Amida, Buddha Amitabha", example: "Dalam kuliah itu diperkenalkan contoh konkret yang berkaitan dengan Buddha Amida." },
+        "厄": { meaning: "musibah; malapetaka", word: "musibah", example: "Keberuntungan atau musibah?" },
+        "訳": { meaning: "terjemahan; alasan", word: "alasan; maksud", example: "Apa saja perinciannya?" },
+        "躍": { meaning: "melompat; bergerak aktif", word: "gerak yang dinamis", example: "Interaksi yang dinamis antartokohlah yang membuat novel ini begitu bagus." },
+        "喩": { meaning: "mengumpamakan", word: "kiasan", example: "Makna kiasan itu sudah tidak dipakai lagi." },
+        "愉": { meaning: "gembira; menyenangkan", word: "menyenangkan", example: "Kami merasa tidak senang." },
+        "諭": { meaning: "menasihati; memberi pengertian", word: "guru berlisensi", example: "Penelitian itu memperdalam pemahaman kami tentang guru berlisensi." },
+        "癒": { meaning: "sembuh; menyembuhkan", word: "kesembuhan", example: "Kirin yang telah menemukan rajanya pun tidak memiliki batas usia, tetapi penyakit ini tidak ada obatnya." },
+        "唯": { meaning: "hanya; semata-mata", word: "hanya; tanpa biaya", example: "Survei itu menemukan persoalan baru terkait layanan tanpa biaya." },
       };
       let indonesian = new URLSearchParams(location.search).get("studyLanguage") === "id-ID";
       try {
@@ -1355,7 +1390,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "20261218-unity-id69";
+      var webglBuildVersion = "20261218-unity-id70";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
