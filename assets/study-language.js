@@ -1480,6 +1480,24 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "Course checkpoint": "Titik pemeriksaan kursus",
+    "TARGETED REVIEW": "ULASAN TERARAH",
+    "3-MINUTE START": "MULAI 3 MENIT",
+    "Finding your review item…": "Mencari materi ulasan…",
+    "Opening the course counts. Do one small round.": "Membuka kursus sudah dihitung. Coba satu putaran singkat.",
+    "← Review queue": "← Daftar ulasan",
+    "Open this in DraMap ↗": "Buka di DraMap ↗",
+    "Review this course.": "Ulas kembali kursus ini.",
+    "Save study day in DraMap": "Simpan hari belajar di DraMap",
+    "This review item could not be opened.": "Materi ulasan ini gagal dibuka.",
+    "Resume regular study": "Lanjutkan belajar seperti biasa",
+    "Finding your saved position…": "Mencari posisi belajar yang tersimpan…",
+    "Your saved position could not be opened. You can still study this course.": "Posisi belajar yang tersimpan gagal dibuka. Anda masih bisa mempelajari kursus ini.",
+    "Pick up from the same part of this course.": "Lanjutkan dari bagian yang sama dalam kursus ini.",
+    "needs the most attention.": "perlu lebih banyak latihan.",
+    "Return to lesson": "Kembali ke pelajaran",
+    "Could not save your session. Please try again.": "Sesi gagal disimpan. Silakan coba lagi.",
+    "Saved rating:": "Tingkat kesulitan tersimpan:",
     "TODAY'S GOAL REACHED": "TARGET HARI INI TERCAPAI",
     "Foundation Japanese Manga Collection | Japanese Training Lab": "Koleksi Manga Bahasa Jepang Dasar | Laboratorium Belajar Bahasa Jepang",
     "Free N3 Japanese Reading Practice – Original Manga | Japanese Training Lab": "Latihan Membaca Bahasa Jepang N3 Gratis – Manga Orisinal | Laboratorium Belajar Bahasa Jepang",
@@ -1930,6 +1948,10 @@
       if (reviewCourse) return `${reviewCourse[1] === "Repeat " ? "Ulangi" : "Berikutnya:"} ${levelName(reviewCourse[2])} →`;
       const savedSession = normalized.match(/^SESSION (\d+) SAVED · (\d+) DAY CHAIN$/);
       if (savedSession) return `SESI ${savedSession[1]} TERSIMPAN · ${savedSession[2]} HARI BERTURUT-TURUT`;
+      const reviewNow = normalized.match(/^Review now: (.+)$/);
+      if (reviewNow) return `Ulas sekarang: ${activeEntries.get(reviewNow[1]) || reviewNow[1]}`;
+      const goalStep = normalized.match(/^One step closer to (.+)\.$/);
+      if (goalStep) return `Selangkah lebih dekat ke ${activeEntries.get(goalStep[1]) || goalStep[1]}.`;
       const weekProgress = normalized.match(/^WEB \+ DRAMAP · LAST 7 DAYS · (\d+)\/(\d+) DAYS$/);
       if (weekProgress) return `WEB + DRAMAP · 7 HARI TERAKHIR · ${weekProgress[1]}/${weekProgress[2]} HARI`;
       const remainingPractice = normalized.match(/^(\d+) more active days? · about (\d+) minutes$/);
