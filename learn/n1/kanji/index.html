@@ -1172,6 +1172,10 @@
         korean=studyLanguage==="ko-KR";
         indonesian=studyLanguage==="id-ID";
       } catch {}
+      if (indonesian) {
+        const credit = document.querySelector(".dictionary-credit");
+        if (credit?.firstChild) credit.firstChild.textContent = "Daftar lengkap cara baca dan arti bersumber dari ";
+      }
       if(korean){
         document.title="JLPT N1 한자 연습 | 일본어 학습 연구소";
         const labels={
