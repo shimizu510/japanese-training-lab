@@ -1951,7 +1951,24 @@
       const reviewNow = normalized.match(/^Review now: (.+)$/);
       if (reviewNow) return `Ulas sekarang: ${activeEntries.get(reviewNow[1]) || reviewNow[1]}`;
       const goalStep = normalized.match(/^One step closer to (.+)\.$/);
-      if (goalStep) return `Selangkah lebih dekat ke ${activeEntries.get(goalStep[1]) || goalStep[1]}.`;
+      if (goalStep) {
+        const goals = {
+          "understand manga and anime in Japanese": "memahami manga dan anime dalam bahasa Jepang",
+          "work confidently in Japanese": "bekerja dengan percaya diri dalam bahasa Jepang",
+          "build real friendships in Japan": "menjalin persahabatan di Jepang",
+          "enjoy games in Japanese": "menikmati gim berbahasa Jepang",
+          "reach your JLPT goal": "mencapai target JLPT Anda",
+          "use more Japanese in your life": "lebih sering memakai bahasa Jepang dalam keseharian",
+        };
+        return `Selangkah lebih dekat untuk ${goals[goalStep[1]] || goalStep[1]}.`;
+      }
+      const sessionAccuracy = normalized.match(/^(\d+)% today · (?:(\d+) reviews? left today|(.+) needs the most attention)$/);
+      if (sessionAccuracy) {
+        const skill = sessionAccuracy[3];
+        const label = skill && (activeEntries.get(skill) || activeEntries.get(skill.toUpperCase()) || skill);
+        return `Ketepatan hari ini ${sessionAccuracy[1]}% · ` +
+          (label ? `Fokus latihan: ${label}` : `${sessionAccuracy[2]} ulasan tersisa hari ini`);
+      }
       const weekProgress = normalized.match(/^WEB \+ DRAMAP · LAST 7 DAYS · (\d+)\/(\d+) DAYS$/);
       if (weekProgress) return `WEB + DRAMAP · 7 HARI TERAKHIR · ${weekProgress[1]}/${weekProgress[2]} HARI`;
       const remainingPractice = normalized.match(/^(\d+) more active days? · about (\d+) minutes$/);
