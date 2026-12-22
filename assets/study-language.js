@@ -1480,6 +1480,15 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "Going Alone, But Never Unsupported": "Berangkat Sendiri, Tetap Dibantu",
+    "Look for evidence in the story—not just a familiar word.": "Cari petunjuk dalam cerita. Perhatikan juga konteks kata yang sudah Anda kenal.",
+    "N3 MANGA COMPLETE": "MANGA N3 SELESAI",
+    "You understood the story.": "Anda memahami ceritanya.",
+    "You followed the story and answered both comprehension questions.": "Anda mengikuti ceritanya dan menjawab kedua soal pemahaman.",
+    "Back to courses →": "Kembali ke daftar kursus →",
+    "Remember it when you need it": "Ingat kembali saat Anda membutuhkannya",
+    "Review Japanese at the right time.": "Ulas bahasa Jepang pada waktu yang tepat.",
+    "Japanese Review Practice – Kanji, Words & Grammar | Japanese Training Lab": "Ulasan bahasa Jepang – Kanji, kosakata, dan tata bahasa | Laboratorium Belajar Bahasa Jepang",
     "Course checkpoint": "Titik pemeriksaan kursus",
     "TARGETED REVIEW": "ULASAN TERARAH",
     "3-MINUTE START": "MULAI 3 MENIT",
