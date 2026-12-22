@@ -1483,7 +1483,7 @@
     "Work and do business in Japanese": "Bekerja dan berbisnis dalam bahasa Jepang",
     "Make real friends in Japan": "Berteman di Jepang",
     "Lesson icon": "Ikon pelajaran",
-    "Lesson time": "Waktu pelajaran",
+    "Lesson": "Pelajaran",
     "Watch Yuji on TikTok": "Tonton Yuji di TikTok",
     "Choose a Japanese skill": "Pilih keterampilan bahasa Jepang",
     "iPhone or Android": "iPhone atau Android",
