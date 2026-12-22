@@ -1480,6 +1480,8 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "Choose why and how to learn Japanese": "Pilih tujuan dan cara belajar bahasa Jepang",
+    "Japanese curriculum levels": "Tingkat kurikulum bahasa Jepang",
     "Going Alone, But Never Unsupported": "Berangkat Sendiri, Tetap Dibantu",
     "Look for evidence in the story—not just a familiar word.": "Cari petunjuk dalam cerita. Perhatikan juga konteks kata yang sudah Anda kenal.",
     "N3 MANGA COMPLETE": "MANGA N3 SELESAI",
