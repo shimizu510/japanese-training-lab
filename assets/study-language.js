@@ -1480,6 +1480,10 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "Work and do business in Japanese": "Bekerja dan berbisnis dalam bahasa Jepang",
+    "Make real friends in Japan": "Berteman di Jepang",
+    "Lesson icon": "Ikon pelajaran",
+    "Lesson time": "Waktu pelajaran",
     "Watch Yuji on TikTok": "Tonton Yuji di TikTok",
     "Choose a Japanese skill": "Pilih keterampilan bahasa Jepang",
     "iPhone or Android": "iPhone atau Android",
