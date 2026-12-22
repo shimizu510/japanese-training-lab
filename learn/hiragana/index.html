@@ -185,7 +185,7 @@
       else modeUrl.searchParams.set("battlePreview", "1");
       modeLink.href = modeUrl.href;
       modeLink.textContent = battlePreview ? "Open standard study" : "Try battle study";
-      var battleRelease = "battle-preview-20261222";
+      var battleRelease = "battle-preview-20261222-stage-v2";
       var buildUrl = battlePreview ? battleRelease + "/Build" : "Build";
       if (battlePreview) webglBuildVersion = battleRelease;
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
