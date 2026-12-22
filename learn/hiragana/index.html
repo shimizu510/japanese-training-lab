@@ -47,6 +47,7 @@
       </aside>
 
       <section class="player-column" aria-label="Hiragana learning game">
+        <a class="chart-open" style="display: inline-block; margin: 0 auto 0.75rem; text-align: center;" id="hiragana-mode-link" href="?battlePreview=1">Try battle study</a>
         <div class="phone-shell">
           <div class="phone-speaker" aria-hidden="true"></div>
           <div id="unity-container" class="unity-desktop">
@@ -178,6 +179,12 @@
       var webglBuildVersion = "20261218-unity-id71";
       // Use an isolated build for the opt-in RPG preview.
       var battlePreview = new URLSearchParams(window.location.search).get("battlePreview") === "1";
+      var modeLink = document.querySelector("#hiragana-mode-link");
+      var modeUrl = new URL(window.location.href);
+      if (battlePreview) modeUrl.searchParams.delete("battlePreview");
+      else modeUrl.searchParams.set("battlePreview", "1");
+      modeLink.href = modeUrl.href;
+      modeLink.textContent = battlePreview ? "Open standard study" : "Try battle study";
       var battleRelease = "battle-preview-20261222";
       var buildUrl = battlePreview ? battleRelease + "/Build" : "Build";
       if (battlePreview) webglBuildVersion = battleRelease;
