@@ -1482,6 +1482,8 @@
   const indonesianEntries = new Map(Object.entries({
     "Choose why and how to learn Japanese": "Pilih tujuan dan cara belajar bahasa Jepang",
     "Japanese curriculum levels": "Tingkat kurikulum bahasa Jepang",
+    "Learn in app": "Belajar di aplikasi",
+    "· Foundation through JLPT N1": "· Dasar hingga JLPT N1",
     "Going Alone, But Never Unsupported": "Berangkat Sendiri, Tetap Dibantu",
     "Look for evidence in the story—not just a familiar word.": "Cari petunjuk dalam cerita. Perhatikan juga konteks kata yang sudah Anda kenal.",
     "N3 MANGA COMPLETE": "MANGA N3 SELESAI",
