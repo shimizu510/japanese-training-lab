@@ -1480,6 +1480,48 @@
   "You followed the story and answered both comprehension questions.": "이야기를 읽고 독해 문제 두 개를 모두 풀었어요."
 }));
   const indonesianEntries = new Map(Object.entries({
+    "Watch Yuji on TikTok": "Tonton Yuji di TikTok",
+    "Choose a Japanese skill": "Pilih keterampilan bahasa Jepang",
+    "iPhone or Android": "iPhone atau Android",
+    "YOUR CURRENT GOAL": "TUJUAN BELAJAR SAAT INI",
+    "Tap to change →": "Ketuk untuk mengubah →",
+    "CHOOSE YOUR JAPANESE": "PILIH TUJUAN BELAJAR",
+    "Where do you want Japanese to take you?": "Apa yang ingin Anda capai dengan bahasa Jepang?",
+    "Japanese manga and anime stories": "Cerita manga dan anime Jepang",
+    "STORIES": "CERITA",
+    "Manga & Anime": "Manga dan Anime",
+    "Explore Japan through stories": "Jelajahi Jepang lewat cerita",
+    "Friends talking together in Japan": "Teman-teman sedang mengobrol di Jepang",
+    "CONNECTION": "PERTEMANAN",
+    "Friends in Japan": "Teman di Jepang",
+    "Meet everyday Japan": "Kenali kehidupan sehari-hari di Jepang",
+    "Playing Japanese games": "Bermain gim Jepang",
+    "PLAY": "BERMAIN",
+    "Games in Japanese": "Gim berbahasa Jepang",
+    "Enter Japan through play": "Kenali Jepang lewat gim",
+    "People doing business in Japan": "Orang-orang berbisnis di Jepang",
+    "WORK": "PEKERJAAN",
+    "Business in Japan": "Bisnis di Jepang",
+    "Understand work and society": "Pahami dunia kerja dan masyarakat",
+    "A moonlit Japanese shrine well representing folklore and yokai": "Sumur di kuil Jepang yang diterangi bulan, melambangkan cerita rakyat dan yōkai",
+    "CULTURE · MYSTERY": "BUDAYA · MISTERI",
+    "Folklore & Yokai": "Cerita Rakyat dan Yōkai",
+    "Meet legends, ghosts and urban myths": "Kenali legenda, hantu, dan mitos perkotaan",
+    "Sushi, ramen, wagashi and tea representing Japanese food culture": "Sushi, ramen, wagashi, dan teh yang mewakili budaya kuliner Jepang",
+    "CULTURE · TASTE": "BUDAYA · KULINER",
+    "Food & Traditions": "Kuliner dan Tradisi",
+    "Discover the stories behind the table": "Temukan kisah di balik hidangan",
+    "Mount Fuji, a torii path and a bullet train representing travel in Japan": "Gunung Fuji, jalan berpagar torii, dan kereta cepat yang menggambarkan wisata di Jepang",
+    "CULTURE · PLACES": "BUDAYA · TEMPAT",
+    "Travel & Japan": "Wisata di Jepang",
+    "Find the Japan you want to see": "Temukan sisi Jepang yang ingin Anda lihat",
+    "Tap any day to edit time · icon · lessons": "Ketuk hari untuk mengubah waktu, ikon, atau pelajaran",
+    "What will Japanese unlock for you?": "Apa yang ingin Anda capai dengan bahasa Jepang?",
+    "Picture the moment, then choose. You can change this goal anytime.": "Bayangkan situasinya, lalu pilih. Tujuan ini bisa diubah kapan saja.",
+    "Write your own goal": "Tulis tujuan Anda",
+    "Save my goal": "Simpan tujuan saya",
+    "A diagnostic-led Japanese learning system created by Yuji Shimizu.": "Program belajar bahasa Jepang dengan tes tingkat, dibuat oleh Yuji Shimizu.",
+    "Share free lessons": "Bagikan pelajaran gratis",
     "Choose why and how to learn Japanese": "Pilih tujuan dan cara belajar bahasa Jepang",
     "Japanese curriculum levels": "Tingkat kurikulum bahasa Jepang",
     "Learn in app": "Belajar di aplikasi",
@@ -1933,8 +1975,9 @@
       }
       const saveDay = normalized.match(/^Save (Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)( \d+)?$/);
       if (saveDay) return `Simpan jadwal ${activeEntries.get(saveDay[1].toUpperCase()) || levelName(saveDay[1])}${saveDay[2] || ""}`;
-      const remaining = normalized.match(/^(\d+)\/(\d+) days? · about (\d+) min left$/);
-      if (remaining) return `${remaining[1]} dari ${remaining[2]} hari · tersisa sekitar ${remaining[3]} menit`;
+      const remaining = normalized.match(/^(\d+)\/(\d+) days? · about (\d+) min left( · DraMap active days synced)?$/);
+      if (remaining) return `${remaining[1]} dari ${remaining[2]} hari · tersisa sekitar ${remaining[3]} menit` +
+        (remaining[4] ? " · Hari belajar di DraMap sudah disinkronkan" : "");
       const markedLesson = normalized.match(/^(.* · )(N[1-5]) (Kanji|Vocabulary|Grammar & Reading)$/);
       if (markedLesson) {
         const skill = { Kanji: "Kanji", Vocabulary: "Kosakata", "Grammar & Reading": "Tata Bahasa & Membaca" }[markedLesson[3]];
