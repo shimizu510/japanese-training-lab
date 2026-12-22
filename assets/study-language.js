@@ -1914,6 +1914,10 @@
       if (kanaAlt) return (kanaAlt[1] === "Shape of" ? "Bentuk hiragana " : "Kata yang diawali hiragana ") + kanaAlt[2];
       const kanaFocus = normalized.match(/^Find 「(.+)」 in the game and say (.+) aloud\.$/);
       if (kanaFocus) return `Temukan 「${kanaFocus[1]}」 di latihan dan ucapkan ${kanaFocus[2]}.`;
+      const mangaComplete = normalized.match(/^(N[1-5]|FOUNDATION) MANGA COMPLETE$/);
+      if (mangaComplete) return `MANGA ${mangaComplete[1] === "FOUNDATION" ? "DASAR" : mangaComplete[1]} SELESAI`;
+      const questionCount = normalized.match(/^Question (\d+) of (\d+)$/);
+      if (questionCount) return `Soal ${questionCount[1]} dari ${questionCount[2]}`;
       const mangaProgress = normalized.match(/^(\d+)% complete$/);
       if (mangaProgress) return `${mangaProgress[1]}% selesai`;
       const mangaChapter = normalized.match(/^(N[1-5]|FOUNDATION) MANGA · (\d+)$/);
