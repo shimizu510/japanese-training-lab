@@ -169,9 +169,7 @@ function renderWeeklyCoach(){const dashboard=document.querySelector('[data-progr
 function addMobileCoachNav(){if(document.querySelector('.coach-tabbar'))return;const state=loadState(),route=recommendedRoute(state),bar=document.createElement('nav');bar.className='coach-tabbar';bar.setAttribute('aria-label','Talk with Yuji or continue in the app');
   const tiktokLink = '<a class="talk-yuji" href="'+TIKTOK_URL+'" target="_blank" rel="noopener noreferrer"><img src="'+absolute('assets/yuji-shimizu.jpg')+'" alt=""><span><small>JAPANESE WITH YUJI</small><strong>Talk on TikTok</strong></span></a>';
   const appLink = '<a class="learn-app" href="'+dramapPlanURL(route.course,state,route.item)+'"><b>あ</b><span><small>ALL COURSES</small><strong>Learn in App</strong></span></a>';
-  const isHome = document.body.classList.contains('home-redesign');
-  const youtubeLink = '<a class="watch-yuji" href="https://www.youtube.com/@yujishimizu6127" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span>YouTube</a>';
-  bar.innerHTML = (isHome ? '<div class="yuji-social">' + tiktokLink + youtubeLink + '</div>' : tiktokLink) + appLink;
+  bar.innerHTML = tiktokLink + appLink;
   document.body.appendChild(bar);
 }
 
