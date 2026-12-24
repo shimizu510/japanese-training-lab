@@ -27,10 +27,11 @@ document.documentElement.lang = local('en', 'ja');
 byId('talk').textContent = local('Talk on TikTok', 'TikTokで会おう');
 byId('learn').textContent = local('Learn in App', 'アプリで学ぶ');
 byId('more-designs').textContent = local('Try another animation in DraMap ♡', 'DraMapで別のアニメーションを楽しむ ♡');
+let updateAppLinks;
 if (inApp) {
   byId('app-link').href = 'dramap-new-year://continue';
 } else {
-  setupAppLinks();
+  updateAppLinks = setupAppLinks();
 }
 
 function setupAppLinks() {
@@ -40,45 +41,45 @@ function setupAppLinks() {
   const store = byId(android ? 'android-store' : 'ios-store');
   const stores = byId('stores');
   const embedded = /TikTok|musical_ly|BytedanceWebview|trill|Instagram|FBAN|FBAV|Line\//i.test(ua);
-  byId('browser-help').textContent = embedded
-    ? local('Already have DraMap? Open this page in Safari or Chrome.', 'インストール済みの方はSafariまたはChromeでこのページを開いてください。')
-    : local('Get DraMap', 'DraMapをダウンロード');
+  const links = [byId('more-designs'), byId('app-link')];
   const appURL = 'adventure3d2://new-year-2027';
-  for (const anchor of [byId('more-designs'), byId('app-link')]) {
-    if (!android && !ios) {
-      anchor.onclick = () => {
-        stores.hidden = false;
-        stores.scrollIntoView({ block: 'nearest' });
-      };
-      continue;
-    }
-    anchor.href = store.href;
-    if (embedded) {
+  if (android || ios) {
+    byId(android ? 'ios-store' : 'android-store').hidden = true;
+    byId('browser-help').textContent = embedded
+      ? local('If DraMap doesn’t open, try Safari or Chrome.', 'DraMapが開かないときはSafariまたはChromeでお試しください。')
+      : local('Need DraMap? Install or update it here.', '未インストールの方、アップデートはこちら');
+  }
+
+  if (!android && !ios) {
+    byId('browser-help').textContent = local('Get DraMap', 'DraMapをダウンロード');
+  }
+
+  // A browser timer cannot distinguish a missing app from a pending “Open?” dialog.
+  // Keep the store available as a separate, explicit choice.
+  for (const link of links) {
+    link.onclick = event => {
       stores.hidden = false;
-      byId(android ? 'ios-store' : 'android-store').hidden = true;
-    }
-    if (android) {
-      anchor.href = 'intent://new-year-2027#Intent;scheme=adventure3d2;package=com.dramabirthquest.android;' +
-        'S.browser_fallback_url=' + encodeURIComponent(store.href) + ';end';
-      continue;
-    }
-    anchor.onclick = event => {
-      event.preventDefault();
-      const cancel = () => {
-        clearTimeout(timer);
-        document.removeEventListener('visibilitychange', onVisibility);
-        window.removeEventListener('pagehide', cancel);
-      };
-      const onVisibility = () => { if (document.hidden) cancel(); };
-      const timer = setTimeout(() => {
-        cancel();
-        if (!document.hidden) location.href = store.href;
-      }, 1800);
-      document.addEventListener('visibilitychange', onVisibility);
-      window.addEventListener('pagehide', cancel);
-      location.href = appURL;
+      if (!android && !ios) {
+        event.preventDefault();
+        stores.scrollIntoView({ block: 'nearest' });
+      }
     };
   }
+  const update = (theme, fortune) => {
+    const query = fortune ? '?' + new URLSearchParams({theme, fortune}) : '';
+    const deepLink = appURL + query;
+    for (const link of links) {
+      if (android) {
+        link.href = 'intent://new-year-2027' + query + '#Intent;scheme=adventure3d2;package=com.dramabirthquest.android;' +
+          'S.browser_fallback_url=' + encodeURIComponent(store.href) + ';end';
+      } else if (ios) {
+        link.href = deepLink;
+      }
+    }
+    if (embedded) stores.hidden = false;
+  };
+  update();
+  return update;
 }
 // Recheck the event when a tab stays open overnight or returns from the back/forward cache.
 if (!inApp && !localPreview) {
@@ -175,11 +176,17 @@ function startCard() {
     document.documentElement.style.setProperty('--accent', design.accent);
     byId('poster').src = assets[theme + (drawn ? '-result.jpg' : '.jpg')];
     byId('poster').alt = local(...design.label);
-    byId('themes').hidden = !canSelectTheme || !ready;
+    byId('themes').hidden = !canSelectTheme || (!ready && !(drawn && inApp));
     for (const button of byId('themes').children) {
       button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
     }
     byId('more-designs').hidden = canSelectTheme || !drawn;
+    updateAppLinks?.(theme, fortune);
+    if (inApp) {
+      byId('themes').setAttribute('aria-label', drawn
+        ? local('Replay with the same fortune', '同じ運勢で別の動画を見る')
+        : local('Choose an animation', '動画を選ぶ'));
+    }
     video.hidden = mode !== 'playing';
     byId('result').hidden = byId('send').hidden = !drawn;
     byId('sender').hidden = !sender;
@@ -196,6 +203,9 @@ function startCard() {
     primary.hidden = drawn;
     byId('hint').textContent = ready ? local('Tap the red envelope', '赤いお年玉袋をタップ') : '';
     byId('action').textContent = ready ? local('Draw your fortune', 'おみくじを引く') : local('See my fortune', '結果を見る');
+    if (mode === 'playing' && inApp && fortune) {
+      byId('action').textContent = local(...fortunes[fortune]) + ' · ' + local('See result', '結果を見る');
+    }
     feedback.hidden = copyLink.hidden = true;
   }
 
@@ -207,7 +217,8 @@ function startCard() {
       button.textContent = local(...item.label);
       button.onclick = () => {
         theme = key;
-        showMode('ready');
+        if (mode === 'drawn') draw();
+        else showMode('ready');
       };
       byId('themes').append(button);
     }
@@ -228,7 +239,7 @@ function startCard() {
       const possibilities = Object.keys(fortunes);
       fortune = possibilities[Math.floor(Math.random() * possibilities.length)];
     }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || (!inApp && navigator.connection?.saveData)) {
       showMode('drawn');
       return;
     }
@@ -314,9 +325,9 @@ function startCard() {
   video.addEventListener('ended', finishDrawing);
   video.addEventListener('error', finishDrawing);
 
-  function readCard() {
+  function readCard(parameters = location.hash.slice(1)) {
     if (mode === 'playing') finishDrawing();
-    const data = new URLSearchParams(location.hash.slice(1));
+    const data = new URLSearchParams(parameters);
     const requestedTheme = data.get('theme');
     const requestedFortune = data.get('fortune');
     const valid = Object.hasOwn(themes, requestedTheme) && Object.hasOwn(fortunes, requestedFortune);
@@ -324,8 +335,10 @@ function startCard() {
     fortune = valid ? requestedFortune : null;
     sender = valid ? nickname(data.get('from')) : '';
     previousRecipient = valid && !data.has('from') ? nickname(data.get('to')) : '';
-    showMode('ready');
+    if (valid && inApp) draw();
+    else showMode('ready');
   }
-  window.addEventListener('hashchange', readCard);
+  if (inApp) window.draMapResumeFortune = readCard;
+  window.addEventListener('hashchange', () => readCard());
   readCard();
 }
