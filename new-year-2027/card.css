@@ -43,7 +43,7 @@ h1 { font: 600 clamp(1.38rem,6vw,2rem)/1.25 ui-serif, Georgia, "Hiragino Mincho 
 #primary { position: absolute; inset: 0; width: 100%; color: #fff4bf; background: transparent; padding: 0; text-shadow: 0 2px 6px #120b25; }
 #primary::before { content: ''; position: absolute; left: 50%; top: 63%; width: 31%; aspect-ratio: 1; border: 1px solid #fff4ae; border-radius: 50%; box-shadow: 0 0 18px #ffda75, inset 0 0 18px #ffda75; animation: ripple 2s ease-out infinite; }
 @keyframes ripple { from { transform: translate(-50%,-50%) scale(.8); opacity: .85; } to { transform: translate(-50%,-50%) scale(1.55); opacity: 0; } }
-#hint, #action { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+#hint, #action { position: absolute; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 1rem); overflow-wrap: anywhere; }
 #hint { top: 79%; font-size: 1.05rem; font-weight: 800; color: white; background: #101633b8; border-radius: 99px; padding: .28rem 1rem; }
 #action { bottom: 4%; border-radius: 99px; padding: .73rem 1.75rem; color: #49273b; background: linear-gradient(#fff8d3, #ffcd6c); font-weight: 800; box-shadow: 0 0 24px #ffbd5952; text-shadow: none; }
 #card[data-mode="playing"] .art { height: 100%; }
@@ -70,8 +70,31 @@ input, textarea { display: block; min-width: 0; padding: .65rem; border-radius: 
 input { flex: 1; }
 textarea { width: 100%; }
 #line { padding: .7rem 1rem; background: #087d45; color: white; font-weight: 750; border-radius: .8rem; }
-.text-button, .app-action { background: transparent; color: #fff3d2; font-size: .85rem; padding: .75rem .65rem; text-decoration: underline; }
-.app-action { display: block; font-weight: 700; color: #ffdb87; }
+.text-button { background: transparent; color: #fff3d2; font-size: .85rem; padding: .75rem .65rem; text-decoration: underline; }
+#app-offer { margin: .85rem auto 1rem; }
+.app-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .8rem 1rem;
+  border: 1px solid #ffedc2;
+  border-radius: .85rem;
+  background: linear-gradient(#ffe79e, #ffcb64);
+  color: #3d2033;
+  font-weight: 800;
+  line-height: 1.35;
+  text-decoration: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+:lang(ja) .app-action { word-break: keep-all; }
+.app-action::after { content: "›"; font-size: 1.4rem; line-height: 1; }
+.app-action:active { filter: brightness(.93); }
+#benefits { padding: 0; margin: .8rem .3rem 0; list-style: none; text-align: start; font-size: .9rem; line-height: 1.5; }
+#benefits li { display: flex; gap: .5rem; margin-block: .35rem; }
+#benefits li::before { content: "✓"; font-weight: bold; color: #ffda82; }
 #feedback { font-size: .9rem; }
 @media (max-height: 700px) {
   #card[data-mode="ready"] header { top: 8%; }
@@ -89,6 +112,11 @@ textarea { width: 100%; }
 .card-nav small, .card-nav strong { display: block; }
 .card-nav small { font-size: .66rem; letter-spacing: .08em; color: #50544e; font-weight: 800; }
 .card-nav strong { font-size: clamp(.77rem, 3.6vw, 1rem); }
+.web-card-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.web-card-nav a { padding-inline: .4rem; }
+.web-card-nav img, .web-card-nav b { flex: none; }
+.web-card-nav span { min-width: 0; overflow-wrap: anywhere; }
+.web-card-nav strong { line-height: 1.1; }
 .card-nav .learn { background: #f8cd5d; }
 #stores { text-align: center; margin: .5rem auto 1rem; padding: .5rem; }
 #stores a { display: inline-block; padding: .8rem; color: #ffdc8e; font-weight: 700; }
@@ -108,3 +136,16 @@ textarea { width: 100%; }
   #action { padding: .6rem 1.4rem; }
   .has-result #wish { font-size: .95rem; }
 }
+
+.has-result .themes { padding: 0 0 .45rem; }
+.has-result .themes button { font-size: .85rem; padding-block: .32rem; }
+#card[data-mode="playing"] #action { font-size: .95rem; }
+
+#daily-notice { margin: .65rem auto 0; font-size: .88rem; line-height: 1.35; }
+#overall { margin: .5rem auto 0; max-width: 30ch; font-size: .9rem; }
+#reading { margin: .65rem auto; text-align: start; }
+#reading-label { padding: .8rem 1rem; min-height: 48px; font-weight: 750; border: 1px solid #ffda8299; background: #263959; color: #ffe4a2; border-radius: .65rem; cursor: pointer; }
+#topics { list-style: none; margin: .35rem 0; padding: 0; color: #fff9e8; }
+#topics li { padding: .65rem .7rem; border-bottom: 1px solid #fff3; }
+#topics p { margin-top: .21rem; font-size: .9rem; }
+.topic-stars { float: inline-end; color: #ffdc8c; letter-spacing: .1em; }

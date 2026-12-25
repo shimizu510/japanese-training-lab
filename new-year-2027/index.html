@@ -17,8 +17,17 @@
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="赤いお年玉袋を届けるひつじ · A New Year gift from Japan">
 <title>新年の贈りものです 🎍</title>
-<link rel="stylesheet" href="card.css?v=20261224-5">
-<script src="card.js?v=20261224-5" defer></script>
+<link rel="stylesheet" href="card.css?v=20261225-12">
+<script src="fortune-details.js?v=2" defer></script>
+<script src="fortune-device.js?v=3" defer></script>
+<script src="fortune-european.js?v=2" defer></script>
+<script src="fortune-vietnamese.js?v=1" defer></script>
+<script src="fortune-german.js?v=1" defer></script>
+<script src="fortune-thai.js?v=1" defer></script>
+<script src="fortune-traditional-chinese.js?v=1" defer></script>
+<script src="fortune-translations.js?v=4" defer></script>
+<script src="fortune-profile-copy.js?v=20261225-12" defer></script>
+<script src="card.js?v=20261225-12" defer></script>
 </head>
 <body>
 <a class="lab-home" href="https://shimizu510.github.io/japanese-training-lab/">← Japanese Training Lab</a>
@@ -43,8 +52,15 @@
 <p id="fortune" class="fortune"></p>
 <h2 id="wish"></h2>
 <p id="recipient" hidden></p>
+<p id="overall"></p>
+<p id="saved" role="status" hidden></p>
+<p id="daily-notice" hidden></p>
 </section>
 </section>
+<details id="reading" hidden>
+<summary id="reading-label"></summary>
+<ul id="topics"></ul>
+</details>
 <form id="send" hidden>
 <label id="name-label" for="name"></label>
 <div class="send-row">
@@ -56,15 +72,18 @@
 <p id="feedback" role="status" hidden></p>
 <textarea id="copy-link" readonly hidden rows="4" aria-label="Share message"></textarea>
 </form>
+<section id="app-offer" hidden>
 <a id="more-designs" class="app-action" href="#stores" hidden></a>
+<ul id="benefits"></ul>
+</section>
 </main>
 <section id="stores" hidden>
 <p id="browser-help"></p>
 <a id="ios-store" href="https://apps.apple.com/app/id6761260013">App Store</a>
 <a id="android-store" href="https://play.google.com/store/apps/details?id=com.dramabirthquest.android">Google Play</a>
 </section>
-<nav class="card-nav" aria-label="TikTok and DraMap">
-<a class="talk" href="https://www.tiktok.com/@yuji.shimizu2"><img src="yuji.jpg" alt=""><span><small>YUJI @ JAPAN</small><strong id="talk">Talk on TikTok</strong></span></a>
+<nav id="fortune-nav" class="card-nav" aria-label="TikTok and DraMap">
+<a class="talk" href="https://www.tiktok.com/@yuji.shimizu2"><img src="yuji.jpg" alt=""><span><small id="footer-creator">YUJI @ JAPAN</small><strong id="talk">Talk on TikTok</strong></span></a>
 <a class="learn" id="app-link" href="#stores"><b>あ</b><span><small>DraMap</small><strong id="learn">Learn in App</strong></span></a>
 </nav>
 <noscript>Enable JavaScript to open the New Year card. / おみくじを開くには JavaScript を有効にしてください。</noscript>
