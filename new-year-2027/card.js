@@ -189,6 +189,7 @@ function startCard() {
   let ticket = 0;
   let year = fortuneYear();
   let shared = false;
+  let publicResult = false;
   let screenYear = year;
   let savedParameters;
   let confirmedParameters;
@@ -201,6 +202,10 @@ function startCard() {
     saved.hidden = false;
   };
   const gold = byId('gold');
+  if (!inApp) byId('more-designs').after(gold);
+  const shareX = byId('share-x');
+  const [postButton, postTemplate] = fortunePostCopy[language];
+  shareX.textContent = postButton;
   const annual = byId('annual-draw');
   annual.textContent = annualLabel;
   annual.onclick = () => { location.href = 'dramap-new-year://annual'; };
@@ -285,8 +290,9 @@ function startCard() {
     }
     byId('app-offer').hidden = inApp || !drawn;
     byId('more-designs').hidden = inApp || !drawn;
-    updateAppLinks?.(theme, fortune, ticket, year);
+    updateAppLinks?.(theme, publicResult ? null : fortune, ticket, year);
     reading.hidden = !drawn;
+    shareX.hidden = !drawn || daily;
     if (drawn) renderReading();
     if (inApp) {
       byId('themes').setAttribute('aria-label', drawn
@@ -298,8 +304,8 @@ function startCard() {
     dailyNotice.hidden = !drawn || !inApp || daily;
     byId('send').hidden = !drawn || daily;
     saved.hidden = true;
-    gold.hidden = !drawn || (!inApp && year !== fortuneYear());
-    if (drawn && !inApp) {
+    gold.hidden = !drawn || (!inApp && (publicResult || year !== fortuneYear()));
+    if (drawn && !inApp && !publicResult) {
       gold.textContent = webGift;
     } else if (!gold.textContent) {
       gold.hidden = true;
@@ -466,6 +472,19 @@ function startCard() {
     share('line');
   };
   whatsapp.onclick = () => share('whatsapp');
+  shareX.onclick = () => {
+    const url = new URL(publicPage);
+    url.hash = new URLSearchParams({ result: '1', theme, fortune, ticket, year }).toString();
+    const greeting = postTemplate.replace('{year}', year).replace('{rank}', local(...fortunes[fortune]));
+    if (inApp) {
+      location.href = 'dramap-new-year://x?url=' + encodeURIComponent(url.href) +
+        '&greeting=' + encodeURIComponent(greeting);
+    } else {
+      const intent = new URL('https://twitter.com/intent/tweet');
+      intent.search = new URLSearchParams({ text: greeting, url: url.href });
+      location.href = intent.href;
+    }
+  };
   byId('secondary').onclick = () => share('share');
   byId('copy').onclick = () => share('share', true);
   video.addEventListener('playing', () => {
@@ -493,6 +512,7 @@ function startCard() {
     year = valid ? Number(requestedYear) : fortuneYear();
     const gift = !inApp && data.get('gift') === '1' && Object.hasOwn(themes, requestedTheme);
     shared = valid && !inApp;
+    publicResult = shared && data.get('result') === '1';
     theme = valid || gift ? requestedTheme : defaultTheme;
     fortune = valid ? requestedFortune : null;
     const number = data.get('ticket') ?? '';
@@ -500,9 +520,9 @@ function startCard() {
     reading.open = false;
     sender = valid || gift ? nickname(data.get('from')) : '';
     previousRecipient = valid && !data.has('from') ? nickname(data.get('to')) : '';
-    if (valid && archive) {
+    if (publicResult || (valid && archive)) {
       showMode('drawn');
-      reading.open = true;
+      reading.open = archive;
     } else if (valid && inApp) draw();
     else showMode('ready');
   }

@@ -210,3 +210,16 @@ textarea { width: 100%; }
   .has-result:not(.daily-result) .art { width: 100%; }
   .has-result:not(.daily-result) #overall { margin-top: .25rem; }
 }
+
+#share-x {
+  width: 100%;
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border-radius: .65rem;
+  background: #12141d;
+  border: 1px solid #777e95;
+  color: white;
+  font-size: .88rem;
+  font-weight: 750;
+}
+#app-offer #gold { padding: .55rem .7rem; font-size: .82rem; line-height: 1.4; }

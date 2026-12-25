@@ -192,3 +192,19 @@ function annualReadingParagraphs(language, rank, reading, summary) {
   const passages = annualReadingPassages[language];
   return [summary, ...annualReadingPlan[rank][index].map(passage => passages[passage])];
 }
+
+const fortunePostCopy = {
+  ja: ['X（Twitter）で運勢をシェア', '{year}年のおみくじを引きました。結果は「{rank}」🎍'],
+  en: ['Share my fortune on X', 'I drew my {year} Japanese fortune: {rank} 🎍'],
+  ko: ['X에 내 운세 공유하기', '{year}년 일본 오미쿠지를 뽑았어요. 결과는 {rank} 🎍'],
+  zh: ['在 X 分享我的运势', '我抽了 {year} 年的日本御神签，结果是「{rank}」🎍'],
+  'zh-Hant': ['在 X 分享我的運勢', '我抽了 {year} 年的日本御神籤，結果是「{rank}」🎍'],
+  id: ['Bagikan ramalan saya di X', 'Saya mengambil omikuji Jepang untuk {year}. Hasilnya: {rank} 🎍'],
+  es: ['Compartir mi fortuna en X', 'Ya tengo mi fortuna japonesa de {year}: {rank} 🎍'],
+  fr: ['Partager ma fortune sur X', 'J’ai tiré mon omikuji japonais pour {year}. Résultat : {rank} 🎍'],
+  it: ['Condividi la mia fortuna su X', 'Ho pescato il mio omikuji giapponese per il {year}: {rank} 🎍'],
+  pt: ['Compartilhar minha sorte no X', 'Tirei meu omikuji japonês de {year}: {rank} 🎍'],
+  vi: ['Chia sẻ quẻ của tôi trên X', 'Mình đã rút quẻ omikuji Nhật Bản năm {year}: {rank} 🎍'],
+  th: ['แชร์คำทำนายของฉันบน X', 'ฉันเสี่ยงเซียมซีญี่ปุ่นประจำปี {year} ได้ผลว่า {rank} 🎍'],
+  de: ['Mein Orakel auf X teilen', 'Ich habe mein japanisches Orakel für {year} gezogen: {rank} 🎍'],
+};
