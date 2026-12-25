@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="赤いおみくじを届けるひつじ · A New Year gift from Japan">
 <title>新年の贈りものです 🎍</title>
-<link rel="stylesheet" href="card.css?v=20261225-16">
+<link rel="stylesheet" href="card.css?v=20261225-17">
 <script src="fortune-details.js?v=20261225-14" defer></script>
 <script src="fortune-device.js?v=20261225-15" defer></script>
 <script src="fortune-european.js?v=2" defer></script>
@@ -25,7 +25,8 @@
 <script src="fortune-traditional-chinese.js?v=1" defer></script>
 <script src="fortune-translations.js?v=4" defer></script>
 <script src="fortune-profile-copy.js?v=20261225-15" defer></script>
-<script src="card.js?v=20261225-15" defer></script>
+<script src="fortune-annual-reading.js?v=1" defer></script>
+<script src="card.js?v=20261225-17" defer></script>
 </head>
 <body>
 <a class="lab-home" href="https://shimizu510.github.io/japanese-training-lab/">← Japanese Training Lab</a>
@@ -49,30 +50,31 @@
 <button id="primary" type="button"><span id="hint"></span><strong id="action"></strong></button>
 <section id="result" hidden aria-live="polite">
 <p id="fortune" class="fortune"></p>
-<h2 id="wish"></h2>
 <p id="recipient" hidden></p>
 <p id="overall"></p>
-<p id="gold" role="status" hidden></p>
 <button id="annual-draw" type="button" hidden></button>
-<p id="saved" role="status" hidden></p>
-<p id="daily-notice" hidden></p>
 </section>
 </section>
-<details id="reading" hidden>
-<summary id="reading-label"></summary>
-<ul id="topics"></ul>
-</details>
 <form id="send" hidden>
 <label id="name-label" for="name"></label>
 <div class="send-row">
 <input id="name" maxlength="32" autocomplete="off" enterkeyhint="send" dir="auto">
 <button id="line" type="submit"></button>
+<button id="whatsapp" type="button">WhatsApp</button>
 </div>
 <button id="secondary" class="text-button" type="button"></button>
 <button id="copy" class="text-button" type="button"></button>
 <p id="feedback" role="status" hidden></p>
 <textarea id="copy-link" readonly hidden rows="4" aria-label="Share message"></textarea>
 </form>
+<p id="gold" role="status" hidden></p>
+<details id="reading" hidden>
+<summary id="reading-label"></summary>
+<div id="annual-reading"></div>
+<ul id="topics"></ul>
+</details>
+<p id="saved" role="status" hidden></p>
+<p id="daily-notice" hidden></p>
 <section id="app-offer" hidden>
 <a id="more-designs" class="app-action" href="#stores" hidden></a>
 <ul id="benefits"></ul>

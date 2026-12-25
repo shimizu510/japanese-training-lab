@@ -16,8 +16,8 @@ const moonCopy = {
   de: ['Mondbrief', 'Möge das Mondlicht deinen Wunsch weitertragen.'],
 };
 const themes = {
-  sheep: { label: ['Sheep', 'ひつじ'], wish: ['A little magic, a lot of happiness!', '小さな魔法と、たくさんの幸せをあなたに。'], wash: '#f8dfe8', accent: '#a13c68' },
-  sakura: { label: ['Sakura', 'さくら'], wish: ['May your 2027 bloom with love and happiness.', '2027年が愛と幸せで花開きますように。'], wash: '#f9d9e6', accent: '#a43763' },
+  sheep: { label: ['Sheep', 'ひつじ'], wash: '#f8dfe8', accent: '#a13c68' },
+  sakura: { label: ['Sakura', 'さくら'], wash: '#f9d9e6', accent: '#a43763' },
   moon: { wash: '#e7e9ff', accent: '#494280' },
 };
 const fortunes = {
@@ -177,6 +177,7 @@ if (inSeason || inApp || localPreview) {
 }
 
 function startCard() {
+  byId('card').classList.toggle('daily-result', daily);
   const video = byId('animation');
   const primary = byId('primary');
   const name = byId('name');
@@ -228,13 +229,22 @@ function startCard() {
     feedback.hidden = copyLink.hidden = true;
   };
   const reading = byId('reading');
-  byId('reading-label').textContent = inApp
-    ? local('See all 14 fortunes', 'すべての運勢を見る')
-    : offer.expand;
+  const [detailsLabel, shareLabel] = annualReadingCopy[language];
+  const whatsapp = byId('whatsapp');
+  byId('line').setAttribute('aria-label', shareLabel.replace('{app}', 'LINE'));
+  whatsapp.setAttribute('aria-label', shareLabel.replace('{app}', 'WhatsApp'));
+  byId('reading-label').textContent = detailsLabel;
 
   function renderReading() {
-    const { summary, topics } = translatedFortuneReading(fortune, fortuneReading(fortune, ticket), language);
+    const reading = fortuneReading(fortune, ticket);
+    const { summary, topics } = translatedFortuneReading(fortune, reading, language);
     byId('overall').textContent = summary;
+    byId('annual-reading').replaceChildren(...(daily ? [] :
+      annualReadingParagraphs(language, fortune, reading, summary).map(text => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        return paragraph;
+      })));
     byId('topics').replaceChildren(...topics.slice(0, inApp ? topics.length : 5).map(topic => {
       const item = document.createElement('li');
       const title = document.createElement('strong');
@@ -251,7 +261,7 @@ function startCard() {
     }));
   }
 
-  byId('name-label').textContent = local('Send it in your name ♡', 'あなたの名前で贈りましょう ♡');
+  byId('name-label').textContent = local('Send it in your name ♡', 'あなたの名前で送りましょう');
   name.placeholder = local('Your name (optional)', 'あなたの名前（任意）');
   byId('line').textContent = local('Send via LINE', 'LINEで送る');
   byId('secondary').textContent = local('Other apps', 'ほかのアプリで送る');
@@ -329,7 +339,6 @@ function startCard() {
     byId('fortune').textContent = drawn ? local(...fortunes[fortune]) : '';
     byId('year-mark').textContent = daily ? '' : String(year);
     byId('year-mark').hidden = daily || archive || mode === 'playing' || byId('title').textContent.includes(String(year));
-    byId('wish').textContent = theme === 'moon' ? moonCopy[language][1] : local(...design.wish).replace('2027', year);
     primary.hidden = drawn || (daily && mode === 'playing');
     byId('hint').textContent = ready ? tapFortune : '';
     byId('action').textContent = ready ? local('Draw your fortune', 'おみくじを引く') : local('See my fortune', '結果を見る');
@@ -388,7 +397,8 @@ function startCard() {
       else localStorage.removeItem('dramap.newYear2027.sender');
     } catch {}
     const url = new URL('../new-year-share/' + language.toLowerCase() + '/', publicPage);
-    const data = new URLSearchParams({ theme, fortune, ticket, year });
+    // A gift carries the presentation and sender, while the recipient draws their own result.
+    const data = new URLSearchParams({ theme, gift: '1' });
     if (from) data.set('from', from);
     url.search = '?v=2';
     url.hash = data.toString();
@@ -413,7 +423,7 @@ function startCard() {
     feedback.hidden = false;
   }
 
-  async function share(line, copyOnly = false) {
+  async function share(channel, copyOnly = false) {
     if (mode !== 'drawn') return;
     const { url, greeting, text } = message();
     if (localPreview && !inSeason) {
@@ -423,11 +433,15 @@ function startCard() {
     }
     if (copyOnly) return copy(text);
     if (inApp) {
-      location.href = 'dramap-new-year://' + (line ? 'line' : 'share') +
+      location.href = 'dramap-new-year://' + channel +
         '?url=' + encodeURIComponent(url) + '&greeting=' + encodeURIComponent(greeting);
       return;
     }
-    if (line) {
+    if (channel === 'whatsapp') {
+      location.href = 'https://wa.me/?text=' + encodeURIComponent(text);
+      return;
+    }
+    if (channel === 'line') {
       location.href = 'https://line.me/R/share?text=' + encodeURIComponent(text);
       return;
     }
@@ -449,10 +463,11 @@ function startCard() {
   };
   byId('send').onsubmit = event => {
     event.preventDefault();
-    share(true);
+    share('line');
   };
-  byId('secondary').onclick = () => share(false);
-  byId('copy').onclick = () => share(false, true);
+  whatsapp.onclick = () => share('whatsapp');
+  byId('secondary').onclick = () => share('share');
+  byId('copy').onclick = () => share('share', true);
   video.addEventListener('playing', () => {
     if (mode === 'playing') video.classList.add('is-playing');
     clearTimeout(animationTimer);
@@ -476,13 +491,14 @@ function startCard() {
     const valid = Object.hasOwn(themes, requestedTheme) && Object.hasOwn(fortunes, requestedFortune)
       && /^\d{4}$/.test(requestedYear) && Number(requestedYear) >= 2026 && Number(requestedYear) <= fortuneYear();
     year = valid ? Number(requestedYear) : fortuneYear();
+    const gift = !inApp && data.get('gift') === '1' && Object.hasOwn(themes, requestedTheme);
     shared = valid && !inApp;
-    theme = valid ? requestedTheme : defaultTheme;
+    theme = valid || gift ? requestedTheme : defaultTheme;
     fortune = valid ? requestedFortune : null;
     const number = data.get('ticket') ?? '';
     ticket = valid && /^\d{1,10}$/.test(number) && Number(number) <= 0xffffffff ? Number(number) : 0;
     reading.open = false;
-    sender = valid ? nickname(data.get('from')) : '';
+    sender = valid || gift ? nickname(data.get('from')) : '';
     previousRecipient = valid && !data.has('from') ? nickname(data.get('to')) : '';
     if (valid && archive) {
       showMode('drawn');

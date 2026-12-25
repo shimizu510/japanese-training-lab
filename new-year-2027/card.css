@@ -81,7 +81,6 @@ h1 { font: 600 clamp(1.38rem,6vw,2rem)/1.25 ui-serif, Georgia, "Hiragino Mincho 
 .has-result #sender { font-size: 1rem; color: #64334b; text-shadow: none; margin-bottom: .2rem; }
 .has-result .art { margin: auto; width: min(100%, 14rem, clamp(6rem, calc((100svh - 482px) * .5625), 38svh)); overflow: hidden; border-radius: 1rem; box-shadow: 0 0 0 3px white; }
 .fortune { color: var(--accent); margin: .45rem 0 .15rem; font-weight: 800; font-size: 1.35rem; }
-#wish { font: 600 1.08rem/1.35 ui-serif, Georgia, serif; }
 #recipient { overflow-wrap: anywhere; }
 #send { padding-top: .85rem; }
 #name-label { display: block; font-weight: 750; margin-bottom: .5rem; }
@@ -154,7 +153,6 @@ textarea { width: 100%; }
   #card[data-mode="ready"] .themes:not([hidden]) + header { top: 10%; }
   #hint { top: 77%; font-size: .9rem; }
   #action { padding: .6rem 1.4rem; }
-  .has-result #wish { font-size: .95rem; }
 }
 
 .has-result .themes { padding: 0 0 .45rem; }
@@ -178,3 +176,37 @@ textarea { width: 100%; }
 #gold { background: #fff8df; color: #633916; border: 1px solid #deaf50; border-radius: 14px; margin: .7rem auto; padding: .65rem; font-size: .95rem; font-weight: 650; }
 #gold strong { display: block; font-size: 1.17rem; color: #893b15; }
 #annual-draw { background: linear-gradient(#fff1b8, #ffcf77); border: 1px solid #b78032; color: #492439; font-weight: 800; border-radius: 1.7rem; min-height: 48px; padding: .65rem 1.3rem; }
+
+/* Keep the result and sharing controls in the first phone viewport. */
+.has-result:not(.daily-result) .art {
+  width: min(100%, 10rem, 14svh);
+}
+.has-result .scene { padding-bottom: .6rem; }
+#send { padding-top: .65rem; }
+#name-label { margin-bottom: .35rem; }
+.send-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .35rem; }
+.send-row input { width: 100%; padding: .5rem; }
+#line, #whatsapp {
+  min-height: 44px;
+  padding: .45rem .55rem;
+  font-size: .82rem;
+  border-radius: .65rem;
+}
+#whatsapp { background: #25d366; color: #063a26; font-weight: 800; }
+#annual-reading { background: #fff6e1; color: #40263b; padding: 0 1.1rem; border-radius: .65rem; }
+#annual-reading:not(:empty) { padding-block: 1rem; margin-top: .55rem; }
+#annual-reading p { line-height: 1.72; overflow-wrap: anywhere; }
+#annual-reading p + p { margin-top: .85rem; }
+
+@media (max-height: 620px) {
+  .has-result:not(.daily-result) .scene {
+    display: grid;
+    grid-template-columns: min(26%, 5rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: .6rem;
+  }
+  .has-result:not(.daily-result) .themes,
+  .has-result:not(.daily-result) header { grid-column: 1 / -1; }
+  .has-result:not(.daily-result) .art { width: 100%; }
+  .has-result:not(.daily-result) #overall { margin-top: .25rem; }
+}
