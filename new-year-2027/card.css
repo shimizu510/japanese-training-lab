@@ -154,3 +154,7 @@ textarea { width: 100%; }
 .has-result #year-mark { color: var(--accent); }
 #card[data-mode="ready"]:has(.themes:not([hidden])) header { top: 13%; }
 #card[data-mode="ready"]:has(.themes:not([hidden])) h1 { font-size: clamp(1rem, 4vw, 1.3rem); }
+
+#gold { background: #fff8df; color: #633916; border: 1px solid #deaf50; border-radius: 14px; margin: .7rem auto; padding: .65rem; font-size: .95rem; font-weight: 650; }
+#gold strong { display: block; font-size: 1.17rem; color: #893b15; }
+#annual-draw { background: linear-gradient(#fff1b8, #ffcf77); border: 1px solid #b78032; color: #492439; font-weight: 800; border-radius: 1.7rem; min-height: 48px; padding: .65rem 1.3rem; }

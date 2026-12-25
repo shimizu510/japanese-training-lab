@@ -50,11 +50,12 @@ const publicPage = 'https://shimizu510.github.io/japanese-training-lab/new-year-
 const bundledCard = location.protocol === 'file:';
 const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const now = Date.now();
-const inSeason = now >= annualOpening && now < annualClosing;
+const inSeason = now >= annualOpening;
 
 const inApp = bundledCard && (window.draMapNewYearCard === true ||
   new URLSearchParams(location.search).get('app') === '1');
 const daily = inApp && options.has('daily');
+const [annualLabel, annualGift, allowance, webGift, tapFortune, shareHint] = fortuneRewards[language];
 const archive = inApp && (options.has('archive') || daily);
 const canSelectTheme = inApp && !daily;
 document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
@@ -198,6 +199,15 @@ function startCard() {
     saved.textContent = fortuneProfileCopy[language][signedIn ? 1 : 0];
     saved.hidden = false;
   };
+  const gold = byId('gold');
+  const annual = byId('annual-draw');
+  annual.textContent = annualLabel;
+  annual.onclick = () => { location.href = 'dramap-new-year://annual'; };
+  let dailyRequested = false;
+  if (inApp) window.draMapGoldReceived = () => {
+    gold.textContent = daily ? allowance : annualGift;
+    gold.hidden = false;
+  };
   if (inApp) window.draMapFortuneSaved = () => {
     confirmedParameters = savedParameters;
     showProfileDirections();
@@ -278,8 +288,20 @@ function startCard() {
     dailyNotice.hidden = !drawn || !inApp || daily;
     byId('send').hidden = !drawn || daily;
     saved.hidden = true;
-    if (drawn && archive && !daily) showProfileDirections();
-    if (drawn && inApp && !archive) {
+    gold.hidden = !drawn || (!inApp && year !== fortuneYear());
+    if (drawn && !inApp) {
+      gold.textContent = webGift;
+    } else if (!gold.textContent) {
+      gold.hidden = true;
+    }
+    annual.hidden = !drawn || !daily || options.get('annualDrawn') === String(fortuneYear());
+    if (drawn && daily && !dailyRequested) {
+      dailyRequested = true;
+      const requestAllowance = () => { location.href = 'dramap-new-year://daily'; };
+      if (document.readyState === 'complete') requestAllowance();
+      else window.addEventListener('load', requestAllowance, { once: true });
+    }
+    if (drawn && inApp && !daily) {
       const parameters = new URLSearchParams({theme, fortune, ticket, year}).toString();
       if (parameters !== savedParameters) {
         savedParameters = parameters;
@@ -308,10 +330,10 @@ function startCard() {
     byId('year-mark').textContent = daily ? '' : String(year);
     byId('year-mark').hidden = daily || archive || mode === 'playing' || byId('title').textContent.includes(String(year));
     byId('wish').textContent = theme === 'moon' ? moonCopy[language][1] : local(...design.wish).replace('2027', year);
-    primary.hidden = drawn;
-    byId('hint').textContent = ready ? local('Tap the red envelope', '赤いお年玉袋をタップ') : '';
+    primary.hidden = drawn || (daily && mode === 'playing');
+    byId('hint').textContent = ready ? tapFortune : '';
     byId('action').textContent = ready ? local('Draw your fortune', 'おみくじを引く') : local('See my fortune', '結果を見る');
-    if (mode === 'playing' && inApp && fortune) {
+    if (mode === 'playing' && inApp && !daily && fortune) {
       byId('action').textContent = local(...fortunes[fortune]) + ' · ' + local('See result', '結果を見る');
     }
     feedback.hidden = copyLink.hidden = true;
@@ -355,7 +377,7 @@ function startCard() {
     }
     showMode('playing');
     video.src = theme + '.mp4';
-    animationTimer = setTimeout(finishDrawing, 6000);
+    animationTimer = setTimeout(finishDrawing, 12000);
     video.play().catch(finishDrawing);
   }
 
@@ -368,11 +390,12 @@ function startCard() {
     const url = new URL('../new-year-share/' + language.toLowerCase() + '/', publicPage);
     const data = new URLSearchParams({ theme, fortune, ticket, year });
     if (from) data.set('from', from);
+    url.search = '?v=2';
     url.hash = data.toString();
     const greeting = (from
       ? local('A New Year surprise from {name} 🎍', '{name}からの新年のサプライズです🎍').replace('{name}', () => from)
       : local('A little New Year surprise 🎍', '新年のサプライズです🎍')) + '\n' +
-      local('Open the link and tap the red envelope 👇', '下の画像かリンクを開いて、赤いお年玉袋をタップしてね👇');
+      shareHint;
     return { url: url.href, greeting, text: greeting + '\n' + url.href };
   }
 
@@ -420,6 +443,7 @@ function startCard() {
   }
 
   primary.onclick = () => {
+    if (daily) return;
     if (mode === 'ready') draw();
     else if (mode === 'playing') finishDrawing();
   };
@@ -431,6 +455,7 @@ function startCard() {
   byId('copy').onclick = () => share(false, true);
   video.addEventListener('playing', () => {
     if (mode === 'playing') video.classList.add('is-playing');
+    clearTimeout(animationTimer);
   });
   video.addEventListener('ended', finishDrawing);
   video.addEventListener('error', finishDrawing);
@@ -449,7 +474,7 @@ function startCard() {
     const requestedFortune = data.get('fortune');
     const requestedYear = data.get('year') ?? String(fortuneYear());
     const valid = Object.hasOwn(themes, requestedTheme) && Object.hasOwn(fortunes, requestedFortune)
-      && ['2026', '2027'].includes(requestedYear) && Number(requestedYear) <= fortuneYear();
+      && /^\d{4}$/.test(requestedYear) && Number(requestedYear) >= 2026 && Number(requestedYear) <= fortuneYear();
     year = valid ? Number(requestedYear) : fortuneYear();
     shared = valid && !inApp;
     theme = valid ? requestedTheme : defaultTheme;
@@ -466,37 +491,24 @@ function startCard() {
     else showMode('ready');
   }
   if (daily) {
-    let midnight;
-    const updateDaily = () => {
-      clearTimeout(midnight);
-      const now = new Date();
-      const nextDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-      midnight = setTimeout(updateDaily, nextDate - now + 50);
-      year = fortuneYear();
-      const result = dailyFortune(now);
-      if (ticket === result.ticket && fortune === result.fortune) return;
-      ticket = result.ticket;
-      fortune = result.fortune;
-      sender = previousRecipient = '';
-      showMode('drawn');
-      reading.open = true;
-    };
-    updateDaily();
-    window.addEventListener('pageshow', updateDaily);
-    document.addEventListener('visibilitychange', updateDaily);
+    const result = dailyFortune(new Date());
+    ticket = result.ticket;
+    fortune = result.fortune;
+    sender = previousRecipient = '';
+    reading.open = true;
+    draw();
     return;
   }
   if (!archive) {
     watchFortuneCalendar(time => {
-      if (!inApp && !localPreview && time >= annualClosing) {
-        location.reload();
-        return;
-      }
       const currentYear = fortuneYear(time);
       if (currentYear === screenYear) return;
       screenYear = currentYear;
       // A gift keeps its original year. A personal draw switches to the new year.
-      if (!shared && year !== currentYear) readCard('');
+      if (!shared && year !== currentYear) {
+        gold.textContent = '';
+        readCard('');
+      }
     });
   }
   if (inApp) window.draMapResumeFortune = readCard;

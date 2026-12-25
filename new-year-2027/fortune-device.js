@@ -15,7 +15,7 @@ const annualOpening = Date.parse('2026-01-01T00:00:00+09:00');
 const annualRollover = Date.parse('2027-01-01T00:00:00+09:00');
 const annualClosing = Date.parse('2027-01-06T00:00:00+09:00');
 function fortuneYear(time = Date.now()) {
-  return time < annualRollover ? 2026 : 2027;
+  return new Date(time + 9 * 60 * 60 * 1000).getUTCFullYear();
 }
 
 function watchFortuneCalendar(update) {
