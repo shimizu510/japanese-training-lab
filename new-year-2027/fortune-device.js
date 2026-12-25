@@ -10,11 +10,31 @@ function fortuneDeviceLanguage(preferences) {
     .find(code => supported.includes(code)) ?? 'en';
 }
 
+// The annual campaign changes at midnight in Japan, independent of the viewer's time zone.
+const annualOpening = Date.parse('2026-01-01T00:00:00+09:00');
+const annualRollover = Date.parse('2027-01-01T00:00:00+09:00');
+const annualClosing = Date.parse('2027-01-06T00:00:00+09:00');
+function fortuneYear(time = Date.now()) {
+  return time < annualRollover ? 2026 : 2027;
+}
+
+function watchFortuneCalendar(update) {
+  let timer;
+  function check() {
+    clearTimeout(timer);
+    const time = Date.now();
+    update(time);
+    const next = [annualOpening, annualRollover, annualClosing].find(boundary => boundary > time);
+    if (next) timer = setTimeout(check, Math.min(next - time, 2147483647));
+  }
+  window.addEventListener('pageshow', check);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  check();
+}
+
 (() => {
   const link = document.getElementById('new-year-fortune');
   if (!link) return;
-  const opening = new Date(2027, 0, 1);
-  const closing = new Date(2027, 0, 6);
   const labels = {
     ja: '2027年のおみくじを引く', en: 'Draw your 2027 New Year fortune',
     ko: '2027년 신년 운세 뽑기', zh: '抽取你的2027年新年签', id: 'Ambil ramalan Tahun Baru 2027',
@@ -24,19 +44,9 @@ function fortuneDeviceLanguage(preferences) {
   };
   const language = fortuneDeviceLanguage(navigator.languages?.length ? navigator.languages : [navigator.language]);
   link.lang = language === 'zh' ? 'zh-CN' : language;
-  link.textContent = '♡ ' + labels[language] + ' →';
-  let timer;
-  function update() {
-    clearTimeout(timer);
-    const now = new Date();
-    link.hidden = now < opening || now >= closing;
+  watchFortuneCalendar(time => {
+    link.textContent = '♡ ' + labels[language].replace('2027', fortuneYear(time)) + ' →';
+    link.hidden = time < annualOpening || time >= annualClosing;
     link.style.display = link.hidden ? 'none' : 'block';
-    if (now < closing) {
-      const next = now < opening ? opening : closing;
-      timer = setTimeout(update, Math.min(next - now + 100, 2147483647));
-    }
-  }
-  window.addEventListener('pageshow', update);
-  document.addEventListener('visibilitychange', update);
-  update();
+  });
 })();

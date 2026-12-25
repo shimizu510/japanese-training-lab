@@ -268,12 +268,20 @@ function makeAnnualFortune() {
   return { fortune, ticket: Math.floor(Math.random() * 0x100000000) };
 }
 
-function browserAnnualFortune() {
-  const key = 'dramap.annualFortune.2027.v1';
+function browserAnnualFortune(year) {
+  // The December trial used a 2027 key before the real New Year.
+  const key = 'dramap.annualFortune.' + year + '.v2';
   try {
-    const saved = JSON.parse(localStorage.getItem(key));
+    const legacy = 'dramap.annualFortune.2027.v1';
+    const raw = localStorage.getItem(key) ?? (year === 2026 ? localStorage.getItem(legacy) : null);
+    const saved = JSON.parse(raw);
     if (saved && Object.hasOwn(fortuneWeights, saved.fortune) &&
-        Number.isInteger(saved.ticket) && saved.ticket >= 0 && saved.ticket <= 0xffffffff) return saved;
+        Number.isInteger(saved.ticket) && saved.ticket >= 0 && saved.ticket <= 0xffffffff) {
+      if (year === 2026 && !localStorage.getItem(key)) {
+        localStorage.setItem(key, raw);
+      }
+      return saved;
+    }
   } catch {}
   const result = makeAnnualFortune();
   try { localStorage.setItem(key, JSON.stringify(result)); } catch {}
