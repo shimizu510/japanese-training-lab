@@ -46,7 +46,27 @@ h1 { font: 600 clamp(1.38rem,6vw,2rem)/1.25 ui-serif, Georgia, "Hiragino Mincho 
 #hint, #action { position: absolute; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 1rem); overflow-wrap: anywhere; }
 #hint { top: 79%; font-size: 1.05rem; font-weight: 800; color: white; background: #101633b8; border-radius: 99px; padding: .28rem 1rem; }
 #action { bottom: 4%; border-radius: 99px; padding: .73rem 1.75rem; color: #49273b; background: linear-gradient(#fff8d3, #ffcd6c); font-weight: 800; box-shadow: 0 0 24px #ffbd5952; text-shadow: none; }
-#card[data-mode="playing"] .art { height: 100%; }
+/* Keep the subject at its original scale and reframe the upper edge during playback and reveal. */
+#card[data-mode="playing"]:not(.has-result) .scene { height: auto; }
+#card[data-mode="playing"] .art,
+.has-result .art {
+  position: relative;
+  aspect-ratio: 225 / 368;
+  overflow: hidden;
+}
+#card[data-mode="playing"] .art {
+  width: min(100%, max(220px, calc((100svh - var(--bottom-bar) - 36px - env(safe-area-inset-top, 0px)) * .5625)));
+  margin-inline: auto;
+}
+#card[data-mode="playing"] .art > img,
+#card[data-mode="playing"] .art > video,
+.has-result .art > img {
+  position: absolute;
+  inset: auto 0 0;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
 #card[data-mode="playing"] header { display: none; }
 .art video { position: absolute; inset: 0; opacity: 0; }
 .art video.is-playing { opacity: 1; }
@@ -59,7 +79,7 @@ h1 { font: 600 clamp(1.38rem,6vw,2rem)/1.25 ui-serif, Georgia, "Hiragino Mincho 
 .has-result header { text-shadow: none; padding: 0 0 .55rem; }
 .has-result h1 { font-size: clamp(1.2rem, 5.6vw, 1.65rem); color: var(--accent); }
 .has-result #sender { font-size: 1rem; color: #64334b; text-shadow: none; margin-bottom: .2rem; }
-.has-result .art { aspect-ratio: 9/16; margin: auto; width: min(100%, 14rem, clamp(6rem, calc((100svh - 482px) * .5625), 38svh)); overflow: hidden; border-radius: 1rem; box-shadow: 0 0 0 3px white; }
+.has-result .art { margin: auto; width: min(100%, 14rem, clamp(6rem, calc((100svh - 482px) * .5625), 38svh)); overflow: hidden; border-radius: 1rem; box-shadow: 0 0 0 3px white; }
 .fortune { color: var(--accent); margin: .45rem 0 .15rem; font-weight: 800; font-size: 1.35rem; }
 #wish { font: 600 1.08rem/1.35 ui-serif, Georgia, serif; }
 #recipient { overflow-wrap: anywhere; }
