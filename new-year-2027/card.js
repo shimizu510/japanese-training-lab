@@ -55,7 +55,8 @@ const inSeason = now >= annualOpening;
 const inApp = bundledCard && (window.draMapNewYearCard === true ||
   new URLSearchParams(location.search).get('app') === '1');
 const daily = inApp && options.has('daily');
-const [annualLabel, annualGift, allowance, webGift, tapFortune, shareHint] = fortuneRewards[language];
+const [annualLabel, annualGift, allowance, webGift, tapFortune] = fortuneRewards[language];
+const [greetingTitle, greetingWish, fortuneInvitation, sendGreeting] = newYearGreetings[language];
 const archive = inApp && (options.has('archive') || daily);
 const canSelectTheme = inApp && !daily;
 document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
@@ -266,26 +267,62 @@ function startCard() {
     }));
   }
 
-  byId('name-label').textContent = local('Send it in your name ♡', 'あなたの名前で送りましょう');
+  byId('name-label').textContent = sendGreeting;
   name.placeholder = local('Your name (optional)', 'あなたの名前（任意）');
   byId('line').textContent = local('Send via LINE', 'LINEで送る');
   byId('secondary').textContent = local('Other apps', 'ほかのアプリで送る');
   byId('copy').textContent = local('Copy message', '文面をコピー');
   byId('copy-link').setAttribute('aria-label', local('Share message', '共有するメッセージ'));
 
+  const sendGreetingLink = byId('send-greeting');
+  sendGreetingLink.textContent = sendGreeting;
+  sendGreetingLink.onclick = event => {
+    event.preventDefault();
+    byId('send').scrollIntoView({ block: 'start' });
+    name.focus({ preventScroll: true });
+  };
+  const sparks = byId('greeting-sparks');
+  const themePicker = byId('themes');
+  if (!archive && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const stars = Array.from({ length: 48 }, (_, index) => {
+      const star = document.createElement('i');
+      const side = index % 2 === 0 ? -1 : 1;
+      const flash = index % 8 < 2;
+      const distance = flash ? 34 + index % 12 : 8 + (index * 13 % 38);
+      const height = flash ? -19 + index * 3 % 56 : -27 + index * 17 % 96;
+      star.className = flash ? 'greeting-flare' : index % 3 === 0 ? 'greeting-glint' : 'greeting-dust';
+      star.style.setProperty('--x', side * distance + 'cqw');
+      star.style.setProperty('--y', height + 'cqw');
+      star.style.setProperty('--size', (flash ? 34 + index % 13 : 5 + index * 7 % 15) + 'px');
+      star.style.setProperty('--delay', (.35 + index * .046) + 's');
+      return star;
+    });
+    sparks.append(...stars);
+  }
+
   function showMode(next) {
     mode = next;
     const design = themes[theme];
     const drawn = mode === 'drawn';
     const ready = mode === 'ready';
+    const greeting = !archive && ready;
     byId('card').dataset.mode = next;
+    byId('card').classList.toggle('has-greeting', greeting);
+    sparks.hidden = !greeting;
+    sendGreetingLink.hidden = !greeting;
+    byId('new-year-wish').hidden = !greeting;
+    byId('fortune-invitation').hidden = !greeting;
     byId('card').classList.toggle('has-result', drawn);
     document.documentElement.style.setProperty('--wash', design.wash);
     document.documentElement.style.setProperty('--accent', design.accent);
     byId('poster').src = theme + (drawn ? '-result.jpg' : '.jpg');
     byId('poster').alt = theme === 'moon' ? moonCopy[language][0] : local(...design.label);
-    byId('themes').hidden = !canSelectTheme || (!ready && !(drawn && inApp));
-    for (const button of byId('themes').children) {
+    themePicker.hidden = !canSelectTheme || (!ready && !drawn);
+    if (canSelectTheme) {
+      if (greeting) byId('send').before(themePicker);
+      else byId('scene').prepend(themePicker);
+    }
+    for (const button of themePicker.children) {
       button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
     }
     byId('app-offer').hidden = inApp || !drawn;
@@ -302,7 +339,7 @@ function startCard() {
     video.hidden = mode !== 'playing';
     byId('result').hidden = !drawn;
     dailyNotice.hidden = !drawn || !inApp || daily;
-    byId('send').hidden = !drawn || daily;
+    byId('send').hidden = (!drawn && !greeting) || daily;
     saved.hidden = true;
     gold.hidden = !drawn || (!inApp && (publicResult || year !== fortuneYear()));
     if (drawn && !inApp && !publicResult) {
@@ -330,23 +367,27 @@ function startCard() {
         window.draMapFortuneSaved();
       }
     }
-    byId('sender').hidden = !sender;
-    byId('sender').textContent = sender ? local('From {name}', '{name} さんから').replace('{name}', () => sender) : '';
-    byId('sender').classList.toggle('long-name', sender.length > 11);
+    const signature = greeting ? sender || 'Yuji' : sender;
+    byId('sender').hidden = !signature;
+    byId('sender').textContent = signature ? local('From {name}', '{name}より').replace('{name}', () => signature) : '';
+    byId('sender').classList.toggle('long-name', signature.length > 11);
     document.title = daily ? local("Today's fortune", '本日の運勢') : annualTitle(year);
     let title = annualTitle(year);
     if (daily) title = local("Today's fortune", '本日の運勢');
     else if (!archive && drawn && year === 2027) title = local('Happy New Year!', 'あけましておめでとう！');
     else if (!archive && !drawn && sender) title = local('A New Year surprise', '新年の贈りものです');
     else if (!archive && !drawn && year === 2027) title = local('A New Year surprise for you', '新年のサプライズが届きました');
-    byId('title').textContent = title;
+    byId('title').textContent = greeting ? greetingTitle : title;
+    byId('new-year-wish').textContent = greetingWish;
+    byId('fortune-invitation').textContent = fortuneInvitation;
+    if (greeting) document.title = greetingTitle;
     byId('recipient').hidden = !previousRecipient;
     byId('recipient').textContent = local('For {name}', '{name} さんへ').replace('{name}', () => previousRecipient);
     byId('fortune').textContent = drawn ? local(...fortunes[fortune]) : '';
-    byId('year-mark').textContent = daily ? '' : String(year);
+    byId('year-mark').textContent = daily ? '' : String(greeting ? Math.max(2027, year) : year);
     byId('year-mark').hidden = daily || archive || mode === 'playing' || byId('title').textContent.includes(String(year));
     primary.hidden = drawn || (daily && mode === 'playing');
-    byId('hint').textContent = ready ? tapFortune : '';
+    byId('hint').textContent = ready && !greeting ? tapFortune : '';
     byId('action').textContent = ready ? local('Draw your fortune', 'おみくじを引く') : local('See my fortune', '結果を見る');
     if (mode === 'playing' && inApp && !daily && fortune) {
       byId('action').textContent = local(...fortunes[fortune]) + ' · ' + local('See result', '結果を見る');
@@ -406,12 +447,11 @@ function startCard() {
     // A gift carries the presentation and sender, while the recipient draws their own result.
     const data = new URLSearchParams({ theme, gift: '1' });
     if (from) data.set('from', from);
-    url.search = '?v=2';
+    url.search = inApp ? '?v=2' : '?v=3';
     url.hash = data.toString();
-    const greeting = (from
-      ? local('A New Year surprise from {name} 🎍', '{name}からの新年のサプライズです🎍').replace('{name}', () => from)
-      : local('A little New Year surprise 🎍', '新年のサプライズです🎍')) + '\n' +
-      shareHint;
+    const greeting = [greetingTitle + ' 🎉 ' + greetingWish,
+      from && local('From {name}', '{name}より').replace('{name}', () => from),
+      fortuneInvitation + ' ✨'].filter(Boolean).join('\n');
     return { url: url.href, greeting, text: greeting + '\n' + url.href };
   }
 
@@ -430,7 +470,7 @@ function startCard() {
   }
 
   async function share(channel, copyOnly = false) {
-    if (mode !== 'drawn') return;
+    if (mode !== 'drawn' && (archive || mode !== 'ready')) return;
     const { url, greeting, text } = message();
     if (localPreview && !inSeason) {
       feedback.textContent = local('Use the HTTPS test link to share before January 1.', '開催前に送るには、スマホ確認用のHTTPSリンクから開いてください。');
