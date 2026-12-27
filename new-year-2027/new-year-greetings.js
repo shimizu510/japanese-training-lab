@@ -32,3 +32,47 @@ const editNewYearWish = {
   th: 'แก้ไขข้อความอวยพรปีใหม่',
   de: 'Neujahrsgruß bearbeiten',
 };
+
+const appFortuneDetails = {
+  ja: 'アプリで運勢をさらに詳しく見る',
+  en: 'See more fortune details in DraMap',
+  ko: 'DraMap 앱에서 운세 더 자세히 보기',
+  zh: '在 DraMap 中查看更详细的运势',
+  'zh-Hant': '在 DraMap 中查看更詳細的運勢',
+  id: 'Lihat detail ramalan di DraMap',
+  es: 'Ver más detalles de mi fortuna en DraMap',
+  fr: 'Voir plus de détails sur ma fortune dans DraMap',
+  it: 'Scopri di più sulla tua fortuna in DraMap',
+  pt: 'Veja mais detalhes da sua sorte no DraMap',
+  vi: 'Xem vận may chi tiết hơn trong DraMap',
+  th: 'ดูคำทำนายเพิ่มเติมใน DraMap',
+  de: 'Mehr über dein Glückslos in DraMap erfahren',
+};
+
+const shortSenderName = {
+  ja: 'お名前', en: 'Your name', ko: '이름', zh: '你的名字', 'zh-Hant': '你的名字',
+  id: 'Nama', es: 'Tu nombre', fr: 'Ton prénom', it: 'Il tuo nome', pt: 'Seu nome',
+  vi: 'Tên của bạn', th: 'ชื่อของคุณ', de: 'Dein Name',
+};
+
+const shortFortunePost = {
+  ja: 'Xでシェア', en: 'Share on X', ko: 'X로 공유', zh: '分享到 X', 'zh-Hant': '分享到 X',
+  id: 'Bagikan ke X', es: 'Compartir en X', fr: 'Partager sur X', it: 'Condividi su X',
+  pt: 'Partilhar no X', vi: 'Chia sẻ trên X', th: 'แชร์บน X', de: 'Auf X teilen',
+};
+
+const fortuneResultCopied = {
+  ja: '運勢と詳しい結果をコピーしました',
+  en: 'Fortune and details copied',
+  ko: '운세와 상세 내용을 복사했어요',
+  zh: '已复制运势和详细内容',
+  'zh-Hant': '已複製運勢和詳細內容',
+  id: 'Ramalan dan detail disalin',
+  es: 'Fortuna y detalles copiados',
+  fr: 'Fortune et détails copiés',
+  it: 'Fortuna e dettagli copiati',
+  pt: 'Sorte e detalhes copiados',
+  vi: 'Đã sao chép quẻ và nội dung chi tiết',
+  th: 'คัดลอกคำทำนายและรายละเอียดแล้ว',
+  de: 'Glückslos und Details kopiert',
+};

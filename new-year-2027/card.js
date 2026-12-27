@@ -99,14 +99,8 @@ if (inApp) {
 const offer = webFortuneCopy[language];
 if (!inApp) {
   const appAction = byId('more-designs');
-  appAction.textContent = offer.send;
-  if (language === 'ja') {
-    const parts = offer.send.split('アニメーション');
-    const label = document.createElement('span');
-    label.append(parts[0], document.createElement('wbr'), 'アニメーション' + parts[1]);
-    appAction.replaceChildren(label);
-  }
-  byId('benefits').replaceChildren(...[offer.details, offer.save, offer.daily].map(text => {
+  appAction.textContent = appFortuneDetails[language];
+  byId('benefits').replaceChildren(...[offer.details, offer.send, offer.save, offer.daily].map(text => {
     const item = document.createElement('li');
     item.textContent = text;
     return item;
@@ -203,7 +197,15 @@ function startCard() {
     saved.hidden = false;
   };
   const gold = byId('gold');
-  if (!inApp) byId('more-designs').after(gold);
+  const resultSharing = byId('result-sharing');
+  const shareOther = byId('secondary');
+  const copyMessage = byId('copy');
+  if (!daily) byId('card').classList.add('annual-fortune');
+  if (inApp) byId('reading').after(resultSharing);
+  else {
+    byId('reading').after(byId('more-designs'), resultSharing);
+    byId('app-offer').prepend(gold);
+  }
   const shareX = byId('share-x');
   const [postButton, postTemplate] = fortunePostCopy[language];
   shareX.textContent = postButton;
@@ -274,16 +276,19 @@ function startCard() {
   whatsapp.setAttribute('aria-label', shareLabel.replace('{app}', 'WhatsApp'));
   byId('reading-label').textContent = detailsLabel;
 
+  let displayedReading;
+
   function renderReading() {
     const reading = fortuneReading(fortune, ticket);
     const { summary, topics } = translatedFortuneReading(fortune, reading, language);
+    const paragraphs = daily ? [] : annualReadingParagraphs(language, fortune, reading, summary);
+    displayedReading = { summary, topics, paragraphs };
     byId('overall').textContent = summary;
-    byId('annual-reading').replaceChildren(...(daily ? [] :
-      annualReadingParagraphs(language, fortune, reading, summary).map(text => {
-        const paragraph = document.createElement('p');
-        paragraph.textContent = text;
-        return paragraph;
-      })));
+    byId('annual-reading').replaceChildren(...paragraphs.map(text => {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      return paragraph;
+    }));
     byId('topics').replaceChildren(...topics.slice(0, inApp ? topics.length : 5).map(topic => {
       const item = document.createElement('li');
       const title = document.createElement('strong');
@@ -303,6 +308,7 @@ function startCard() {
   byId('send').setAttribute('aria-label', sendGreeting);
   name.placeholder = local('Your name (optional)', 'あなたの名前（任意）');
   name.setAttribute('aria-label', name.placeholder);
+  if (!daily) name.placeholder = shortSenderName[language];
   byId('line').textContent = local('Send via LINE', 'LINEで送る');
   byId('secondary').textContent = local('Other apps', 'ほかのアプリで送る');
   byId('copy').textContent = local('Copy message', '文面をコピー');
@@ -345,8 +351,8 @@ function startCard() {
     byId('poster').alt = theme === 'moon' ? moonCopy[language][0] : local(...design.label);
     themePicker.hidden = !canSelectTheme || (!ready && !drawn);
     if (canSelectTheme) {
-      if (greeting) byId('send').before(themePicker);
-      else byId('scene').prepend(themePicker);
+      if (drawn) resultSharing.after(themePicker);
+      else byId('send').before(themePicker);
     }
     for (const button of themePicker.children) {
       button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
@@ -356,6 +362,17 @@ function startCard() {
     updateAppLinks?.(theme, publicResult ? null : fortune, ticket, year);
     reading.hidden = !drawn;
     shareX.hidden = !drawn || daily;
+    if (!daily) {
+      resultSharing.hidden = !drawn;
+      if (drawn) {
+        resultSharing.append(shareOther, copyMessage, shareX);
+        resultSharing.after(feedback, copyLink);
+      } else {
+        byId('send').append(shareOther, copyMessage, feedback, copyLink);
+      }
+      shareX.setAttribute('aria-label', postButton);
+      shareX.textContent = shortFortunePost[language];
+    }
     if (drawn) renderReading();
     if (inApp) {
       byId('themes').setAttribute('aria-label', drawn
@@ -485,16 +502,32 @@ function startCard() {
     return { url: url.href, greeting, text: greeting + '\n' + url.href };
   }
 
-  async function copy(text) {
+  function copyFortuneResult() {
+    const { summary, paragraphs, topics } = displayedReading;
+    const details = topics.map(({ title, stars, message }) =>
+      [title + '  ' + '★'.repeat(stars) + '☆'.repeat(5 - stars), message].join('\n'));
+    const text = [annualTitle(year), local(...fortunes[fortune]), summary,
+      detailsLabel, ...paragraphs, ...details].join('\n\n');
+    return copy(text, fortuneResultCopied[language]);
+  }
+
+  async function copy(text, confirmation = local('Message and link copied ♡', 'メッセージとリンクをコピーしました ♡')) {
     try {
       await navigator.clipboard.writeText(text);
-      feedback.textContent = local('Message and link copied ♡', 'メッセージとリンクをコピーしました ♡');
+      feedback.textContent = confirmation;
     } catch {
       copyLink.value = text;
       copyLink.hidden = false;
       copyLink.focus();
       copyLink.select();
-      feedback.textContent = local('Copy the message below.', '下のメッセージをコピーしてください。');
+      // Bundled pages may not have access to the asynchronous clipboard API.
+      const copied = typeof document.execCommand === 'function' && document.execCommand('copy');
+      if (copied) {
+        copyLink.hidden = true;
+        byId('copy').focus({ preventScroll: true });
+      }
+      feedback.textContent = copied ? confirmation :
+        local('Copy the message below.', '下のメッセージをコピーしてください。');
     }
     feedback.hidden = false;
   }
@@ -556,7 +589,10 @@ function startCard() {
     }
   };
   byId('secondary').onclick = () => share('share');
-  byId('copy').onclick = () => share('share', true);
+  byId('copy').onclick = () => {
+    if (mode === 'drawn') return copyFortuneResult();
+    return share('share', true);
+  };
   video.addEventListener('playing', () => {
     if (mode === 'playing') video.classList.add('is-playing');
     clearTimeout(animationTimer);
