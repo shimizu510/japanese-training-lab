@@ -223,6 +223,39 @@ function startCard() {
   let animationTimer;
   let sender;
   let previousRecipient;
+  let receivedWish = '';
+  const wishInput = byId('share-wish');
+  const wishStorageKey = 'dramap.newYear2027.wish.' + language;
+
+  function cleanWish(value) {
+    const text = (value || '').replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/g, ' ').trim();
+    return Array.from(text).slice(0, 48).join('');
+  }
+
+  if (!daily) {
+    let previousWish;
+    try { previousWish = cleanWish(localStorage.getItem(wishStorageKey)); } catch {}
+    wishInput.value = previousWish || greetingWish;
+    wishInput.placeholder = greetingWish;
+    wishInput.setAttribute('aria-label', editNewYearWish[language]);
+    wishInput.addEventListener('input', () => {
+      const wish = cleanWish(wishInput.value);
+      try {
+        if (wish && wish !== greetingWish) localStorage.setItem(wishStorageKey, wish);
+        else localStorage.removeItem(wishStorageKey);
+      } catch {}
+      feedback.hidden = copyLink.hidden = true;
+    });
+    wishInput.addEventListener('blur', () => {
+      if (!cleanWish(wishInput.value)) wishInput.value = greetingWish;
+    });
+    wishInput.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      wishInput.blur();
+    });
+    byId('wish-editor').hidden = false;
+  }
 
   function nickname(value) {
     const clean = (value || '').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, ' ').trim();
@@ -267,20 +300,14 @@ function startCard() {
     }));
   }
 
-  byId('name-label').textContent = sendGreeting;
+  byId('send').setAttribute('aria-label', sendGreeting);
   name.placeholder = local('Your name (optional)', 'あなたの名前（任意）');
+  name.setAttribute('aria-label', name.placeholder);
   byId('line').textContent = local('Send via LINE', 'LINEで送る');
   byId('secondary').textContent = local('Other apps', 'ほかのアプリで送る');
   byId('copy').textContent = local('Copy message', '文面をコピー');
   byId('copy-link').setAttribute('aria-label', local('Share message', '共有するメッセージ'));
 
-  const sendGreetingLink = byId('send-greeting');
-  sendGreetingLink.textContent = sendGreeting;
-  sendGreetingLink.onclick = event => {
-    event.preventDefault();
-    byId('send').scrollIntoView({ block: 'start' });
-    name.focus({ preventScroll: true });
-  };
   const sparks = byId('greeting-sparks');
   const themePicker = byId('themes');
   if (!archive && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -309,7 +336,6 @@ function startCard() {
     byId('card').dataset.mode = next;
     byId('card').classList.toggle('has-greeting', greeting);
     sparks.hidden = !greeting;
-    sendGreetingLink.hidden = !greeting;
     byId('new-year-wish').hidden = !greeting;
     byId('fortune-invitation').hidden = !greeting;
     byId('card').classList.toggle('has-result', drawn);
@@ -378,7 +404,8 @@ function startCard() {
     else if (!archive && !drawn && sender) title = local('A New Year surprise', '新年の贈りものです');
     else if (!archive && !drawn && year === 2027) title = local('A New Year surprise for you', '新年のサプライズが届きました');
     byId('title').textContent = greeting ? greetingTitle : title;
-    byId('new-year-wish').textContent = greetingWish;
+    byId('new-year-wish').textContent = receivedWish || greetingWish;
+    byId('new-year-wish').classList.toggle('custom-wish', Boolean(receivedWish));
     byId('fortune-invitation').textContent = fortuneInvitation;
     if (greeting) document.title = greetingTitle;
     byId('recipient').hidden = !previousRecipient;
@@ -443,13 +470,16 @@ function startCard() {
       if (from) localStorage.setItem('dramap.newYear2027.sender', from);
       else localStorage.removeItem('dramap.newYear2027.sender');
     } catch {}
-    const url = new URL('../new-year-share/' + language.toLowerCase() + '/', publicPage);
+    const destination = localPreview ? location.href : publicPage;
+    const url = new URL('../new-year-share/' + language.toLowerCase() + '/', destination);
+    const wish = cleanWish(wishInput.value) || greetingWish;
     // A gift carries the presentation and sender, while the recipient draws their own result.
     const data = new URLSearchParams({ theme, gift: '1' });
     if (from) data.set('from', from);
+    if (wish !== greetingWish) data.set('wish', wish);
     url.search = inApp ? '?v=2' : '?v=3';
     url.hash = data.toString();
-    const greeting = [greetingTitle + ' 🎉 ' + greetingWish,
+    const greeting = [greetingTitle + ' 🎉 ' + wish,
       from && local('From {name}', '{name}より').replace('{name}', () => from),
       fortuneInvitation + ' ✨'].filter(Boolean).join('\n');
     return { url: url.href, greeting, text: greeting + '\n' + url.href };
@@ -559,6 +589,7 @@ function startCard() {
     ticket = valid && /^\d{1,10}$/.test(number) && Number(number) <= 0xffffffff ? Number(number) : 0;
     reading.open = false;
     sender = valid || gift ? nickname(data.get('from')) : '';
+    receivedWish = gift ? cleanWish(data.get('wish')) : '';
     previousRecipient = valid && !data.has('from') ? nickname(data.get('to')) : '';
     if (publicResult || (valid && archive)) {
       showMode('drawn');

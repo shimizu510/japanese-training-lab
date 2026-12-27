@@ -16,3 +16,19 @@ const newYearGreetings = {
   th: ['สวัสดีปีใหม่!', 'ขอให้ปีนี้เป็นปีที่ดีสำหรับคุณ!', 'ลองเสี่ยงเซียมซีปีใหม่แบบญี่ปุ่นดูนะ!', 'ส่งคำอวยพรปีใหม่'],
   de: ['Frohes neues Jahr!', 'Ich wünsche dir ein wundervolles Jahr!', 'Zieh doch auch ein japanisches Neujahrslos!', 'Neujahrsgrüße verschicken'],
 };
+
+const editNewYearWish = {
+  ja: '送るひとことを編集',
+  en: 'Edit your New Year message',
+  ko: '보낼 새해 인사 수정',
+  zh: '编辑要发送的新年祝福',
+  'zh-Hant': '編輯要傳送的新年祝福',
+  id: 'Edit ucapan Tahun Baru',
+  es: 'Edita tu saludo de Año Nuevo',
+  fr: 'Modifie ton message de Nouvel An',
+  it: 'Modifica il tuo augurio di buon anno',
+  pt: 'Edite sua mensagem de Ano Novo',
+  vi: 'Sửa lời chúc năm mới',
+  th: 'แก้ไขข้อความอวยพรปีใหม่',
+  de: 'Neujahrsgruß bearbeiten',
+};
