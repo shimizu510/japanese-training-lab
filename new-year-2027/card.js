@@ -511,7 +511,7 @@ function startCard() {
     } catch {}
     const destination = localPreview ? location.href : publicPage;
     const locale = outgoingLanguage();
-    const [title, standardWish, invitation] = newYearGreetings[locale];
+    const standardWish = newYearGreetings[locale][1];
     const url = new URL('../new-year-share/' + locale.toLowerCase() + '/', destination);
     const wish = cleanWish(wishInput.value) || standardWish;
     // A gift carries the presentation and sender, while the recipient draws their own result.
@@ -519,11 +519,10 @@ function startCard() {
     if (from) data.set('from', from);
     if (wish !== standardWish) data.set('wish', wish);
     if (shareLanguage.value) data.set('share-lang', locale);
-    if (!inApp) url.search = '?v=4';
+    url.search = '?v=5';
     url.hash = data.toString();
-    const greeting = [title + ' 🎉 ' + wish,
-      from && local('From {name}', '{name}より', locale).replace('{name}', () => from),
-      invitation + ' ✨'].filter(Boolean).join('\n');
+    const greeting = [newYearGreetingHeading[locale], tapSheepPrompt[locale], locale !== 'en' && tapSheepPrompt.en]
+      .filter(Boolean).join('\n');
     return { url: url.href, greeting, text: greeting + '\n' + url.href };
   }
 

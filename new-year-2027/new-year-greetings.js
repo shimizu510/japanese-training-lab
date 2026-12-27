@@ -87,3 +87,35 @@ const shareLanguageNames = {
   id: 'Bahasa Indonesia', es: 'Español', fr: 'Français', it: 'Italiano', pt: 'Português',
   vi: 'Tiếng Việt', th: 'ไทย', de: 'Deutsch',
 };
+
+const tapSheepPrompt = {
+  ja: '羊をタップしてみて！',
+  en: 'Tap the sheep!',
+  ko: '양을 눌러 보세요!',
+  zh: '点一下小羊试试！',
+  'zh-Hant': '點一下小羊試試！',
+  id: 'Coba ketuk dombanya!',
+  es: '¡Toca la ovejita!',
+  fr: 'Touche le petit mouton !',
+  it: 'Tocca la pecorella!',
+  pt: 'Toque na ovelhinha!',
+  vi: 'Chạm thử vào chú cừu nhé!',
+  th: 'ลองแตะที่ลูกแกะดูสิ!',
+  de: 'Tippe auf das Schäfchen!',
+};
+
+const newYearGreetingHeading = {
+  ja: '新年のご挨拶',
+  en: 'New Year greetings',
+  ko: '새해 인사',
+  zh: '新年问候',
+  'zh-Hant': '新年問候',
+  id: 'Salam Tahun Baru',
+  es: 'Saludos de Año Nuevo',
+  fr: 'Vœux de Nouvel An',
+  it: 'Auguri di buon anno',
+  pt: 'Saudações de Ano Novo',
+  vi: 'Lời chúc năm mới',
+  th: 'คำอวยพรปีใหม่',
+  de: 'Neujahrsgrüße',
+};
