@@ -510,3 +510,19 @@ textarea { width: 100%; }
   .annual-fortune.has-result .art { width: 100%; }
   .annual-fortune.has-result #overall { margin-top: .15rem; }
 }
+
+#share-language {
+  min-height: 44px;
+  max-width: 7rem;
+  padding: 0 .2rem;
+  border: 0;
+  background: #111b3e;
+  color: #fff3d2;
+  font: 650 .76rem/1.2 system-ui, sans-serif;
+  vertical-align: middle;
+}
+#result-sharing #share-language {
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: 27%;
+}

@@ -28,22 +28,25 @@ const fortunes = {
   future: ['末吉 · Luck ahead', '末吉'],
 };
 const options = new URLSearchParams(location.search);
-const deviceLanguages = [
+const envelope = new URLSearchParams(location.hash.slice(1));
+const requestedShareLanguage = envelope.get('share-lang');
+const deviceLanguage = fortuneDeviceLanguage([
   ...(location.protocol === 'file:' && options.has('language') ? [options.get('language')] : []),
   ...(navigator.languages?.length ? navigator.languages : [navigator.language]),
-];
-const language = fortuneDeviceLanguage(deviceLanguages);
+]);
+const language = location.protocol !== 'file:' && envelope.get('gift') === '1' &&
+  Object.hasOwn(newYearGreetings, requestedShareLanguage) ? requestedShareLanguage : deviceLanguage;
 const extraFortuneInterface = {
   vi: vietnameseFortuneInterface,
   th: thaiFortuneInterface,
   de: germanFortuneInterface,
   'zh-Hant': traditionalChineseFortuneInterface,
 };
-const local = (en, ja) => {
-  if (language === 'ja') return ja;
-  const asian = fortuneInterface[en]?.[['ko', 'zh', 'id'].indexOf(language)];
-  const european = europeanFortuneInterface[en]?.[['es', 'fr', 'it', 'pt'].indexOf(language)];
-  return asian ?? european ?? extraFortuneInterface[language]?.[en] ?? en;
+const local = (en, ja, locale = language) => {
+  if (locale === 'ja') return ja;
+  const asian = fortuneInterface[en]?.[['ko', 'zh', 'id'].indexOf(locale)];
+  const european = europeanFortuneInterface[en]?.[['es', 'fr', 'it', 'pt'].indexOf(locale)];
+  return asian ?? european ?? extraFortuneInterface[locale]?.[en] ?? en;
 };
 const byId = id => document.getElementById(id);
 const publicPage = 'https://shimizu510.github.io/japanese-training-lab/new-year-2027/';
@@ -227,7 +230,10 @@ function startCard() {
   let previousRecipient;
   let receivedWish = '';
   const wishInput = byId('share-wish');
-  const wishStorageKey = 'dramap.newYear2027.wish.' + language;
+  const shareLanguage = byId('share-language');
+  const outgoingLanguage = () => shareLanguage.value || deviceLanguage;
+  const wishStorageKey = () => 'dramap.newYear2027.wish.' + outgoingLanguage();
+  const defaultWish = () => newYearGreetings[outgoingLanguage()][1];
 
   function cleanWish(value) {
     const text = (value || '').replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/g, ' ').trim();
@@ -235,21 +241,37 @@ function startCard() {
   }
 
   if (!daily) {
-    let previousWish;
-    try { previousWish = cleanWish(localStorage.getItem(wishStorageKey)); } catch {}
-    wishInput.value = previousWish || greetingWish;
-    wishInput.placeholder = greetingWish;
-    wishInput.setAttribute('aria-label', editNewYearWish[language]);
+    shareLanguage.setAttribute('aria-label', shareLanguageLabel[language]);
+    shareLanguage.add(new Option(shareLanguageLabel[language], ''));
+    for (const [code, label] of Object.entries(shareLanguageNames)) {
+      const choice = new Option(label, code);
+      choice.lang = code;
+      shareLanguage.add(choice);
+    }
+    shareLanguage.hidden = false;
+
+    function loadWish() {
+      let previousWish;
+      try { previousWish = cleanWish(localStorage.getItem(wishStorageKey())); } catch {}
+      wishInput.value = previousWish || defaultWish();
+      wishInput.placeholder = defaultWish();
+      wishInput.lang = outgoingLanguage();
+      wishInput.setAttribute('aria-label', editNewYearWish[language]);
+      feedback.hidden = copyLink.hidden = true;
+    }
+    loadWish();
+    shareLanguage.addEventListener('change', loadWish);
+
     wishInput.addEventListener('input', () => {
       const wish = cleanWish(wishInput.value);
       try {
-        if (wish && wish !== greetingWish) localStorage.setItem(wishStorageKey, wish);
-        else localStorage.removeItem(wishStorageKey);
+        if (wish && wish !== defaultWish()) localStorage.setItem(wishStorageKey(), wish);
+        else localStorage.removeItem(wishStorageKey());
       } catch {}
       feedback.hidden = copyLink.hidden = true;
     });
     wishInput.addEventListener('blur', () => {
-      if (!cleanWish(wishInput.value)) wishInput.value = greetingWish;
+      if (!cleanWish(wishInput.value)) wishInput.value = defaultWish();
     });
     wishInput.addEventListener('keydown', event => {
       if (event.key !== 'Enter' || event.isComposing) return;
@@ -365,10 +387,10 @@ function startCard() {
     if (!daily) {
       resultSharing.hidden = !drawn;
       if (drawn) {
-        resultSharing.append(shareOther, copyMessage, shareX);
+        resultSharing.append(shareOther, copyMessage, shareX, shareLanguage);
         resultSharing.after(feedback, copyLink);
       } else {
-        byId('send').append(shareOther, copyMessage, feedback, copyLink);
+        byId('send').append(shareOther, copyMessage, shareLanguage, feedback, copyLink);
       }
       shareX.setAttribute('aria-label', postButton);
       shareX.textContent = shortFortunePost[language];
@@ -488,17 +510,20 @@ function startCard() {
       else localStorage.removeItem('dramap.newYear2027.sender');
     } catch {}
     const destination = localPreview ? location.href : publicPage;
-    const url = new URL('../new-year-share/' + language.toLowerCase() + '/', destination);
-    const wish = cleanWish(wishInput.value) || greetingWish;
+    const locale = outgoingLanguage();
+    const [title, standardWish, invitation] = newYearGreetings[locale];
+    const url = new URL('../new-year-share/' + locale.toLowerCase() + '/', destination);
+    const wish = cleanWish(wishInput.value) || standardWish;
     // A gift carries the presentation and sender, while the recipient draws their own result.
     const data = new URLSearchParams({ theme, gift: '1' });
     if (from) data.set('from', from);
-    if (wish !== greetingWish) data.set('wish', wish);
-    url.search = inApp ? '?v=2' : '?v=3';
+    if (wish !== standardWish) data.set('wish', wish);
+    if (shareLanguage.value) data.set('share-lang', locale);
+    if (!inApp) url.search = '?v=4';
     url.hash = data.toString();
-    const greeting = [greetingTitle + ' 🎉 ' + wish,
-      from && local('From {name}', '{name}より').replace('{name}', () => from),
-      fortuneInvitation + ' ✨'].filter(Boolean).join('\n');
+    const greeting = [title + ' 🎉 ' + wish,
+      from && local('From {name}', '{name}より', locale).replace('{name}', () => from),
+      invitation + ' ✨'].filter(Boolean).join('\n');
     return { url: url.href, greeting, text: greeting + '\n' + url.href };
   }
 
@@ -650,7 +675,7 @@ function startCard() {
       // A gift keeps its original year. A personal draw switches to the new year.
       if (!shared && year !== currentYear) {
         gold.textContent = '';
-        readCard('');
+        readCard();
       }
     });
   }

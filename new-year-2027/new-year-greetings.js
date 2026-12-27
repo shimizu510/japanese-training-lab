@@ -76,3 +76,14 @@ const fortuneResultCopied = {
   th: 'คัดลอกคำทำนายและรายละเอียดแล้ว',
   de: 'Glückslos und Details kopiert',
 };
+
+const shareLanguageLabel = {
+  ja: '送信言語', en: 'Language', ko: '보낼 언어', zh: '发送语言', 'zh-Hant': '傳送語言',
+  id: 'Bahasa', es: 'Idioma', fr: 'Langue', it: 'Lingua', pt: 'Idioma',
+  vi: 'Ngôn ngữ', th: 'ภาษา', de: 'Sprache',
+};
+const shareLanguageNames = {
+  ja: '日本語', en: 'English', ko: '한국어', zh: '简体中文', 'zh-Hant': '繁體中文',
+  id: 'Bahasa Indonesia', es: 'Español', fr: 'Français', it: 'Italiano', pt: 'Português',
+  vi: 'Tiếng Việt', th: 'ไทย', de: 'Deutsch',
+};
