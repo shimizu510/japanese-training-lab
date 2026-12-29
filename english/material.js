@@ -350,11 +350,13 @@ export function alphabet(unit) {
     const lower = letter.toLowerCase();
     const [word, meaning, sentence, distractors] = examples[lower];
     const alternatives = [25, 1, 2].map(offset => String.fromCharCode(97 + (i + offset) % 26));
+    const gap = question('単語の中の文字',`「${meaning}」の空欄を埋めよう`,word.replace(lower,'_'), '',
+      [lower,...distractors,`${word} の空欄には ${lower} が入ります。`]);
+    gap.answerAudio = word + '. ' + sentence;
     return [
       question('大文字と小文字','同じ文字の小文字を選ぼう',letter,letter,
         [lower,...alternatives,`${letter} の小文字は ${lower} です。例：${word}`]),
-      question('単語の中の文字',`「${meaning}」の空欄を埋めよう`,word.replace(lower,'_'),word + '. ' + sentence,
-        [lower,...distractors,`${word} の空欄には ${lower} が入ります。`])
+      gap
     ];
   });
 }

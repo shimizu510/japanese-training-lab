@@ -1,6 +1,6 @@
 import {wordTopics, wordSets, vocabularyItems} from '../grade-five-words.js?v=grade5-session-parity';
 import {clips} from '../audio/clips.js?v=four-choice';
-import {alphabet, gradeFive, groups, subjects, lessons} from '../material.js?v=grade5-session-parity';
+import {alphabet, gradeFive, groups, subjects, lessons} from '../material.js?v=prompt-audio-3';
 import {read, save, route} from '../progress.js?v=four-choice';
 
 const params = new URLSearchParams(location.search);
@@ -244,7 +244,7 @@ async function start() {
   }
 
   const build = './Build/webgl';
-  const version = '?v=20261229-english-session-2';
+  const version = '?v=prompt-audio-3';
   const loader = document.createElement('script');
   loader.src = build + '.loader.js' + version;
   loader.onerror = () => error('学習画面を読み込めませんでした。');
