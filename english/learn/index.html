@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英語の練習 | English Training Lab</title>
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../english.css?v=grade5-session-parity">
+</head>
+<body class="lesson-page">
+<main class="wrap player">
+  <nav><a href="../">← 教材一覧</a><a href="../../">日本語を学ぶ</a></nav>
+  <h1>英語の練習</h1>
+  <div id="speech-controls" hidden>
+    <label>英語の声 <select id="voice"><option value="">教材音声（米国）</option></select></label>
+    <label>速さ <select id="rate">
+      <option value="0.7">ゆっくり</option>
+      <option value="0.88" selected>少しゆっくり</option>
+      <option value="1">標準</option>
+    </select></label>
+    <label>音量 <input id="voice-volume" type="range" min="0" max="1" step="0.05" value="1"></label>
+  </div>
+  <div class="frame">
+    <div class="phone-speaker" aria-hidden="true"></div>
+    <canvas id="unity-canvas" width="540" height="960" tabindex="0" aria-label="英語の練習問題"></canvas>
+    <div id="loading" role="status">教材を準備しています…</div>
+  </div>
+  <audio id="lesson-audio" preload="none" hidden></audio>
+  <p id="speech-status" role="status"></p>
+  <p id="notice" role="status"></p>
+  <div id="finish" aria-live="polite"></div>
+</main>
+<script type="module" src="lesson.js?v=grade5-session-parity"></script>
+</body>
+</html>
