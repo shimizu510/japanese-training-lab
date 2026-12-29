@@ -255,7 +255,7 @@ async function start() {
         codeUrl:build+'.wasm'+version, streamingAssetsUrl:'../../learn/hiragana/StreamingAssets',
         companyName:'DefaultCompany', productName:'Learn Japanese', productVersion:'1.0',
         showBanner:(message,type) => { if (type === 'error') error('Unityの起動に失敗しました。'); }
-      }, value => { loading.textContent = '教材を読み込み中　' + Math.round(value*100) + '%'; });
+      }, value => { loading.textContent = window.learningLoadingText + ' ' + Math.round(value * 100) + '%'; });
       loading.hidden = true;
     } catch (reason) {
       console.error(reason);

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="めっちゃ、ガチ、やばいなど、日本語の話し言葉260項目を、発音と例文、4択の復習で学べます。">
+  <meta name="description" content="Practice 260 expressions from daily conversation and social media with audio, example sentences, and four-choice quizzes.">
   <link rel="canonical" href="https://shimizu510.github.io/japanese-training-lab/learn/spoken/">
   <link rel="stylesheet" href="../hiragana/assets/style.css?v=20261017102500">
-  <title>話し言葉・スラング | Japanese Training Lab</title>
+  <title>Spoken Japanese | Japanese Training Lab</title>
     <style>
       :root { --word-accent:#ff9500; --word-accent-dark:#b86100; }
       .brand-mark,.loading-kana { background:var(--word-accent); }
@@ -56,57 +56,64 @@
       .spoken-items {display:grid;gap:8px;padding:0;list-style:none}
       .spoken-items li {padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:white}
       .spoken-items p {margin:5px 0}
+      @media (max-width: 600px) {
+        .site-header { min-height:65px; height:auto; padding:8px 0; gap:8px }
+        .header-actions { flex-wrap:wrap; justify-content:flex-end; gap:5px }
+      }
     </style>
+  <script src="../../assets/study-language-handoff.js"></script>
+  <script src="../../assets/study-language.js?v=spoken-i18n-v1" defer></script>
+  <script defer src="../../assets/learning-loading.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="../../" aria-label="Japanese Training Lab のトップへ">
+    <a class="brand" href="../../" aria-label="Back to Japanese Training Lab">
       <span class="brand-mark" aria-hidden="true">話</span>
       <span><strong>Japanese Training Lab</strong><small>BY YUJI @ JAPAN</small></span>
     </a>
     <div class="header-actions">
-      <button class="chart-open" type="button" aria-haspopup="dialog" aria-controls="word-chart">表現一覧</button>
-      <a class="learning-home" href="../../">← 日本語学習トップ</a>
+      <button class="chart-open" type="button" aria-haspopup="dialog" aria-controls="word-chart">Expression list</button>
+      <a class="learning-home" href="../../">← Japanese learning home</a>
     </div>
   </header>
   <main class="learning-stage">
     <aside class="study-panel panel-left" aria-labelledby="today-title">
-      <h1 id="today-title">話し言葉</h1>
-      <p class="panel-copy">日常会話やSNSで聞く260の表現を、音声、例文、4択で練習します。</p>
+      <h1 id="today-title">Spoken Japanese</h1>
+      <p class="panel-copy">Practice 260 expressions from daily conversation and social media with audio, example sentences, and four-choice quizzes.</p>
     </aside>
-      <section class="player-column" aria-label="話し言葉の学習画面">
+      <section class="player-column" aria-label="Spoken Japanese practice">
         <div class="phone-shell">
           <div class="phone-speaker" aria-hidden="true"></div>
           <div id="unity-container" class="unity-desktop">
-            <canvas id="unity-canvas" width="540" height="960" tabindex="0" aria-label="話し言葉の学習画面"></canvas>
+            <canvas id="unity-canvas" width="540" height="960" tabindex="0" aria-label="Spoken Japanese practice"></canvas>
             <div id="unity-loading-bar" role="status" aria-live="polite">
-              <div class="loading-kana" aria-hidden="true">語</div><p>教材を読み込み中…</p>
+              <div class="loading-kana" aria-hidden="true">語</div><p data-learning-loading>Loading lesson…</p>
               <div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div>
             </div>
             <div id="unity-warning"> </div>
           </div>
         </div>
-        <div id="unity-footer"><p><span class="status-dot" aria-hidden="true"></span>例文を読んで、会話の中での意味を選びましょう。</p></div>
+        <div id="unity-footer"><p><span class="status-dot" aria-hidden="true"></span>Read the example sentence and choose what the expression means in context.</p></div>
       </section>
 
     <aside class="study-panel panel-right" aria-labelledby="hint-title">
-      <h2 id="hint-title">「めっちゃ」と「ガチ」</h2>
-      <p>「めっちゃおいしい」の「めっちゃ」は「とても」。</p>
-      <p>「ガチで優勝を狙う」の「ガチで」は「本気で」。</p>
+      <h2 id="hint-title">「めっちゃ」 and 「ガチ」</h2>
+      <p>In 「めっちゃおいしい」, 「めっちゃ」 means “really”.</p>
+      <p>In 「ガチで優勝を狙う」, 「ガチで」 means “seriously”.</p>
     </aside>
   </main>
   <dialog id="word-chart" class="kana-chart word-chart" aria-labelledby="chart-title">
     <div class="chart-heading">
-      <h2 id="chart-title">話し言葉の表現一覧</h2>
-      <form method="dialog"><button class="chart-close" aria-label="閉じる">×</button></form>
+      <h2 id="chart-title">Spoken Japanese expression list</h2>
+      <form method="dialog"><button class="chart-close" aria-label="Close">×</button></form>
     </div>
     <div class="word-controls">
-      <input class="word-search" type="search" placeholder="表現・意味・例文を検索" aria-label="表現を検索">
+      <input class="word-search" type="search" placeholder="Search expressions, meanings, or examples" aria-label="Search expressions">
       <p data-result-count role="status"></p>
     </div>
     <ol class="spoken-items"></ol>
   </dialog>
-  <footer class="page-footer"><p>音声が聞こえない場合は学習画面を一度タップしてください。</p></footer>
+  <footer class="page-footer"><p>If you cannot hear the audio, tap the learning screen once.</p></footer>
   <script>
     const url = new URL(location.href);
     url.searchParams.set("course", "spoken_vocabulary");
@@ -114,13 +121,13 @@
     history.replaceState(null, "", url);
       var container=document.querySelector("#unity-container"),canvas=document.querySelector("#unity-canvas"),loadingBar=document.querySelector("#unity-loading-bar"),progressBarFull=document.querySelector("#unity-progress-bar-full"),warningBanner=document.querySelector("#unity-warning");
       function unityShowBanner(msg,type){function update(){warningBanner.style.display=warningBanner.children.length?"block":"none";}var div=document.createElement("div");div.innerHTML=msg;warningBanner.appendChild(div);if(type==="error")div.style="background:red;padding:10px;";else{if(type==="warning")div.style="background:yellow;padding:10px;";setTimeout(function(){warningBanner.removeChild(div);update();},5000);}update();}
-      var webglBuildVersion="spoken-v2",buildUrl="../hiragana/Build",loaderUrl=buildUrl+"/webgl.loader.js?v="+webglBuildVersion;
+      var webglBuildVersion="spoken-i18n-v1",buildUrl="../hiragana/Build",loaderUrl=buildUrl+"/webgl.loader.js?v="+webglBuildVersion;
       var config={dataUrl:buildUrl+"/webgl.data?v="+webglBuildVersion,frameworkUrl:buildUrl+"/webgl.framework.js?v="+webglBuildVersion,codeUrl:buildUrl+"/webgl.wasm?v="+webglBuildVersion,streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"Learn Japanese",productVersion:"1.0",showBanner:unityShowBanner};
       if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){container.className="unity-mobile";canvas.className="unity-mobile";}
       loadingBar.style.display="block";
       var script=document.createElement("script");script.src=loaderUrl;script.onload=function(){createUnityInstance(canvas,config,function(progress){progressBarFull.style.width=100*progress+"%";}).then(function(){loadingBar.style.display="none";}).catch(function(message){alert(message);});};document.body.appendChild(script);
 
   </script>
-  <script src="words.js?v=spoken-v2" defer></script>
+  <script src="words.js?v=spoken-i18n-v1" defer></script>
 </body>
 </html>

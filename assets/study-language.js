@@ -1889,6 +1889,30 @@
     "Monday": "Senin", "Tuesday": "Selasa", "Wednesday": "Rabu", "Thursday": "Kamis",
     "Friday": "Jumat", "Saturday": "Sabtu", "Sunday": "Minggu"
   }));
+  for (const [english, chinese, korean, indonesian] of [
+    ["Spoken Japanese", "日语口语", "일본어 회화", "Percakapan Bahasa Jepang"],
+    ["Spoken Japanese · 260 expressions", "日语口语 · 260 个表达", "일본어 회화 · 표현 260개", "Percakapan Bahasa Jepang · 260 ungkapan"],
+    ["Spoken Japanese | Japanese Training Lab", "日语口语 | Japanese Training Lab", "일본어 회화 | Japanese Training Lab", "Percakapan Bahasa Jepang | Japanese Training Lab"],
+    ["Expression list", "表达列表", "표현 목록", "Daftar ungkapan"],
+    ["Back to Japanese Training Lab", "返回日语学习首页", "일본어 학습 홈으로 돌아가기", "Kembali ke beranda belajar bahasa Jepang"],
+    ["← Japanese learning home", "← 日语学习首页", "← 일본어 학습 홈", "← Beranda belajar bahasa Jepang"],
+    ["Practice 260 expressions from daily conversation and social media with audio, example sentences, and four-choice quizzes.", "通过音频、例句和四选一练习，学习日常会话和社交媒体中的 260 个表达。", "음성, 예문, 4지선다 퀴즈로 일상 대화와 소셜 미디어에서 쓰이는 표현 260개를 연습하세요.", "Latih 260 ungkapan dari percakapan sehari-hari dan media sosial dengan audio, contoh kalimat, dan kuis empat pilihan."],
+    ["Spoken Japanese practice", "日语口语练习", "일본어 회화 연습", "Latihan percakapan bahasa Jepang"],
+    ["Read the example sentence and choose what the expression means in context.", "阅读例句，选择这个表达在语境中的含义。", "예문을 읽고 문맥에 맞는 뜻을 고르세요.", "Baca kalimat contoh dan pilih arti ungkapannya sesuai konteks."],
+    ["「めっちゃ」 and 「ガチ」", "「めっちゃ」和「ガチ」", "「めっちゃ」와 「ガチ」", "「めっちゃ」 dan 「ガチ」"],
+    ["In 「めっちゃおいしい」, 「めっちゃ」 means “really”.", "在「めっちゃおいしい」中，「めっちゃ」表示“非常”。", "「めっちゃおいしい」에서 「めっちゃ」는 ‘정말’이라는 뜻이에요.", "Dalam 「めっちゃおいしい」, 「めっちゃ」 berarti “banget”."],
+    ["In 「ガチで優勝を狙う」, 「ガチで」 means “seriously”.", "在「ガチで優勝を狙う」中，「ガチで」表示“认真地”。", "「ガチで優勝を狙う」에서 「ガチで」는 ‘진심으로’라는 뜻이에요.", "Dalam 「ガチで優勝を狙う」, 「ガチで」 berarti “dengan sungguh-sungguh”."],
+    ["Spoken Japanese expression list", "日语口语表达列表", "일본어 회화 표현 목록", "Daftar ungkapan percakapan bahasa Jepang"],
+    ["Search expressions, meanings, or examples", "搜索表达、含义或例句", "표현, 뜻, 예문 검색", "Cari ungkapan, arti, atau contoh"],
+    ["Search expressions", "搜索表达", "표현 검색", "Cari ungkapan"],
+    ["If you cannot hear the audio, tap the learning screen once.", "如果听不到声音，请轻点学习画面一次。", "음성이 들리지 않으면 학습 화면을 한 번 누르세요.", "Jika audio tidak terdengar, ketuk layar latihan sekali."],
+    ["Usage note in Japanese", "日语用法说明", "일본어 사용법 메모", "Catatan penggunaan dalam bahasa Jepang"],
+  ]) {
+    entries.set(english, chinese);
+    koreanEntries.set(english, korean);
+    indonesianEntries.set(english, indonesian);
+  }
+
   const key = "dramap.studyLanguage";
   function studyLanguage() {
     const incoming = new URLSearchParams(location.search).get("studyLanguage");

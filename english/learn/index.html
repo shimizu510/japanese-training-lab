@@ -6,7 +6,7 @@
 <title>英語の練習 | English Training Lab</title>
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../english.css?v=grade5-session-parity">
-</head>
+<script defer src="../../assets/learning-loading.js?v=1"></script></head>
 <body class="lesson-page">
 <main class="wrap player">
   <nav><a href="../">← 教材一覧</a><a href="../../">日本語を学ぶ</a></nav>
@@ -23,13 +23,13 @@
   <div class="frame">
     <div class="phone-speaker" aria-hidden="true"></div>
     <canvas id="unity-canvas" width="540" height="960" tabindex="0" aria-label="英語の練習問題"></canvas>
-    <div id="loading" role="status">教材を準備しています…</div>
+    <div id="loading" role="status" data-learning-loading>Loading lesson…</div>
   </div>
   <audio id="lesson-audio" preload="none" hidden></audio>
   <p id="speech-status" role="status"></p>
   <p id="notice" role="status"></p>
   <div id="finish" aria-live="polite"></div>
 </main>
-<script type="module" src="lesson.js?v=prompt-audio-3"></script>
+<script type="module" src="lesson.js?v=spoken-i18n-v1"></script>
 </body>
 </html>

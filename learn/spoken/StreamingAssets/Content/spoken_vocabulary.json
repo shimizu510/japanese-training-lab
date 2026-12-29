@@ -12,7 +12,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "めっちゃ",
-      "romaji": "metcha"
+      "romaji": "metcha",
+      "meaningZh": "非常",
+      "meaningKo": "엄청",
+      "meaningId": "banget",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_002",
@@ -25,7 +32,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "めちゃ",
-      "romaji": "mecha"
+      "romaji": "mecha",
+      "meaningZh": "很",
+      "meaningKo": "아주",
+      "meaningId": "sangat",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_003",
@@ -38,7 +52,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "めちゃくちゃ",
-      "romaji": "mechakucha"
+      "romaji": "mechakucha",
+      "meaningZh": "特别、非常",
+      "meaningKo": "굉장히",
+      "meaningId": "luar biasa",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_004",
@@ -51,7 +72,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "ちょう",
-      "romaji": "chou"
+      "romaji": "chou",
+      "meaningZh": "超级",
+      "meaningKo": "완전",
+      "meaningId": "super",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_005",
@@ -64,7 +92,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "すっごい",
-      "romaji": "suggoi"
+      "romaji": "suggoi",
+      "meaningZh": "特别厉害",
+      "meaningKo": "진짜 대단한",
+      "meaningId": "hebat sekali",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_006",
@@ -77,7 +112,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "かなり",
-      "romaji": "kanari"
+      "romaji": "kanari",
+      "meaningZh": "相当",
+      "meaningKo": "상당히",
+      "meaningId": "cukup banyak",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_007",
@@ -90,7 +132,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "だいぶ",
-      "romaji": "daibu"
+      "romaji": "daibu",
+      "meaningZh": "好多了、改善不少",
+      "meaningKo": "훨씬",
+      "meaningId": "jauh lebih",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_008",
@@ -103,7 +152,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "けっこう",
-      "romaji": "kekkou"
+      "romaji": "kekkou",
+      "meaningZh": "比想象中更",
+      "meaningKo": "생각보다 꽤",
+      "meaningId": "lumayan",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_009",
@@ -116,7 +172,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "じみに",
-      "romaji": "jimini"
+      "romaji": "jimini",
+      "meaningZh": "不起眼却意外地",
+      "meaningKo": "은근히",
+      "meaningId": "diam-diam cukup",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_010",
@@ -129,7 +192,14 @@
       "category": "強調",
       "emoji": "💬",
       "spokenJapanese": "おに",
-      "romaji": "oni"
+      "romaji": "oni",
+      "meaningZh": "极其",
+      "meaningKo": "엄청나게",
+      "meaningId": "amat sangat",
+      "categoryEn": "Emphasis",
+      "categoryZh": "强调",
+      "categoryKo": "강조",
+      "categoryId": "Penekanan"
     },
     {
       "id": "spoken_011",
@@ -142,7 +212,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "ガチで",
-      "romaji": "gachide"
+      "romaji": "gachide",
+      "meaningZh": "动真格地、认真地",
+      "meaningKo": "진심으로、진지하게",
+      "meaningId": "dengan sungguh-sungguh",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_012",
@@ -155,7 +232,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "ガチ？",
-      "romaji": "gachi？"
+      "romaji": "gachi？",
+      "meaningZh": "真的？",
+      "meaningKo": "진짜야?",
+      "meaningId": "Serius?",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_013",
@@ -168,7 +252,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "ガチの",
-      "romaji": "gachino"
+      "romaji": "gachino",
+      "meaningZh": "真正的、专业的",
+      "meaningKo": "진짜배기",
+      "meaningId": "yang benar-benar asli",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_014",
@@ -181,7 +272,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "ガチぜい",
-      "romaji": "gachizei"
+      "romaji": "gachizei",
+      "meaningZh": "认真投入的硬核玩家或粉丝",
+      "meaningKo": "진심으로 파고드는 사람들",
+      "meaningId": "penggemar atau pemain yang sangat serius",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_015",
@@ -194,7 +292,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "ガチガチ",
-      "romaji": "gachigachi"
+      "romaji": "gachigachi",
+      "meaningZh": "紧张得僵硬",
+      "meaningKo": "잔뜩 긴장한",
+      "meaningId": "tegang sekali",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_016",
@@ -207,7 +312,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "マジで",
-      "romaji": "majide"
+      "romaji": "majide",
+      "meaningZh": "真的、实在",
+      "meaningKo": "진짜로",
+      "meaningId": "benar-benar",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_017",
@@ -220,7 +332,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "マジで？",
-      "romaji": "majide？"
+      "romaji": "majide？",
+      "meaningZh": "真的假的？",
+      "meaningKo": "정말로?",
+      "meaningId": "Masa, sih?",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_018",
@@ -233,7 +352,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "マジなはなし",
-      "romaji": "majinahanashi"
+      "romaji": "majinahanashi",
+      "meaningZh": "说实话、说正经的",
+      "meaningKo": "진지하게 말해서",
+      "meaningId": "kalau bicara serius",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_019",
@@ -246,7 +372,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "ほんき？",
-      "romaji": "honki？"
+      "romaji": "honki？",
+      "meaningZh": "你来真的？",
+      "meaningKo": "진심이야?",
+      "meaningId": "Kamu sungguh-sungguh?",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_020",
@@ -259,7 +392,14 @@
       "category": "本気・確認",
       "emoji": "🎯",
       "spokenJapanese": "がち",
-      "romaji": "gachi"
+      "romaji": "gachi",
+      "meaningZh": "容易……、常常……",
+      "meaningKo": "자주 …하는 경향이 있다",
+      "meaningId": "cenderung …",
+      "categoryEn": "Seriousness and confirmation",
+      "categoryZh": "认真与确认",
+      "categoryKo": "진지함과 확인",
+      "categoryId": "Kesungguhan dan konfirmasi"
     },
     {
       "id": "spoken_021",
@@ -272,7 +412,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "やばい",
-      "romaji": "yabai"
+      "romaji": "yabai",
+      "meaningZh": "糟了、出事了",
+      "meaningKo": "큰일 났다",
+      "meaningId": "waduh, gawat",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_022",
@@ -285,7 +432,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "やばい",
-      "romaji": "yabai"
+      "romaji": "yabai",
+      "meaningZh": "太棒了",
+      "meaningKo": "대박이다",
+      "meaningId": "luar biasa bagus",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_023",
@@ -298,7 +452,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "やばっ",
-      "romaji": "yaba'"
+      "romaji": "yaba'",
+      "meaningZh": "哇、哎呀",
+      "meaningKo": "헉",
+      "meaningId": "wah, aduh",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_024",
@@ -311,7 +472,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "やべえ",
-      "romaji": "yabee"
+      "romaji": "yabee",
+      "meaningZh": "糟了、不得了",
+      "meaningKo": "큰일이네、쩐다",
+      "meaningId": "gawat, gila",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_025",
@@ -324,7 +492,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "えぐい",
-      "romaji": "egui"
+      "romaji": "egui",
+      "meaningZh": "程度超乎寻常",
+      "meaningKo": "정도가 엄청나다",
+      "meaningId": "sampai di luar dugaan",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_026",
@@ -337,7 +512,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "えぐっ",
-      "romaji": "egu'"
+      "romaji": "egu'",
+      "meaningZh": "哇，太夸张了",
+      "meaningKo": "와, 너무 심한데",
+      "meaningId": "wah, keterlaluan",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_027",
@@ -350,7 +532,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "むり",
-      "romaji": "muri"
+      "romaji": "muri",
+      "meaningZh": "办不到",
+      "meaningKo": "못 한다",
+      "meaningId": "tidak bisa",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_028",
@@ -363,7 +552,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "むり",
-      "romaji": "muri"
+      "romaji": "muri",
+      "meaningZh": "太喜欢了，受不了了",
+      "meaningKo": "너무 좋아서 못 견디겠다",
+      "meaningId": "saking sukanya sampai tidak tahan",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_029",
@@ -376,7 +572,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "つんだ",
-      "romaji": "tsunda"
+      "romaji": "tsunda",
+      "meaningZh": "无计可施了",
+      "meaningKo": "이제 답이 없다",
+      "meaningId": "sudah buntu",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_030",
@@ -389,7 +592,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "おわった",
-      "romaji": "owatta"
+      "romaji": "owatta",
+      "meaningZh": "完蛋了",
+      "meaningKo": "망했다",
+      "meaningId": "habislah sudah",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_031",
@@ -402,7 +612,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "うんうん",
-      "romaji": "unun"
+      "romaji": "unun",
+      "meaningZh": "嗯嗯，我在听",
+      "meaningKo": "응응, 듣고 있어",
+      "meaningId": "iya, aku menyimak",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_032",
@@ -415,7 +632,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "へえ",
-      "romaji": "hee"
+      "romaji": "hee",
+      "meaningZh": "哦，原来如此（新鲜）",
+      "meaningKo": "오, 처음 알았네",
+      "meaningId": "oh, baru tahu",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_033",
@@ -428,7 +652,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "そっか",
-      "romaji": "sokka"
+      "romaji": "sokka",
+      "meaningZh": "原来是这样",
+      "meaningKo": "그렇구나",
+      "meaningId": "oh, begitu rupanya",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_034",
@@ -441,7 +672,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "そうなんだ",
-      "romaji": "sounanda"
+      "romaji": "sounanda",
+      "meaningZh": "哦，是这么回事",
+      "meaningKo": "아, 그렇구나",
+      "meaningId": "oh, jadi begitu",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_035",
@@ -454,7 +692,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "なるほど",
-      "romaji": "naruhodo"
+      "romaji": "naruhodo",
+      "meaningZh": "明白了，有道理",
+      "meaningKo": "아, 이해됐어",
+      "meaningId": "oh, masuk akal",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_036",
@@ -467,7 +712,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "たしかに",
-      "romaji": "tashikani"
+      "romaji": "tashikani",
+      "meaningZh": "的确、有道理",
+      "meaningKo": "듣고 보니 그렇네",
+      "meaningId": "benar juga",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_037",
@@ -480,7 +732,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "わかる",
-      "romaji": "wakaru"
+      "romaji": "wakaru",
+      "meaningZh": "我懂你的感受",
+      "meaningKo": "그 기분 알아",
+      "meaningId": "aku paham rasanya",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_038",
@@ -493,7 +752,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "それな",
-      "romaji": "sorena"
+      "romaji": "sorena",
+      "meaningZh": "说得太对了",
+      "meaningKo": "내 말이",
+      "meaningId": "nah, itu dia",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_039",
@@ -506,7 +772,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "だよね",
-      "romaji": "dayone"
+      "romaji": "dayone",
+      "meaningZh": "是吧，我也这么想",
+      "meaningKo": "그렇지, 나도 그래",
+      "meaningId": "iya, aku juga berpikir begitu",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_040",
@@ -519,7 +792,14 @@
       "category": "相づち",
       "emoji": "💬",
       "spokenJapanese": "でしょ？",
-      "romaji": "desho？"
+      "romaji": "desho？",
+      "meaningZh": "是吧？我就说嘛",
+      "meaningKo": "그렇지?",
+      "meaningId": "iya, kan?",
+      "categoryEn": "Listening responses",
+      "categoryZh": "附和与回应",
+      "categoryKo": "맞장구",
+      "categoryId": "Tanggapan saat menyimak"
     },
     {
       "id": "spoken_041",
@@ -532,7 +812,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "いいよ",
-      "romaji": "iiyo"
+      "romaji": "iiyo",
+      "meaningZh": "可以、没关系",
+      "meaningKo": "해도 돼",
+      "meaningId": "boleh, silakan",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_042",
@@ -545,7 +832,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "いいよ",
-      "romaji": "iiyo"
+      "romaji": "iiyo",
+      "meaningZh": "不用了",
+      "meaningKo": "됐어, 괜찮아",
+      "meaningId": "tidak usah",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_043",
@@ -558,7 +852,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "だいじょうぶ",
-      "romaji": "daijoubu"
+      "romaji": "daijoubu",
+      "meaningZh": "没问题、可以",
+      "meaningKo": "응, 문제없어",
+      "meaningId": "ya, tidak masalah",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_044",
@@ -571,7 +872,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "だいじょうぶです",
-      "romaji": "daijoubudesu"
+      "romaji": "daijoubudesu",
+      "meaningZh": "不用了，谢谢",
+      "meaningKo": "괜찮습니다, 필요 없어요",
+      "meaningId": "tidak perlu, terima kasih",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_045",
@@ -584,7 +892,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "だいじょうぶ？",
-      "romaji": "daijoubu？"
+      "romaji": "daijoubu？",
+      "meaningZh": "你还好吗？",
+      "meaningKo": "괜찮아?",
+      "meaningId": "kamu baik-baik saja?",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_046",
@@ -597,7 +912,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "ちょっと…",
-      "romaji": "chotto…"
+      "romaji": "chotto…",
+      "meaningZh": "这个有点困难……",
+      "meaningKo": "그건 좀 어려워요…",
+      "meaningId": "agak sulit, ya…",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_047",
@@ -610,7 +932,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "びみょう",
-      "romaji": "bimyou"
+      "romaji": "bimyou",
+      "meaningZh": "不太理想、难评价",
+      "meaningKo": "애매하다",
+      "meaningId": "kurang bagus, sulit dinilai",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_048",
@@ -623,7 +952,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "またこんど",
-      "romaji": "matakondo"
+      "romaji": "matakondo",
+      "meaningZh": "下次再说",
+      "meaningKo": "다음에 하자",
+      "meaningId": "lain kali saja",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_049",
@@ -636,7 +972,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "いちおう",
-      "romaji": "ichiou"
+      "romaji": "ichiou",
+      "meaningZh": "以防万一、暂且",
+      "meaningKo": "혹시 몰라서、일단",
+      "meaningId": "untuk berjaga-jaga, sementara",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_050",
@@ -649,7 +992,14 @@
       "category": "言外の意図",
       "emoji": "💬",
       "spokenJapanese": "かんがえとく",
-      "romaji": "kangaetoku"
+      "romaji": "kangaetoku",
+      "meaningZh": "我先考虑一下",
+      "meaningKo": "생각해 둘게",
+      "meaningId": "akan kupikirkan",
+      "categoryEn": "Implied meaning",
+      "categoryZh": "言外之意",
+      "categoryKo": "말에 담긴 속뜻",
+      "categoryId": "Makna tersirat"
     },
     {
       "id": "spoken_051",
@@ -662,7 +1012,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "ぜんぜんいい",
-      "romaji": "zenzenii"
+      "romaji": "zenzenii",
+      "meaningZh": "完全没问题",
+      "meaningKo": "전혀 문제없어",
+      "meaningId": "boleh banget",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_052",
@@ -675,7 +1032,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "ぜんぜん",
-      "romaji": "zenzen"
+      "romaji": "zenzen",
+      "meaningZh": "完全不行、一点也不",
+      "meaningKo": "전혀 못 했어",
+      "meaningId": "sama sekali tidak",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_053",
@@ -688,7 +1052,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "ふつうに",
-      "romaji": "futsuuni"
+      "romaji": "futsuuni",
+      "meaningZh": "其实还不错",
+      "meaningKo": "생각보다 괜찮게",
+      "meaningId": "ternyata lumayan",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_054",
@@ -701,7 +1072,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "ふつうに",
-      "romaji": "futsuuni"
+      "romaji": "futsuuni",
+      "meaningZh": "照常、和平常一样",
+      "meaningKo": "평소처럼",
+      "meaningId": "seperti biasa",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_055",
@@ -714,7 +1092,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "べつに…",
-      "romaji": "betsuni…"
+      "romaji": "betsuni…",
+      "meaningZh": "没什么",
+      "meaningKo": "딱히 별거 없어",
+      "meaningId": "tidak ada apa-apa",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_056",
@@ -727,7 +1112,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "まあまあ",
-      "romaji": "maamaa"
+      "romaji": "maamaa",
+      "meaningZh": "还行、一般般",
+      "meaningKo": "그럭저럭",
+      "meaningId": "lumayan, biasa saja",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_057",
@@ -740,7 +1132,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "なくはない",
-      "romaji": "nakuhanai"
+      "romaji": "nakuhanai",
+      "meaningZh": "也不是完全没有",
+      "meaningKo": "아예 없는 건 아니야",
+      "meaningId": "bukannya sama sekali tidak ada",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_058",
@@ -753,7 +1152,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "あり",
-      "romaji": "ari"
+      "romaji": "ari",
+      "meaningZh": "可以接受、可行",
+      "meaningKo": "괜찮은 선택이야",
+      "meaningId": "bisa jadi pilihan",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_059",
@@ -766,7 +1172,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "なし",
-      "romaji": "nashi"
+      "romaji": "nashi",
+      "meaningZh": "不行、不考虑",
+      "meaningKo": "그건 별로야",
+      "meaningId": "yang itu bukan pilihan",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_060",
@@ -779,7 +1192,14 @@
       "category": "文脈で変わる語",
       "emoji": "💬",
       "spokenJapanese": "なくない？",
-      "romaji": "nakunai？"
+      "romaji": "nakunai？",
+      "meaningZh": "不就是没有吗？",
+      "meaningKo": "없는 거 아니야?",
+      "meaningId": "bukannya tidak ada?",
+      "categoryEn": "Context-dependent words",
+      "categoryZh": "随语境变化的词",
+      "categoryKo": "맥락에 따라 달라지는 말",
+      "categoryId": "Kata yang maknanya bergantung pada konteks"
     },
     {
       "id": "spoken_061",
@@ -792,7 +1212,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "てる",
-      "romaji": "teru"
+      "romaji": "teru",
+      "meaningZh": "正在……、处于……状态",
+      "meaningKo": "…하고 있어",
+      "meaningId": "sedang …",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_062",
@@ -805,7 +1232,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "てた",
-      "romaji": "teta"
+      "romaji": "teta",
+      "meaningZh": "刚才一直在……",
+      "meaningKo": "…하고 있었어",
+      "meaningId": "tadi sedang …",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_063",
@@ -818,7 +1252,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "てんの？",
-      "romaji": "tenno？"
+      "romaji": "tenno？",
+      "meaningZh": "你正在……吗？",
+      "meaningKo": "…하고 있는 거야?",
+      "meaningId": "sedang …, ya?",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_064",
@@ -831,7 +1272,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "とく",
-      "romaji": "toku"
+      "romaji": "toku",
+      "meaningZh": "预先做……",
+      "meaningKo": "미리 …해 두다",
+      "meaningId": "melakukan … sebelumnya",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_065",
@@ -844,7 +1292,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "といて",
-      "romaji": "toite"
+      "romaji": "toite",
+      "meaningZh": "先帮我做好……",
+      "meaningKo": "미리 …해 둬",
+      "meaningId": "tolong lakukan … dulu",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_066",
@@ -857,7 +1312,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "どく",
-      "romaji": "doku"
+      "romaji": "doku",
+      "meaningZh": "做完……以备后用",
+      "meaningKo": "…해 두다",
+      "meaningId": "menyiapkan … lebih dulu",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_067",
@@ -870,7 +1332,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "ちゃう",
-      "romaji": "chau"
+      "romaji": "chau",
+      "meaningZh": "干脆做完……、不小心……",
+      "meaningKo": "…해 버리다",
+      "meaningId": "menuntaskan …, terlanjur …",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_068",
@@ -883,7 +1352,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "ちゃった",
-      "romaji": "chatta"
+      "romaji": "chatta",
+      "meaningZh": "一不小心……了",
+      "meaningKo": "…해 버렸어",
+      "meaningId": "telanjur …",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_069",
@@ -896,7 +1372,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "じゃった",
-      "romaji": "jatta"
+      "romaji": "jatta",
+      "meaningZh": "已经……掉了",
+      "meaningKo": "…해 버렸다",
+      "meaningId": "sudah terlanjur …",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_070",
@@ -909,7 +1392,14 @@
       "category": "音の変化",
       "emoji": "💬",
       "spokenJapanese": "ちゃって",
-      "romaji": "chatte"
+      "romaji": "chatte",
+      "meaningZh": "因为不小心……了，所以……",
+      "meaningKo": "…해 버려서",
+      "meaningId": "karena telanjur …",
+      "categoryEn": "Sound changes",
+      "categoryZh": "语音变化",
+      "categoryKo": "소리 변화",
+      "categoryId": "Perubahan bunyi"
     },
     {
       "id": "spoken_071",
@@ -922,7 +1412,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "なきゃ",
-      "romaji": "nakya"
+      "romaji": "nakya",
+      "meaningZh": "得……",
+      "meaningKo": "…해야 해",
+      "meaningId": "harus …",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_072",
@@ -935,7 +1432,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "なくちゃ",
-      "romaji": "nakucha"
+      "romaji": "nakucha",
+      "meaningZh": "必须……",
+      "meaningKo": "…해야겠어",
+      "meaningId": "mesti …",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_073",
@@ -948,7 +1452,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "ないと",
-      "romaji": "naito"
+      "romaji": "naito",
+      "meaningZh": "不……不行",
+      "meaningKo": "…하지 않으면 안 돼",
+      "meaningId": "kalau tidak …, tidak bisa",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_074",
@@ -961,7 +1472,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "なくていい",
-      "romaji": "nakuteii"
+      "romaji": "nakuteii",
+      "meaningZh": "不用……",
+      "meaningKo": "…하지 않아도 돼",
+      "meaningId": "tidak perlu …",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_075",
@@ -974,7 +1492,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "ていい？",
-      "romaji": "teii？"
+      "romaji": "teii？",
+      "meaningZh": "可以……吗？",
+      "meaningKo": "…해도 돼?",
+      "meaningId": "boleh …?",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_076",
@@ -987,7 +1512,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "ちゃだめ",
-      "romaji": "chadame"
+      "romaji": "chadame",
+      "meaningZh": "不可以……",
+      "meaningKo": "…하면 안 돼",
+      "meaningId": "jangan melakukan …",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_077",
@@ -1000,7 +1532,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "じゃだめ",
-      "romaji": "jadame"
+      "romaji": "jadame",
+      "meaningZh": "不能这样……",
+      "meaningKo": "…해서는 안 돼",
+      "meaningId": "tidak boleh …",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_078",
@@ -1013,7 +1552,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "なよ",
-      "romaji": "nayo"
+      "romaji": "nayo",
+      "meaningZh": "你就……吧",
+      "meaningKo": "…하는 게 어때?",
+      "meaningId": "coba … saja",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_079",
@@ -1026,7 +1572,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "なよ",
-      "romaji": "nayo"
+      "romaji": "nayo",
+      "meaningZh": "别……啊",
+      "meaningKo": "…하지 마",
+      "meaningId": "jangan …, ya",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_080",
@@ -1039,7 +1592,14 @@
       "category": "省略と義務",
       "emoji": "💬",
       "spokenJapanese": "とけ",
-      "romaji": "toke"
+      "romaji": "toke",
+      "meaningZh": "你给我先……",
+      "meaningKo": "미리 …해 둬라",
+      "meaningId": "lakukan … dulu",
+      "categoryEn": "Short forms and obligation",
+      "categoryZh": "省略与义务",
+      "categoryKo": "생략과 의무",
+      "categoryId": "Penyingkatan dan kewajiban"
     },
     {
       "id": "spoken_081",
@@ -1052,7 +1612,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "んだ",
-      "romaji": "nda"
+      "romaji": "nda",
+      "meaningZh": "原来……、是因为……",
+      "meaningKo": "…거야",
+      "meaningId": "soalnya …",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_082",
@@ -1065,7 +1632,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "んじゃない？",
-      "romaji": "njanai？"
+      "romaji": "njanai？",
+      "meaningZh": "是不是……呢？",
+      "meaningKo": "…한 거 아니야?",
+      "meaningId": "bukankah mungkin …?",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_083",
@@ -1078,7 +1652,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "っていう",
-      "romaji": "tteiu"
+      "romaji": "tteiu",
+      "meaningZh": "叫作……、所谓……",
+      "meaningKo": "…라고 하는",
+      "meaningId": "yang bernama …",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_084",
@@ -1091,7 +1672,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "っつう",
-      "romaji": "ttsuu"
+      "romaji": "ttsuu",
+      "meaningZh": "叫……的（很随便）",
+      "meaningKo": "…라고 하는（아주 편한 말투）",
+      "meaningId": "yang namanya … (sangat informal)",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_085",
@@ -1104,7 +1692,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "ってば",
-      "romaji": "tteba"
+      "romaji": "tteba",
+      "meaningZh": "我都说了……",
+      "meaningKo": "…라니까",
+      "meaningId": "sudah kubilang …",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_086",
@@ -1117,7 +1712,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "ってこと？",
-      "romaji": "ttekoto？"
+      "romaji": "ttekoto？",
+      "meaningZh": "你的意思是……？",
+      "meaningKo": "…라는 뜻이야?",
+      "meaningId": "maksudnya …?",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_087",
@@ -1130,7 +1732,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "んとこ",
-      "romaji": "ntoko"
+      "romaji": "ntoko",
+      "meaningZh": "……那边、……那里",
+      "meaningKo": "…있는 데",
+      "meaningId": "di tempat …",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_088",
@@ -1143,7 +1752,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "こないだ",
-      "romaji": "konaida"
+      "romaji": "konaida",
+      "meaningZh": "前几天",
+      "meaningKo": "얼마 전",
+      "meaningId": "tempo hari",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_089",
@@ -1156,7 +1772,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "そりゃ",
-      "romaji": "sorya"
+      "romaji": "sorya",
+      "meaningZh": "那当然、那样的话",
+      "meaningKo": "그야 당연히",
+      "meaningId": "ya, tentu",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_090",
@@ -1169,7 +1792,14 @@
       "category": "縮約・音便",
       "emoji": "💬",
       "spokenJapanese": "こりゃ",
-      "romaji": "korya"
+      "romaji": "korya",
+      "meaningZh": "这可真是……",
+      "meaningKo": "이건 참 …",
+      "meaningId": "wah, ini …",
+      "categoryEn": "Contractions",
+      "categoryZh": "缩约与音变",
+      "categoryKo": "축약과 음운 변화",
+      "categoryId": "Kontraksi dan perubahan bunyi"
     },
     {
       "id": "spoken_091",
@@ -1182,7 +1812,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "じゃん",
-      "romaji": "jan"
+      "romaji": "jan",
+      "meaningZh": "嘿，原来是……啊",
+      "meaningKo": "어, …잖아",
+      "meaningId": "eh, ternyata …",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_092",
@@ -1195,7 +1832,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "じゃん",
-      "romaji": "jan"
+      "romaji": "jan",
+      "meaningZh": "我不是说过……吗",
+      "meaningKo": "…라고 했잖아",
+      "meaningId": "kan, sudah kubilang …",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_093",
@@ -1208,7 +1852,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "でしょ",
-      "romaji": "desho"
+      "romaji": "desho",
+      "meaningZh": "对吧？",
+      "meaningKo": "…지?",
+      "meaningId": "… kan?",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_094",
@@ -1221,7 +1872,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "だよ",
-      "romaji": "dayo"
+      "romaji": "dayo",
+      "meaningZh": "告诉你，是……",
+      "meaningKo": "…이야（알려 줌）",
+      "meaningId": "… lho",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_095",
@@ -1234,7 +1892,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "だね",
-      "romaji": "dane"
+      "romaji": "dane",
+      "meaningZh": "……呢、对吧",
+      "meaningKo": "…네",
+      "meaningId": "… ya",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_096",
@@ -1247,7 +1912,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "かな",
-      "romaji": "kana"
+      "romaji": "kana",
+      "meaningZh": "不知道会不会……",
+      "meaningKo": "…일까?",
+      "meaningId": "kira-kira …?",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_097",
@@ -1260,7 +1932,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "かも",
-      "romaji": "kamo"
+      "romaji": "kamo",
+      "meaningZh": "也许……",
+      "meaningKo": "…일지도 몰라",
+      "meaningId": "mungkin …",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_098",
@@ -1273,7 +1952,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "っけ",
-      "romaji": "kke"
+      "romaji": "kke",
+      "meaningZh": "来着？",
+      "meaningKo": "…였더라?",
+      "meaningId": "… tadi, ya?",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_099",
@@ -1286,7 +1972,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "だって",
-      "romaji": "datte"
+      "romaji": "datte",
+      "meaningZh": "听说……",
+      "meaningKo": "…래",
+      "meaningId": "katanya …",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_100",
@@ -1299,7 +1992,14 @@
       "category": "文末表現",
       "emoji": "💬",
       "spokenJapanese": "んだけど",
-      "romaji": "ndakedo"
+      "romaji": "ndakedo",
+      "meaningZh": "是这样的……",
+      "meaningKo": "…인데 말이야",
+      "meaningId": "begini, … ",
+      "categoryEn": "Sentence endings",
+      "categoryZh": "句末表达",
+      "categoryKo": "문장 끝 표현",
+      "categoryId": "Ungkapan akhir kalimat"
     },
     {
       "id": "spoken_101",
@@ -1312,7 +2012,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "なんか",
-      "romaji": "nanka"
+      "romaji": "nanka",
+      "meaningZh": "有点、总觉得",
+      "meaningKo": "왠지、뭔가",
+      "meaningId": "entah kenapa, agak",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_102",
@@ -1325,7 +2032,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "ていうか",
-      "romaji": "teiuka"
+      "romaji": "teiuka",
+      "meaningZh": "我是说、话说",
+      "meaningKo": "그러니까、그런데",
+      "meaningId": "maksudku, ngomong-ngomong",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_103",
@@ -1338,7 +2052,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "あのさ",
-      "romaji": "anosa"
+      "romaji": "anosa",
+      "meaningZh": "那个，听我说",
+      "meaningKo": "있잖아",
+      "meaningId": "eh, dengar dulu",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_104",
@@ -1351,7 +2072,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "えっと",
-      "romaji": "etto"
+      "romaji": "etto",
+      "meaningZh": "嗯，让我想想",
+      "meaningKo": "음, 그러니까",
+      "meaningId": "emm, coba kupikir",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_105",
@@ -1364,7 +2092,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "ほら",
-      "romaji": "hora"
+      "romaji": "hora",
+      "meaningZh": "你看、你想想",
+      "meaningKo": "봐、있잖아",
+      "meaningId": "lihat, ingat kan",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_106",
@@ -1377,7 +2112,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "そういえば",
-      "romaji": "souieba"
+      "romaji": "souieba",
+      "meaningZh": "说起来、我刚想起",
+      "meaningKo": "그러고 보니",
+      "meaningId": "ngomong-ngomong, baru ingat",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_107",
@@ -1390,7 +2132,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "ちなみに",
-      "romaji": "chinamini"
+      "romaji": "chinamini",
+      "meaningZh": "顺便说一下",
+      "meaningKo": "참고로",
+      "meaningId": "sebagai tambahan",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_108",
@@ -1403,7 +2152,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "ぶっちゃけ",
-      "romaji": "butchake"
+      "romaji": "butchake",
+      "meaningZh": "说白了",
+      "meaningKo": "솔직히 까놓고 말하면",
+      "meaningId": "terus terang",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_109",
@@ -1416,7 +2172,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "ようするに",
-      "romaji": "yousuruni"
+      "romaji": "yousuruni",
+      "meaningZh": "简而言之",
+      "meaningKo": "요컨대",
+      "meaningId": "singkatnya",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_110",
@@ -1429,7 +2192,14 @@
       "category": "会話をつなぐ語",
       "emoji": "💬",
       "spokenJapanese": "なんだっけ",
-      "romaji": "nandakke"
+      "romaji": "nandakke",
+      "meaningZh": "是什么来着？",
+      "meaningKo": "뭐였더라?",
+      "meaningId": "apa tadi, ya?",
+      "categoryEn": "Conversation connectors",
+      "categoryZh": "会话连接词",
+      "categoryKo": "대화를 잇는 말",
+      "categoryId": "Penghubung percakapan"
     },
     {
       "id": "spoken_111",
@@ -1442,7 +2212,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "いまひま？",
-      "romaji": "imahima？"
+      "romaji": "imahima？",
+      "meaningZh": "现在有空吗？",
+      "meaningKo": "지금 시간 있어?",
+      "meaningId": "lagi senggang?",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_112",
@@ -1455,7 +2232,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "あいてる？",
-      "romaji": "aiteru？"
+      "romaji": "aiteru？",
+      "meaningZh": "有空吗？",
+      "meaningKo": "시간 비어 있어?",
+      "meaningId": "ada waktu?",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_113",
@@ -1468,7 +2252,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "いけたらいく",
-      "romaji": "iketaraiku"
+      "romaji": "iketaraiku",
+      "meaningZh": "能去的话我就去",
+      "meaningKo": "갈 수 있으면 갈게",
+      "meaningId": "kalau bisa, aku datang",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_114",
@@ -1481,7 +2272,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "ありよりのあり",
-      "romaji": "ariyorinoari"
+      "romaji": "ariyorinoari",
+      "meaningZh": "非常赞成",
+      "meaningKo": "완전 찬성이야",
+      "meaningId": "aku sangat setuju",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_115",
@@ -1494,7 +2292,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "ワンチャン",
-      "romaji": "wanchan"
+      "romaji": "wanchan",
+      "meaningZh": "说不定有机会",
+      "meaningKo": "혹시 가능할지도 몰라",
+      "meaningId": "siapa tahu masih ada peluang",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_116",
@@ -1507,7 +2312,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "とりあえず",
-      "romaji": "toriaezu"
+      "romaji": "toriaezu",
+      "meaningZh": "先……再说",
+      "meaningKo": "우선",
+      "meaningId": "untuk sekarang, lakukan dulu",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_117",
@@ -1520,7 +2332,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "いったん",
-      "romaji": "ittan"
+      "romaji": "ittan",
+      "meaningZh": "先暂时……",
+      "meaningKo": "일단 한 번",
+      "meaningId": "sementara ini dulu",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_118",
@@ -1533,7 +2352,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "ノリで",
-      "romaji": "noride"
+      "romaji": "noride",
+      "meaningZh": "一时兴起",
+      "meaningKo": "분위기에 휩쓸려",
+      "meaningId": "karena terbawa suasana",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_119",
@@ -1546,7 +2372,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "ドタキャン",
-      "romaji": "dotakyan"
+      "romaji": "dotakyan",
+      "meaningZh": "临时取消",
+      "meaningKo": "직전에 취소함",
+      "meaningId": "batal mendadak",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_120",
@@ -1559,7 +2392,14 @@
       "category": "誘い・予定",
       "emoji": "📅",
       "spokenJapanese": "リスケ",
-      "romaji": "risuke"
+      "romaji": "risuke",
+      "meaningZh": "改期",
+      "meaningKo": "일정을 다시 잡음",
+      "meaningId": "menjadwalkan ulang",
+      "categoryEn": "Invitations and plans",
+      "categoryZh": "邀请与安排",
+      "categoryKo": "제안과 일정",
+      "categoryId": "Ajakan dan rencana"
     },
     {
       "id": "spoken_121",
@@ -1572,7 +2412,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "いまどこ？",
-      "romaji": "imadoko？"
+      "romaji": "imadoko？",
+      "meaningZh": "现在在哪？",
+      "meaningKo": "지금 어디야?",
+      "meaningId": "lagi di mana?",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_122",
@@ -1585,7 +2432,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "いまむかってる",
-      "romaji": "imamukatteru"
+      "romaji": "imamukatteru",
+      "meaningZh": "正在路上",
+      "meaningKo": "지금 가는 중이야",
+      "meaningId": "sedang dalam perjalanan",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_123",
@@ -1598,7 +2452,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "もうつく",
-      "romaji": "moutsuku"
+      "romaji": "moutsuku",
+      "meaningZh": "快到了",
+      "meaningKo": "거의 다 왔어",
+      "meaningId": "hampir sampai",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_124",
@@ -1611,7 +2472,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "ギリ",
-      "romaji": "giri"
+      "romaji": "giri",
+      "meaningZh": "刚刚好、险些不够",
+      "meaningKo": "간신히",
+      "meaningId": "pas-pasan",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_125",
@@ -1624,7 +2492,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "ギリセーフ",
-      "romaji": "giriseefu"
+      "romaji": "giriseefu",
+      "meaningZh": "险险赶上了",
+      "meaningKo": "아슬아슬하게 딱 맞췄어",
+      "meaningId": "nyaris terlambat, tetapi sempat",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_126",
@@ -1637,7 +2512,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "そっこうで",
-      "romaji": "sokkoude"
+      "romaji": "sokkoude",
+      "meaningZh": "马上就",
+      "meaningKo": "바로",
+      "meaningId": "langsung",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_127",
@@ -1650,7 +2532,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "ちょいおくれる",
-      "romaji": "choiokureru"
+      "romaji": "choiokureru",
+      "meaningZh": "会稍微晚点",
+      "meaningKo": "조금 늦을게",
+      "meaningId": "akan agak terlambat",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_128",
@@ -1663,7 +2552,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "さきいってて",
-      "romaji": "sakiittete"
+      "romaji": "sakiittete",
+      "meaningZh": "你们先走",
+      "meaningKo": "먼저 가 있어",
+      "meaningId": "duluan saja",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_129",
@@ -1676,7 +2572,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "ごうりゅうしよ",
-      "romaji": "gouryuushiyo"
+      "romaji": "gouryuushiyo",
+      "meaningZh": "碰头吧",
+      "meaningKo": "만나서 합류하자",
+      "meaningId": "ayo bertemu di satu tempat",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_130",
@@ -1689,7 +2592,14 @@
       "category": "移動と連絡",
       "emoji": "🚉",
       "spokenJapanese": "どこしゅうごう？",
-      "romaji": "dokoshuugou？"
+      "romaji": "dokoshuugou？",
+      "meaningZh": "在哪集合？",
+      "meaningKo": "어디서 모여?",
+      "meaningId": "kumpul di mana?",
+      "categoryEn": "Getting around and staying in touch",
+      "categoryZh": "出行与联络",
+      "categoryKo": "이동과 연락",
+      "categoryId": "Perjalanan dan komunikasi"
     },
     {
       "id": "spoken_131",
@@ -1702,7 +2612,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "おつかれ",
-      "romaji": "otsukare"
+      "romaji": "otsukare",
+      "meaningZh": "辛苦啦",
+      "meaningKo": "수고했어",
+      "meaningId": "kerja bagus, ya",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_132",
@@ -1715,7 +2632,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "おつ",
-      "romaji": "otsu"
+      "romaji": "otsu",
+      "meaningZh": "辛苦、谢啦",
+      "meaningKo": "수고!",
+      "meaningId": "makasih, ya",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_133",
@@ -1728,7 +2652,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "あざす",
-      "romaji": "azasu"
+      "romaji": "azasu",
+      "meaningZh": "谢了",
+      "meaningKo": "감사요",
+      "meaningId": "makasih",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_134",
@@ -1741,7 +2672,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "あざっす",
-      "romaji": "azassu"
+      "romaji": "azassu",
+      "meaningZh": "多谢（很随便）",
+      "meaningKo": "감사함다",
+      "meaningId": "makasih banget (informal)",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_135",
@@ -1754,7 +2692,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "すみません、いまいいですか",
-      "romaji": "sumimasen、imaiidesuka"
+      "romaji": "sumimasen、imaiidesuka",
+      "meaningZh": "不好意思，现在方便吗？",
+      "meaningKo": "죄송한데 지금 잠깐 괜찮으세요?",
+      "meaningId": "maaf, ada waktu sebentar?",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_136",
@@ -1767,7 +2712,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "すいません",
-      "romaji": "suimasen"
+      "romaji": "suimasen",
+      "meaningZh": "不好意思、对不起",
+      "meaningKo": "실례합니다、미안합니다",
+      "meaningId": "permisi, maaf",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_137",
@@ -1780,7 +2732,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "っす",
-      "romaji": "ssu"
+      "romaji": "ssu",
+      "meaningZh": "……的（随便的礼貌句尾）",
+      "meaningKo": "…입니다의 가벼운 말끝",
+      "meaningId": "akhiran sopan yang santai",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_138",
@@ -1793,7 +2752,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "さくっと",
-      "romaji": "sakutto"
+      "romaji": "sakutto",
+      "meaningZh": "麻利地、简单地",
+      "meaningKo": "빠르고 가볍게",
+      "meaningId": "cepat dan praktis",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_139",
@@ -1806,7 +2772,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "たすかる",
-      "romaji": "tasukaru"
+      "romaji": "tasukaru",
+      "meaningZh": "帮大忙了",
+      "meaningKo": "덕분에 살았어",
+      "meaningId": "sangat membantu",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_140",
@@ -1819,7 +2792,14 @@
       "category": "身近な省略",
       "emoji": "💬",
       "spokenJapanese": "おさきに",
-      "romaji": "osakini"
+      "romaji": "osakini",
+      "meaningZh": "我先走了",
+      "meaningKo": "먼저 갈게",
+      "meaningId": "aku duluan, ya",
+      "categoryEn": "Everyday abbreviations",
+      "categoryZh": "日常缩略语",
+      "categoryKo": "일상 줄임말",
+      "categoryId": "Singkatan sehari-hari"
     },
     {
       "id": "spoken_141",
@@ -1832,7 +2812,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "うまい",
-      "romaji": "umai"
+      "romaji": "umai",
+      "meaningZh": "好吃",
+      "meaningKo": "맛있다",
+      "meaningId": "enak",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_142",
@@ -1845,7 +2832,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "うまっ",
-      "romaji": "uma'"
+      "romaji": "uma'",
+      "meaningZh": "好吃！",
+      "meaningKo": "맛있다!",
+      "meaningId": "enak!",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_143",
@@ -1858,7 +2852,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "うますぎる",
-      "romaji": "umasugiru"
+      "romaji": "umasugiru",
+      "meaningZh": "太好吃了",
+      "meaningKo": "너무 맛있어",
+      "meaningId": "enak banget",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_144",
@@ -1871,7 +2872,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "ぺこぺこ",
-      "romaji": "pekopeko"
+      "romaji": "pekopeko",
+      "meaningZh": "饿得肚子咕咕叫",
+      "meaningKo": "배가 몹시 고파",
+      "meaningId": "lapar sekali",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_145",
@@ -1884,7 +2892,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "パンパン",
-      "romaji": "panpan"
+      "romaji": "panpan",
+      "meaningZh": "撑得满满的",
+      "meaningKo": "꽉 차 있다",
+      "meaningId": "penuh sesak, kenyang sekali",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_146",
@@ -1897,7 +2912,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "コスパ",
-      "romaji": "kosupa"
+      "romaji": "kosupa",
+      "meaningZh": "性价比",
+      "meaningKo": "가성비",
+      "meaningId": "nilai sebanding harga",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_147",
@@ -1910,7 +2932,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "タイパ",
-      "romaji": "taipa"
+      "romaji": "taipa",
+      "meaningZh": "时间效率",
+      "meaningKo": "시간 대비 효율",
+      "meaningId": "manfaat sebanding waktu",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_148",
@@ -1923,7 +2952,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "おとく",
-      "romaji": "otoku"
+      "romaji": "otoku",
+      "meaningZh": "很划算",
+      "meaningKo": "이득이다",
+      "meaningId": "menguntungkan, hemat",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_149",
@@ -1936,7 +2972,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "あたり",
-      "romaji": "atari"
+      "romaji": "atari",
+      "meaningZh": "选对了",
+      "meaningKo": "잘 골랐다",
+      "meaningId": "pilihan yang bagus",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_150",
@@ -1949,7 +2992,14 @@
       "category": "生活語",
       "emoji": "🍽️",
       "spokenJapanese": "ハズレ",
-      "romaji": "hazure"
+      "romaji": "hazure",
+      "meaningZh": "踩雷了",
+      "meaningKo": "꽝이다",
+      "meaningId": "mengecewakan",
+      "categoryEn": "Everyday expressions",
+      "categoryZh": "生活用语",
+      "categoryKo": "생활 표현",
+      "categoryId": "Ungkapan sehari-hari"
     },
     {
       "id": "spoken_151",
@@ -1962,7 +3012,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "しんどい",
-      "romaji": "shindoi"
+      "romaji": "shindoi",
+      "meaningZh": "累、吃力",
+      "meaningKo": "힘들다",
+      "meaningId": "berat, menguras tenaga",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_152",
@@ -1975,7 +3032,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "だるい",
-      "romaji": "darui"
+      "romaji": "darui",
+      "meaningZh": "身体乏力",
+      "meaningKo": "몸이 나른하다",
+      "meaningId": "badan terasa lemas",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_153",
@@ -1988,7 +3052,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "だるい",
-      "romaji": "darui"
+      "romaji": "darui",
+      "meaningZh": "嫌麻烦、提不起劲",
+      "meaningKo": "귀찮고 하기 싫다",
+      "meaningId": "malas, terasa merepotkan",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_154",
@@ -2001,7 +3072,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "きつい",
-      "romaji": "kitsui"
+      "romaji": "kitsui",
+      "meaningZh": "很吃力、负担大",
+      "meaningKo": "버겁다",
+      "meaningId": "berat, sulit dijalani",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_155",
@@ -2014,7 +3092,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "めんどい",
-      "romaji": "mendoi"
+      "romaji": "mendoi",
+      "meaningZh": "真麻烦",
+      "meaningKo": "귀찮아",
+      "meaningId": "merepotkan",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_156",
@@ -2027,7 +3112,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "めんどくさっ",
-      "romaji": "mendokusa'"
+      "romaji": "mendokusa'",
+      "meaningZh": "好麻烦啊！",
+      "meaningKo": "아, 귀찮아!",
+      "meaningId": "duh, repot sekali!",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_157",
@@ -2040,7 +3132,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "へとへと",
-      "romaji": "hetoheto"
+      "romaji": "hetoheto",
+      "meaningZh": "精疲力竭",
+      "meaningKo": "녹초가 됐다",
+      "meaningId": "capek luar biasa",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_158",
@@ -2053,7 +3152,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "ぐったり",
-      "romaji": "guttari"
+      "romaji": "guttari",
+      "meaningZh": "累瘫了",
+      "meaningKo": "축 늘어졌다",
+      "meaningId": "lemas tak bertenaga",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_159",
@@ -2066,7 +3172,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "バテる",
-      "romaji": "bateru"
+      "romaji": "bateru",
+      "meaningZh": "体力耗尽",
+      "meaningKo": "기운이 떨어지다",
+      "meaningId": "kehabisan tenaga",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_160",
@@ -2079,7 +3192,14 @@
       "category": "体調・負担",
       "emoji": "🛋️",
       "spokenJapanese": "ふっかつした",
-      "romaji": "fukkatsushita"
+      "romaji": "fukkatsushita",
+      "meaningZh": "恢复精神了",
+      "meaningKo": "기운을 되찾았어",
+      "meaningId": "sudah segar kembali",
+      "categoryEn": "Health and strain",
+      "categoryZh": "身体状况与负担",
+      "categoryKo": "몸 상태와 부담",
+      "categoryId": "Kondisi tubuh dan beban"
     },
     {
       "id": "spoken_161",
@@ -2092,7 +3212,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "いける",
-      "romaji": "ikeru"
+      "romaji": "ikeru",
+      "meaningZh": "行、能赶上",
+      "meaningKo": "할 수 있어、시간에 맞아",
+      "meaningId": "bisa, sempat",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_162",
@@ -2105,7 +3232,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "いける",
-      "romaji": "ikeru"
+      "romaji": "ikeru",
+      "meaningZh": "不错、挺行",
+      "meaningKo": "의외로 괜찮다",
+      "meaningId": "ternyata enak atau bagus",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_163",
@@ -2118,7 +3252,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "よゆう",
-      "romaji": "yoyuu"
+      "romaji": "yoyuu",
+      "meaningZh": "轻轻松松、有余力",
+      "meaningKo": "여유 있어、식은 죽 먹기야",
+      "meaningId": "mudah, masih ada waktu",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_164",
@@ -2131,7 +3272,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "よゆうで",
-      "romaji": "yoyuude"
+      "romaji": "yoyuude",
+      "meaningZh": "轻松地、绰绰有余地",
+      "meaningKo": "거뜬히",
+      "meaningId": "dengan mudah",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_165",
@@ -2144,7 +3292,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "いけそう",
-      "romaji": "ikesou"
+      "romaji": "ikesou",
+      "meaningZh": "看起来能行",
+      "meaningKo": "할 수 있을 것 같아",
+      "meaningId": "sepertinya bisa",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_166",
@@ -2157,7 +3312,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "むずい",
-      "romaji": "muzui"
+      "romaji": "muzui",
+      "meaningZh": "难搞、有点难",
+      "meaningKo": "어렵다",
+      "meaningId": "susah",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_167",
@@ -2170,7 +3332,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "おしい",
-      "romaji": "oshii"
+      "romaji": "oshii",
+      "meaningZh": "就差一点",
+      "meaningKo": "아깝다",
+      "meaningId": "hampir saja berhasil",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_168",
@@ -2183,7 +3352,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "あとちょい",
-      "romaji": "atochoi"
+      "romaji": "atochoi",
+      "meaningZh": "还差一点",
+      "meaningKo": "조금만 더",
+      "meaningId": "tinggal sedikit lagi",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_169",
@@ -2196,7 +3372,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "よゆうない",
-      "romaji": "yoyuunai"
+      "romaji": "yoyuunai",
+      "meaningZh": "没有余力",
+      "meaningKo": "여유가 없어",
+      "meaningId": "tidak ada waktu atau tenaga tersisa",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_170",
@@ -2209,7 +3392,14 @@
       "category": "可能性と判断",
       "emoji": "💬",
       "spokenJapanese": "びょうで",
-      "romaji": "byoude"
+      "romaji": "byoude",
+      "meaningZh": "立刻、转眼间",
+      "meaningKo": "순식간에",
+      "meaningId": "dalam sekejap",
+      "categoryEn": "Possibility and judgment",
+      "categoryZh": "可能性与判断",
+      "categoryKo": "가능성과 판단",
+      "categoryId": "Kemungkinan dan penilaian"
     },
     {
       "id": "spoken_171",
@@ -2222,7 +3412,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "さいこう",
-      "romaji": "saikou"
+      "romaji": "saikou",
+      "meaningZh": "太好了、最棒",
+      "meaningKo": "최고야",
+      "meaningId": "paling mantap",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_172",
@@ -2235,7 +3432,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "すげえ",
-      "romaji": "sugee"
+      "romaji": "sugee",
+      "meaningZh": "太厉害了",
+      "meaningKo": "쩐다",
+      "meaningId": "keren banget",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_173",
@@ -2248,7 +3452,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "さすが",
-      "romaji": "sasuga"
+      "romaji": "sasuga",
+      "meaningZh": "不愧是你",
+      "meaningKo": "역시나、역시 너야",
+      "meaningId": "sudah kuduga kamu hebat",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_174",
@@ -2261,7 +3472,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "かみ",
-      "romaji": "kami"
+      "romaji": "kami",
+      "meaningZh": "太神了、太及时了",
+      "meaningKo": "신의 한 수야、정말 고마워",
+      "meaningId": "luar biasa, penyelamat banget",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_175",
@@ -2274,7 +3492,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "かみたいおう",
-      "romaji": "kamitaiou"
+      "romaji": "kamitaiou",
+      "meaningZh": "神仙级服务",
+      "meaningKo": "최고로 친절한 대응",
+      "meaningId": "pelayanan yang luar biasa baik",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_176",
@@ -2287,7 +3512,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "てんさい",
-      "romaji": "tensai"
+      "romaji": "tensai",
+      "meaningZh": "你真有才",
+      "meaningKo": "천재적인 발상이야",
+      "meaningId": "ide jenius",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_177",
@@ -2300,7 +3532,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "ゆうしょう",
-      "romaji": "yuushou"
+      "romaji": "yuushou",
+      "meaningZh": "这就是第一、绝配",
+      "meaningKo": "이게 최고다",
+      "meaningId": "ini yang paling juara",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_178",
@@ -2313,7 +3552,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "レベチ",
-      "romaji": "rebechi"
+      "romaji": "rebechi",
+      "meaningZh": "完全不是一个级别",
+      "meaningKo": "차원이 달라",
+      "meaningId": "beda level",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_179",
@@ -2326,7 +3572,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "ばえる",
-      "romaji": "baeru"
+      "romaji": "baeru",
+      "meaningZh": "很上镜",
+      "meaningKo": "사진이 잘 나오다",
+      "meaningId": "tampak menarik di foto",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_180",
@@ -2339,7 +3592,14 @@
       "category": "ほめ方",
       "emoji": "💬",
       "spokenJapanese": "エモい",
-      "romaji": "emoi"
+      "romaji": "emoi",
+      "meaningZh": "让人感动、有怀旧感",
+      "meaningKo": "감성이 벅차다",
+      "meaningId": "menyentuh, bikin nostalgia",
+      "categoryEn": "Compliments",
+      "categoryZh": "夸奖用语",
+      "categoryKo": "칭찬 표현",
+      "categoryId": "Pujian"
     },
     {
       "id": "spoken_181",
@@ -2352,7 +3612,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "ひく",
-      "romaji": "hiku"
+      "romaji": "hiku",
+      "meaningZh": "让人反感、劝退",
+      "meaningKo": "정이 떨어지다",
+      "meaningId": "jadi tidak suka",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_182",
@@ -2365,7 +3632,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "どんびき",
-      "romaji": "donbiki"
+      "romaji": "donbiki",
+      "meaningZh": "非常反感",
+      "meaningKo": "완전히 정이 떨어지다",
+      "meaningId": "sangat merasa jijik atau tidak suka",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_183",
@@ -2378,7 +3652,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "さむい",
-      "romaji": "samui"
+      "romaji": "samui",
+      "meaningZh": "冷场、不好笑",
+      "meaningKo": "썰렁하다",
+      "meaningId": "leluconnya garing",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_184",
@@ -2391,7 +3672,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "すべる",
-      "romaji": "suberu"
+      "romaji": "suberu",
+      "meaningZh": "笑话没人笑",
+      "meaningKo": "농담이 안 먹히다",
+      "meaningId": "leluconnya gagal mengundang tawa",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_185",
@@ -2404,7 +3692,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "やらかした",
-      "romaji": "yarakashita"
+      "romaji": "yarakashita",
+      "meaningZh": "搞砸了",
+      "meaningKo": "사고 쳤다、실수했다",
+      "meaningId": "aku mengacaukannya",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_186",
@@ -2417,7 +3712,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "しくった",
-      "romaji": "shikutta"
+      "romaji": "shikutta",
+      "meaningZh": "失手了",
+      "meaningKo": "삐끗했다、실수했어",
+      "meaningId": "aku salah langkah",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_187",
@@ -2430,7 +3732,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "きまずい",
-      "romaji": "kimazui"
+      "romaji": "kimazui",
+      "meaningZh": "尴尬",
+      "meaningKo": "어색하다",
+      "meaningId": "canggung",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_188",
@@ -2443,7 +3752,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "モヤる",
-      "romaji": "moyaru"
+      "romaji": "moyaru",
+      "meaningZh": "心里不太舒服",
+      "meaningKo": "마음이 찜찜하다",
+      "meaningId": "merasa mengganjal",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_189",
@@ -2456,7 +3772,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "もったいない",
-      "romaji": "mottainai"
+      "romaji": "mottainai",
+      "meaningZh": "太可惜了、浪费",
+      "meaningKo": "아깝다、낭비다",
+      "meaningId": "sayang sekali, mubazir",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_190",
@@ -2469,7 +3792,14 @@
       "category": "評価と感情",
       "emoji": "💬",
       "spokenJapanese": "ざんねんすぎる",
-      "romaji": "zannensugiru"
+      "romaji": "zannensugiru",
+      "meaningZh": "实在太遗憾了",
+      "meaningKo": "너무 아쉽다",
+      "meaningId": "sayang banget",
+      "categoryEn": "Opinions and feelings",
+      "categoryZh": "评价与感受",
+      "categoryKo": "평가와 감정",
+      "categoryId": "Pendapat dan perasaan"
     },
     {
       "id": "spoken_191",
@@ -2482,7 +3812,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "なかいい",
-      "romaji": "nakaii"
+      "romaji": "nakaii",
+      "meaningZh": "关系很好",
+      "meaningKo": "사이가 좋다",
+      "meaningId": "akrab",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_192",
@@ -2495,7 +3832,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "タメ",
-      "romaji": "tame"
+      "romaji": "tame",
+      "meaningZh": "同龄",
+      "meaningKo": "동갑",
+      "meaningId": "seumuran",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_193",
@@ -2508,7 +3852,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "ためぐち",
-      "romaji": "tameguchi"
+      "romaji": "tameguchi",
+      "meaningZh": "不使用敬语的说话方式",
+      "meaningKo": "반말",
+      "meaningId": "gaya bicara akrab tanpa bentuk sopan",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_194",
@@ -2521,7 +3872,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "きがあう",
-      "romaji": "kigaau"
+      "romaji": "kigaau",
+      "meaningZh": "合得来",
+      "meaningKo": "마음이 맞다",
+      "meaningId": "cocok satu sama lain",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_195",
@@ -2534,7 +3892,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "いいかんじ",
-      "romaji": "iikanji"
+      "romaji": "iikanji",
+      "meaningZh": "关系似乎进展顺利",
+      "meaningKo": "둘 사이 분위기가 좋다",
+      "meaningId": "hubungan tampaknya berjalan baik",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_196",
@@ -2547,7 +3912,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "みゃくあり",
-      "romaji": "myakuari"
+      "romaji": "myakuari",
+      "meaningZh": "有戏、对方可能感兴趣",
+      "meaningKo": "상대가 관심 있는 것 같다",
+      "meaningId": "dia mungkin tertarik",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_197",
@@ -2560,7 +3932,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "みゃくなし",
-      "romaji": "myakunashi"
+      "romaji": "myakunashi",
+      "meaningZh": "没戏、对方似乎没兴趣",
+      "meaningKo": "상대가 관심 없는 것 같다",
+      "meaningId": "dia tampaknya tidak tertarik",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_198",
@@ -2573,7 +3952,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "ひとめぼれ",
-      "romaji": "hitomebore"
+      "romaji": "hitomebore",
+      "meaningZh": "一见钟情",
+      "meaningKo": "첫눈에 반함",
+      "meaningId": "jatuh cinta pada pandangan pertama",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_199",
@@ -2586,7 +3972,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "キュンとする",
-      "romaji": "kyuntosuru"
+      "romaji": "kyuntosuru",
+      "meaningZh": "心动、小鹿乱撞",
+      "meaningKo": "심쿵하다",
+      "meaningId": "hati berdebar",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_200",
@@ -2599,7 +3992,14 @@
       "category": "人間関係",
       "emoji": "💬",
       "spokenJapanese": "ほれる",
-      "romaji": "horeru"
+      "romaji": "horeru",
+      "meaningZh": "迷上、深深被吸引",
+      "meaningKo": "반하다、매료되다",
+      "meaningId": "jatuh hati, terpikat",
+      "categoryEn": "Relationships",
+      "categoryZh": "人际关系",
+      "categoryKo": "인간관계",
+      "categoryId": "Hubungan antarmanusia"
     },
     {
       "id": "spoken_201",
@@ -2612,7 +4012,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "おし",
-      "romaji": "oshi"
+      "romaji": "oshi",
+      "meaningZh": "最喜欢并支持的人或事物",
+      "meaningKo": "최애",
+      "meaningId": "figur atau hal favorit yang didukung",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_202",
@@ -2625,7 +4032,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "おしかつ",
-      "romaji": "oshikatsu"
+      "romaji": "oshikatsu",
+      "meaningZh": "支持偶像或作品的活动",
+      "meaningKo": "덕질、최애를 응원하는 활동",
+      "meaningId": "kegiatan mendukung idola atau karya favorit",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_203",
@@ -2638,7 +4052,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "はこおし",
-      "romaji": "hakooshi"
+      "romaji": "hakooshi",
+      "meaningZh": "支持整个团体",
+      "meaningKo": "그룹 전체를 좋아함",
+      "meaningId": "mendukung seluruh grup",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_204",
@@ -2651,7 +4072,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "さいおし",
-      "romaji": "saioshi"
+      "romaji": "saioshi",
+      "meaningZh": "最最喜欢的那个",
+      "meaningKo": "최애 중에서도 가장 좋아하는 사람",
+      "meaningId": "favorit nomor satu",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_205",
@@ -2664,7 +4092,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "とうとい",
-      "romaji": "toutoi"
+      "romaji": "toutoi",
+      "meaningZh": "太珍贵、好到让人感动",
+      "meaningKo": "너무 소중해서 벅차다",
+      "meaningId": "begitu berharga sampai hati tersentuh",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_206",
@@ -2677,7 +4112,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "ぬまる",
-      "romaji": "numaru"
+      "romaji": "numaru",
+      "meaningZh": "深陷其中、入坑",
+      "meaningKo": "푹 빠지다、입덕하다",
+      "meaningId": "terpikat sampai mendalami",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_207",
@@ -2690,7 +4132,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "ささる",
-      "romaji": "sasaru"
+      "romaji": "sasaru",
+      "meaningZh": "戳中内心",
+      "meaningKo": "마음에 와닿다",
+      "meaningId": "mengena di hati",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_208",
@@ -2703,7 +4152,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "きょうきゅう",
-      "romaji": "kyoukyuu"
+      "romaji": "kyoukyuu",
+      "meaningZh": "粉丝收到的新物料",
+      "meaningKo": "팬을 위한 새 콘텐츠",
+      "meaningId": "konten baru untuk penggemar",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_209",
@@ -2716,7 +4172,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "しんどい",
-      "romaji": "shindoi"
+      "romaji": "shindoi",
+      "meaningZh": "喜欢得受不了",
+      "meaningKo": "너무 좋아서 감당이 안 돼",
+      "meaningId": "terlalu suka sampai kewalahan",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_210",
@@ -2729,7 +4192,14 @@
       "category": "ファン文化",
       "emoji": "🎤",
       "spokenJapanese": "しかかたん",
-      "romaji": "shikakatan"
+      "romaji": "shikakatan",
+      "meaningZh": "……才是最棒的",
+      "meaningKo": "…가 최고야",
+      "meaningId": "tidak ada yang mengalahkan …",
+      "categoryEn": "Fan culture",
+      "categoryZh": "粉丝文化",
+      "categoryKo": "팬 문화",
+      "categoryId": "Budaya penggemar"
     },
     {
       "id": "spoken_211",
@@ -2742,7 +4212,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "りょ",
-      "romaji": "ryo"
+      "romaji": "ryo",
+      "meaningZh": "收到、了解",
+      "meaningKo": "ㅇㅋ、알겠어",
+      "meaningId": "sip, paham",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_212",
@@ -2755,7 +4232,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "おけ",
-      "romaji": "oke"
+      "romaji": "oke",
+      "meaningZh": "可以、OK",
+      "meaningKo": "오케이",
+      "meaningId": "oke",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_213",
@@ -2768,7 +4252,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "きどくスルー",
-      "romaji": "kidokusuruu"
+      "romaji": "kidokusuruu",
+      "meaningZh": "已读不回",
+      "meaningKo": "읽씹",
+      "meaningId": "dibaca tetapi tidak dibalas",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_214",
@@ -2781,7 +4272,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "みどくスルー",
-      "romaji": "midokusuruu"
+      "romaji": "midokusuruu",
+      "meaningZh": "一直未读未回",
+      "meaningKo": "안읽씹",
+      "meaningId": "tidak dibuka dan tidak dibalas",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_215",
@@ -2794,7 +4292,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "びょうレス",
-      "romaji": "byouresu"
+      "romaji": "byouresu",
+      "meaningZh": "秒回",
+      "meaningKo": "바로 답장",
+      "meaningId": "balasan seketika",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_216",
@@ -2807,7 +4312,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "ろむる",
-      "romaji": "romuru"
+      "romaji": "romuru",
+      "meaningZh": "只看不发言",
+      "meaningKo": "눈팅하다",
+      "meaningId": "membaca tanpa ikut berkomentar",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_217",
@@ -2820,7 +4332,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "なう",
-      "romaji": "nau"
+      "romaji": "nau",
+      "meaningZh": "正在……（旧网语）",
+      "meaningKo": "지금 … 중（옛 인터넷 표현）",
+      "meaningId": "sedang … sekarang (slang lama)",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_218",
@@ -2833,7 +4352,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "リアタイ",
-      "romaji": "riatai"
+      "romaji": "riatai",
+      "meaningZh": "同步观看直播",
+      "meaningKo": "본방을 실시간으로 보다",
+      "meaningId": "menonton saat tayang langsung",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_219",
@@ -2846,7 +4372,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "スクショ",
-      "romaji": "sukusho"
+      "romaji": "sukusho",
+      "meaningZh": "截图",
+      "meaningKo": "스크린샷",
+      "meaningId": "tangkapan layar",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_220",
@@ -2859,7 +4392,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "ネタバレ",
-      "romaji": "netabare"
+      "romaji": "netabare",
+      "meaningZh": "剧透",
+      "meaningKo": "스포일러",
+      "meaningId": "bocoran alur cerita",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_221",
@@ -2872,7 +4412,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "わら",
-      "romaji": "wara"
+      "romaji": "wara",
+      "meaningZh": "哈哈、笑了",
+      "meaningKo": "ㅋㅋ、웃음",
+      "meaningId": "wkwk, haha",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_222",
@@ -2885,7 +4432,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "くさ",
-      "romaji": "kusa"
+      "romaji": "kusa",
+      "meaningZh": "笑死、好好笑",
+      "meaningKo": "ㅋㅋ、웃기다",
+      "meaningId": "wkwk, lucu",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_223",
@@ -2898,7 +4452,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "くさはえる",
-      "romaji": "kusahaeru"
+      "romaji": "kusahaeru",
+      "meaningZh": "笑出声",
+      "meaningKo": "웃음이 난다",
+      "meaningId": "bikin tertawa",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_224",
@@ -2911,7 +4472,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "だいそうげん",
-      "romaji": "daisougen"
+      "romaji": "daisougen",
+      "meaningZh": "太好笑了",
+      "meaningKo": "빵 터졌다",
+      "meaningId": "ngakak banget",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_225",
@@ -2924,7 +4492,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "バズる",
-      "romaji": "bazuru"
+      "romaji": "bazuru",
+      "meaningZh": "突然爆红、广泛传播",
+      "meaningKo": "바이럴되다",
+      "meaningId": "menjadi viral",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_226",
@@ -2937,7 +4512,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "えんじょうする",
-      "romaji": "enjousuru"
+      "romaji": "enjousuru",
+      "meaningZh": "引发大量网络批评",
+      "meaningKo": "온라인에서 비난이 쏟아지다",
+      "meaningId": "menuai kecaman di internet",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_227",
@@ -2950,7 +4532,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "もる",
-      "romaji": "moru"
+      "romaji": "moru",
+      "meaningZh": "夸大其词",
+      "meaningKo": "과장해서 말하다",
+      "meaningId": "melebih-lebihkan cerita",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_228",
@@ -2963,7 +4552,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "もれる",
-      "romaji": "moreru"
+      "romaji": "moreru",
+      "meaningZh": "拍得比本人更好看",
+      "meaningKo": "사진이 잘 나오다",
+      "meaningId": "terlihat lebih bagus dalam foto",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_229",
@@ -2976,7 +4572,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "かいわい",
-      "romaji": "kaiwai"
+      "romaji": "kaiwai",
+      "meaningZh": "同好圈或社群",
+      "meaningKo": "같은 취향을 가진 사람들의 판",
+      "meaningId": "komunitas atau lingkaran minat",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_230",
@@ -2989,7 +4592,14 @@
       "category": "ネット・チャット",
       "emoji": "📱",
       "spokenJapanese": "さらす",
-      "romaji": "sarasu"
+      "romaji": "sarasu",
+      "meaningZh": "公开曝光",
+      "meaningKo": "공개적으로 폭로하다",
+      "meaningId": "mengekspos ke publik",
+      "categoryEn": "Internet and chat",
+      "categoryZh": "网络与聊天",
+      "categoryKo": "인터넷과 채팅",
+      "categoryId": "Internet dan obrolan daring"
     },
     {
       "id": "spoken_231",
@@ -3002,7 +4612,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "ほんま",
-      "romaji": "honma"
+      "romaji": "honma",
+      "meaningZh": "真的",
+      "meaningKo": "진짜",
+      "meaningId": "sungguh",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_232",
@@ -3015,7 +4632,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "ほんまや",
-      "romaji": "honmaya"
+      "romaji": "honmaya",
+      "meaningZh": "还真是",
+      "meaningKo": "어, 진짜네",
+      "meaningId": "oh, ternyata benar",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_233",
@@ -3028,7 +4652,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "せやな",
-      "romaji": "seyana"
+      "romaji": "seyana",
+      "meaningZh": "是啊",
+      "meaningKo": "그러게",
+      "meaningId": "iya, betul",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_234",
@@ -3041,7 +4672,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "せやけど",
-      "romaji": "seyakedo"
+      "romaji": "seyakedo",
+      "meaningZh": "话虽如此",
+      "meaningKo": "그렇긴 한데",
+      "meaningId": "iya, tetapi",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_235",
@@ -3054,7 +4692,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "やで",
-      "romaji": "yade"
+      "romaji": "yade",
+      "meaningZh": "是……哦",
+      "meaningKo": "…이야、…라고",
+      "meaningId": "… lho",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_236",
@@ -3067,7 +4712,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "あかん",
-      "romaji": "akan"
+      "romaji": "akan",
+      "meaningZh": "不行、糟了",
+      "meaningKo": "안 돼、큰일이야",
+      "meaningId": "tidak boleh, gawat",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_237",
@@ -3080,7 +4732,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "へん",
-      "romaji": "hen"
+      "romaji": "hen",
+      "meaningZh": "不……",
+      "meaningKo": "…하지 않아",
+      "meaningId": "tidak …",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_238",
@@ -3093,7 +4752,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "なんでやねん",
-      "romaji": "nandeyanen"
+      "romaji": "nandeyanen",
+      "meaningZh": "怎么会那样啊！",
+      "meaningKo": "그게 뭐야、왜 그래!",
+      "meaningId": "kok bisa begitu, sih!",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_239",
@@ -3106,7 +4772,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "しらんけど",
-      "romaji": "shirankedo"
+      "romaji": "shirankedo",
+      "meaningZh": "不过我也不确定",
+      "meaningKo": "나도 확실히는 모르지만",
+      "meaningId": "meski aku juga tidak yakin",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_240",
@@ -3119,7 +4792,14 @@
       "category": "地域のことば",
       "emoji": "🗣️",
       "spokenJapanese": "ちゃう",
-      "romaji": "chau"
+      "romaji": "chau",
+      "meaningZh": "不对、不一样",
+      "meaningKo": "아니야、달라",
+      "meaningId": "bukan, beda",
+      "categoryEn": "Regional expressions",
+      "categoryZh": "地方用语",
+      "categoryKo": "지역 표현",
+      "categoryId": "Ungkapan daerah"
     },
     {
       "id": "spoken_241",
@@ -3132,7 +4812,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "うざい",
-      "romaji": "uzai"
+      "romaji": "uzai",
+      "meaningZh": "烦死了",
+      "meaningKo": "짜증 나게 귀찮다",
+      "meaningId": "menyebalkan",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_242",
@@ -3145,7 +4832,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "きもい",
-      "romaji": "kimoi"
+      "romaji": "kimoi",
+      "meaningZh": "好恶心、令人不适",
+      "meaningKo": "징그럽다、기분 나쁘다",
+      "meaningId": "menjijikkan, bikin risih",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_243",
@@ -3158,7 +4852,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "むかつく",
-      "romaji": "mukatsuku"
+      "romaji": "mukatsuku",
+      "meaningZh": "火大",
+      "meaningKo": "열받다",
+      "meaningId": "bikin kesal",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_244",
@@ -3171,7 +4872,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "ふざけんな",
-      "romaji": "fuzakenna"
+      "romaji": "fuzakenna",
+      "meaningZh": "别胡闹了！",
+      "meaningKo": "장난치지 마!",
+      "meaningId": "jangan main-main!",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_245",
@@ -3184,7 +4892,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "しらねえ",
-      "romaji": "shiranee"
+      "romaji": "shiranee",
+      "meaningZh": "我不知道（粗声粗气）",
+      "meaningKo": "몰라（거친 말투）",
+      "meaningId": "aku tidak tahu (kasar)",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_246",
@@ -3197,7 +4912,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "じゃねえ",
-      "romaji": "janee"
+      "romaji": "janee",
+      "meaningZh": "才不是……（粗声粗气）",
+      "meaningKo": "…아니야（거친 말투）",
+      "meaningId": "bukan … (kasar)",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_247",
@@ -3210,7 +4932,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "くそ",
-      "romaji": "kuso"
+      "romaji": "kuso",
+      "meaningZh": "贼……、太……（粗话）",
+      "meaningKo": "겁나 …、존나 …（비속어）",
+      "meaningId": "sialan, … sekali (kasar)",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_248",
@@ -3223,7 +4952,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "は？",
-      "romaji": "ha？"
+      "romaji": "ha？",
+      "meaningZh": "哈？你说什么？",
+      "meaningKo": "뭐라고?（따지는 말투）",
+      "meaningId": "hah, apa katamu?",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_249",
@@ -3236,7 +4972,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "おまえ",
-      "romaji": "omae"
+      "romaji": "omae",
+      "meaningZh": "你（粗鲁或很熟的称呼）",
+      "meaningKo": "너（거칠거나 가까운 사이）",
+      "meaningId": "kau (kasar atau sangat akrab)",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_250",
@@ -3249,7 +4992,14 @@
       "category": "荒い表現",
       "emoji": "💬",
       "spokenJapanese": "だまれ",
-      "romaji": "damare"
+      "romaji": "damare",
+      "meaningZh": "闭嘴",
+      "meaningKo": "입 닥쳐",
+      "meaningId": "tutup mulut",
+      "categoryEn": "Rough language",
+      "categoryZh": "粗鲁表达",
+      "categoryKo": "거친 표현",
+      "categoryId": "Ungkapan kasar"
     },
     {
       "id": "spoken_251",
@@ -3262,7 +5012,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "メロい",
-      "romaji": "meroi"
+      "romaji": "meroi",
+      "meaningZh": "迷人得让人着迷",
+      "meaningKo": "너무 매력적이라 반할 것 같다",
+      "meaningId": "memikat sampai bikin jatuh hati",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     },
     {
       "id": "spoken_252",
@@ -3275,7 +5032,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "フレネミー",
-      "romaji": "furenemii"
+      "romaji": "furenemii",
+      "meaningZh": "假朋友、表面朋友暗有敌意",
+      "meaningKo": "친구인 척하는 적",
+      "meaningId": "teman yang diam-diam bermusuhan",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     },
     {
       "id": "spoken_253",
@@ -3288,7 +5052,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "ドパる",
-      "romaji": "doparu"
+      "romaji": "doparu",
+      "meaningZh": "被强烈刺激得兴奋入迷",
+      "meaningKo": "강한 자극에 신나서 빠져들다",
+      "meaningId": "terpikat oleh sensasi yang memacu adrenalin",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     },
     {
       "id": "spoken_254",
@@ -3301,7 +5072,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "れいしょう",
-      "romaji": "reishou"
+      "romaji": "reishou",
+      "meaningZh": "冷嘲、讥笑",
+      "meaningKo": "냉소하다",
+      "meaningId": "mencibir dengan sinis",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     },
     {
       "id": "spoken_255",
@@ -3314,7 +5092,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "ビジュ",
-      "romaji": "biju"
+      "romaji": "biju",
+      "meaningZh": "外貌、颜值",
+      "meaningKo": "비주얼、외모",
+      "meaningId": "visual, penampilan",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     },
     {
       "id": "spoken_256",
@@ -3327,7 +5112,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "すきぴ",
-      "romaji": "sukipi"
+      "romaji": "sukipi",
+      "meaningZh": "喜欢的人、暗恋对象",
+      "meaningKo": "좋아하는 사람、짝사랑 상대",
+      "meaningId": "orang yang disukai, gebetan",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     },
     {
       "id": "spoken_257",
@@ -3340,7 +5132,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "しごでき",
-      "romaji": "shigodeki"
+      "romaji": "shigodeki",
+      "meaningZh": "办事利落、工作能力强",
+      "meaningKo": "일을 잘한다",
+      "meaningId": "cekatan dalam bekerja",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     },
     {
       "id": "spoken_258",
@@ -3353,7 +5152,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "ぴえん",
-      "romaji": "pien"
+      "romaji": "pien",
+      "meaningZh": "呜呜、好伤心（卖萌）",
+      "meaningKo": "힝、속상해",
+      "meaningId": "huhu, sedih nih",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     },
     {
       "id": "spoken_259",
@@ -3366,7 +5172,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "それガーチャ？",
-      "romaji": "soregaacha？"
+      "romaji": "soregaacha？",
+      "meaningZh": "那是真的吗？",
+      "meaningKo": "그거 진짜야?",
+      "meaningId": "beneran, tuh?",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     },
     {
       "id": "spoken_260",
@@ -3379,7 +5192,14 @@
       "category": "流行語",
       "emoji": "💬",
       "spokenJapanese": "ギュられる",
-      "romaji": "gyurareru"
+      "romaji": "gyurareru",
+      "meaningZh": "工作等被人工智能取代",
+      "meaningKo": "AI에 일자리 등을 빼앗기다",
+      "meaningId": "pekerjaan tergantikan oleh AI",
+      "categoryEn": "Trending expressions",
+      "categoryZh": "流行用语",
+      "categoryKo": "유행어",
+      "categoryId": "Ungkapan populer"
     }
   ]
 }
