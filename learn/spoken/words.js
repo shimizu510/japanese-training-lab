@@ -29,7 +29,7 @@ document.querySelector('[aria-controls="word-chart"]').addEventListener("click",
   if (!items) {
     status.textContent = "表現一覧を読み込み中…";
     try {
-      const response = await fetch("StreamingAssets/Content/spoken_vocabulary.json?v=spoken-v1");
+      const response = await fetch("StreamingAssets/Content/spoken_vocabulary.json?v=spoken-v2");
       if (!response.ok) throw new Error("Catalog unavailable");
       items = (await response.json()).items;
     } catch {
