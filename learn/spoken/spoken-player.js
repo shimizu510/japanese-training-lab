@@ -2,6 +2,7 @@
   const scriptUrl = document.currentScript.src;
   const spokenBase = new URL("audio/", scriptUrl);
   const kanaBase = new URL("../kana-audio/", scriptUrl);
+  const kanjiBase = new URL("../kanji-audio/", scriptUrl);
   const voices = ["aivis", "voicevox"];
   const player = new Audio();
   player.preload = "none";
@@ -16,14 +17,25 @@
     player.pause();
   }
 
+  function kanjiKey(raw) {
+    // A final parenthesized kanji is an annotation in the authored N1 text.
+    const spoken = raw.trim().replace(/[（(][\u3400-\u9fff][）)]$/u, "").trim();
+    if (!spoken || spoken.length > 150) return "";
+    let hash = 2166136261;
+    for (let i = 0; i < spoken.length; i++)
+      hash = Math.imul(hash ^ spoken.charCodeAt(i), 16777619);
+    return "kanji-" + (hash >>> 0).toString(16).padStart(8, "0");
+  }
+
   window.learningSpokenCardAudio = {
     stop,
     play(item, voice, done) {
       const kana = /^kana_[ァ-ヺー]+$/.test(item);
-      if ((!kana && !/^spoken_\d{3}$/.test(item)) || !voices[voice]) return false;
-      const key = kana
-        ? "kana-" + Array.from(item.slice(5), glyph => glyph.codePointAt(0).toString(16)).join("-")
-        : item;
+      const kanji = item.startsWith("kanji_");
+      const key = kanji ? kanjiKey(item.slice(6))
+        : kana ? "kana-" + Array.from(item.slice(5), glyph => glyph.codePointAt(0).toString(16)).join("-")
+        : /^spoken_\d{3}$/.test(item) ? item : "";
+      if (!key || !voices[voice]) return false;
       stop();
       if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending)
         window.speechSynthesis.cancel();
@@ -45,7 +57,7 @@
       };
       player.onerror = () => finish(false);
       timer = setTimeout(() => finish(false), 1800);
-      const url = new URL(`${key}-${voices[voice]}.mp3?v=1`, kana ? kanaBase : spokenBase).href;
+      const url = new URL(`${key}-${voices[voice]}.mp3?v=1`, kanji ? kanjiBase : kana ? kanaBase : spokenBase).href;
       try {
         player.volume = kana ? .65 : 1;
         if (player.src !== url) player.src = url;
