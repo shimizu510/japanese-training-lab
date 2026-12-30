@@ -1,5 +1,7 @@
 (() => {
-  const base = new URL("audio/", document.currentScript.src);
+  const scriptUrl = document.currentScript.src;
+  const spokenBase = new URL("audio/", scriptUrl);
+  const kanaBase = new URL("../kana-audio/", scriptUrl);
   const voices = ["aivis", "voicevox"];
   const player = new Audio();
   player.preload = "none";
@@ -17,7 +19,11 @@
   window.learningSpokenCardAudio = {
     stop,
     play(item, voice, done) {
-      if (!/^spoken_\d{3}$/.test(item) || !voices[voice]) return false;
+      const kana = /^kana_[ァ-ヺー]+$/.test(item);
+      if ((!kana && !/^spoken_\d{3}$/.test(item)) || !voices[voice]) return false;
+      const key = kana
+        ? "kana-" + Array.from(item.slice(5), glyph => glyph.codePointAt(0).toString(16)).join("-")
+        : item;
       stop();
       if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending)
         window.speechSynthesis.cancel();
@@ -39,8 +45,9 @@
       };
       player.onerror = () => finish(false);
       timer = setTimeout(() => finish(false), 1800);
-      const url = new URL(`${item}-${voices[voice]}.mp3?v=1`, base).href;
+      const url = new URL(`${key}-${voices[voice]}.mp3?v=1`, kana ? kanaBase : spokenBase).href;
       try {
+        player.volume = kana ? .65 : 1;
         if (player.src !== url) player.src = url;
         else player.currentTime = 0;
         player.play().catch(() => finish(false));
