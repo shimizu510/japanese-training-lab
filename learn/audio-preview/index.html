@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本語の音声を聞き比べる | Japanese Training Lab</title>
+<link rel="stylesheet" href="../../assets/styles.css">
+<style>
+.preview {max-width:850px;margin:0 auto;padding:24px 16px 50px;color:#202823}
+.preview h1 {font-size:clamp(1.7rem,5vw,2.5rem);margin:18px 0 8px}
+.preview section {margin:20px 0;border:1px solid #dad6ca;border-radius:16px;background:#fffdf8;padding:14px 16px}
+.preview h2 {margin:0}
+.preview ul {padding:0;margin:0;list-style:none}
+.preview li {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e5e1d9}
+.preview li:last-child {border:0}
+.preview li p {margin:0;line-height:1.6}
+.buttons {display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+.preview button {font:inherit;min-height:44px;padding:7px 12px;border:1px solid #455952;border-radius:10px;background:white;color:#1e3730;cursor:pointer}
+.preview button[data-file]:not([data-file$="-current"]) {background:#244e40;color:#fff}
+.preview button[aria-pressed="true"] {outline:3px solid #cf830d;outline-offset:2px}
+@media(max-width:630px){.preview li{align-items:flex-start;flex-direction:column}}
+</style>
+<script src="player.js?v=1" defer></script>
+</head>
+<body><main class="preview">
+<a href="../../">← 日本語学習トップ</a>
+<h1>日本語の音声を聞き比べる</h1>
+<p>かなの「今の音声」は教材の収録音声です。ほかの例では、お使いの端末の日本語読み上げが鳴ります。漫画のセリフは試聴用の例です。</p>
+<p id="status" role="status"></p>
+<button id="stop" type="button">停止</button>
+<audio id="player" preload="none"></audio>
+<section><h2>かな</h2><ul><li><p>し／シ</p><div class="buttons">
+<button type="button" data-file="shi-current">今の音声</button>
+<button type="button" data-file="shi">新しい音声</button>
+</div></li><li><p>つ／ツ</p><div class="buttons">
+<button type="button" data-file="tsu-current">今の音声</button>
+<button type="button" data-file="tsu">新しい音声</button>
+</div></li></ul></section><section><h2>漢字</h2><ul><li><p>一番</p><div class="buttons">
+<button type="button" data-speech="いちばん">今の音声</button>
+<button type="button" data-file="ichiban">新しい音声</button>
+</div></li><li><p>二月</p><div class="buttons">
+<button type="button" data-speech="にがつ">今の音声</button>
+<button type="button" data-file="nigatsu">新しい音声</button>
+</div></li></ul></section><section><h2>単語</h2><ul><li><p>わたし</p><div class="buttons">
+<button type="button" data-speech="わたし">今の音声</button>
+<button type="button" data-file="watashi">新しい音声</button>
+</div></li><li><p>ねこ</p><div class="buttons">
+<button type="button" data-speech="ねこ">今の音声</button>
+<button type="button" data-file="neko">新しい音声</button>
+</div></li></ul></section><section><h2>話し言葉</h2><ul><li><p>このプリン、めっちゃおいしい。</p><div class="buttons">
+<button type="button" data-speech="このプリン、めっちゃおいしい。">今の音声</button>
+<button type="button" data-file="pudding">新しい音声</button>
+</div></li><li><p>始発で会場入り？ さすがガチ勢。</p><div class="buttons">
+<button type="button" data-speech="始発で会場入り？ さすがガチ勢。">今の音声</button>
+<button type="button" data-file="gachizei">新しい音声</button>
+</div></li></ul></section><section><h2>文法・読解</h2><ul><li><p>雨だから、家にいます。</p><div class="buttons">
+<button type="button" data-speech="あめだから、いえにいます。">今の音声</button>
+<button type="button" data-file="kara">新しい音声</button>
+</div></li><li><p>明日は仕事がないから、薬を飲んで家で休みます。</p><div class="buttons">
+<button type="button" data-speech="あしたはしごとがないから、くすりをのんでいえでやすみます。">今の音声</button>
+<button type="button" data-file="ashita">新しい音声</button>
+</div></li></ul></section><section><h2>漫画</h2><ul><li><p>三回ノックして。……だれか、いる？</p><div class="buttons">
+<button type="button" data-speech="三回ノックして。……だれか、いる？">今の音声</button>
+<button type="button" data-file="knock">新しい音声</button>
+</div></li><li><p>えっ、昔のおすしって、今と違うの？</p><div class="buttons">
+<button type="button" data-speech="えっ、昔のおすしって、今と違うの？">今の音声</button>
+<button type="button" data-file="sushi">新しい音声</button>
+</div></li></ul></section>
+<footer>試聴音声は <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> の日本語音声（jf_alpha）で作成しました。</footer>
+</main></body>
+</html>
