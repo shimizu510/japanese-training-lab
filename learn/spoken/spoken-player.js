@@ -2,7 +2,7 @@
   const scriptUrl = document.currentScript.src;
   const spokenBase = new URL("audio/", scriptUrl);
   const kanaBase = new URL("../kana-audio/", scriptUrl);
-  const kanjiBase = new URL("../kanji-audio/", scriptUrl);
+  const readingBase = new URL("../kanji-audio/", scriptUrl);
   const voices = ["aivis", "voicevox"];
   const player = new Audio();
   player.preload = "none";
@@ -17,7 +17,13 @@
     player.pause();
   }
 
-  function kanjiKey(raw) {
+  // The same authored reading and voice share a single file with kanji cards.
+  // Drop usage notes, affix markers and alternative dictionary entries.
+  function vocabularyReading(text) {
+    return text.split(/[/;…]/, 1)[0].replace(/\([^)]*\)|[～〜]/g, "").trim();
+  }
+
+  function readingKey(raw) {
     // A final parenthesized kanji is an annotation in the authored N1 text.
     const spoken = raw.trim().replace(/[（(][\u3400-\u9fff][）)]$/u, "").trim();
     if (!spoken || spoken.length > 150) return "";
@@ -32,7 +38,9 @@
     play(item, voice, done) {
       const kana = /^kana_[ァ-ヺー]+$/.test(item);
       const kanji = item.startsWith("kanji_");
-      const key = kanji ? kanjiKey(item.slice(6))
+      const vocabulary = item.startsWith("vocab_");
+      const key = vocabulary ? readingKey(vocabularyReading(item.slice(6)))
+        : kanji ? readingKey(item.slice(6))
         : kana ? "kana-" + Array.from(item.slice(5), glyph => glyph.codePointAt(0).toString(16)).join("-")
         : /^spoken_\d{3}$/.test(item) ? item : "";
       if (!key || !voices[voice]) return false;
@@ -57,7 +65,7 @@
       };
       player.onerror = () => finish(false);
       timer = setTimeout(() => finish(false), 1800);
-      const url = new URL(`${key}-${voices[voice]}.mp3?v=1`, kanji ? kanjiBase : kana ? kanaBase : spokenBase).href;
+      const url = new URL(`${key}-${voices[voice]}.mp3?v=1`, (kanji || vocabulary) ? readingBase : kana ? kanaBase : spokenBase).href;
       try {
         player.volume = kana ? .65 : 1;
         if (player.src !== url) player.src = url;
