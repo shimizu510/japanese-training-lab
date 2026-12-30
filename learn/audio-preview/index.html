@@ -6,7 +6,7 @@
 <title>日本語の音声を聞き比べる | Japanese Training Lab</title>
 <link rel="stylesheet" href="../../assets/styles.css">
 <style>
-.preview {max-width:850px;margin:0 auto;padding:24px 16px 50px;color:#202823}
+.preview {max-width:1000px;margin:0 auto;padding:24px 16px 50px;color:#202823}
 .preview h1 {font-size:clamp(1.7rem,5vw,2.5rem);margin:18px 0 8px}
 .preview section {margin:20px 0;border:1px solid #dad6ca;border-radius:16px;background:#fffdf8;padding:14px 16px}
 .preview h2 {margin:0}
@@ -18,54 +18,29 @@
 .preview button {font:inherit;min-height:44px;padding:7px 12px;border:1px solid #455952;border-radius:10px;background:white;color:#1e3730;cursor:pointer}
 .preview button[data-file]:not([data-file$="-current"]) {background:#244e40;color:#fff}
 .preview button[aria-pressed="true"] {outline:3px solid #cf830d;outline-offset:2px}
-@media(max-width:630px){.preview li{align-items:flex-start;flex-direction:column}}
+@media(max-width:820px){.preview li{align-items:flex-start;flex-direction:column}}
 </style>
-<script src="player.js?v=1" defer></script>
+<script src="player.js?v=2" defer></script>
 </head>
 <body><main class="preview">
 <a href="../../">← 日本語学習トップ</a>
 <h1>日本語の音声を聞き比べる</h1>
-<p>かなの「今の音声」は教材の収録音声です。ほかの例では、お使いの端末の日本語読み上げが鳴ります。漫画のセリフは試聴用の例です。</p>
+<p>同じ例を現行音声と4種類の合成音声で聞き比べられます。かなの「現行」は教材の収録音声です。ほかの「現行」は端末の日本語読み上げです。漫画のセリフは試聴用です。</p>
 <p id="status" role="status"></p>
 <button id="stop" type="button">停止</button>
 <audio id="player" preload="none"></audio>
-<section><h2>かな</h2><ul><li><p>し／シ</p><div class="buttons">
-<button type="button" data-file="shi-current">今の音声</button>
-<button type="button" data-file="shi">新しい音声</button>
-</div></li><li><p>つ／ツ</p><div class="buttons">
-<button type="button" data-file="tsu-current">今の音声</button>
-<button type="button" data-file="tsu">新しい音声</button>
-</div></li></ul></section><section><h2>漢字</h2><ul><li><p>一番</p><div class="buttons">
-<button type="button" data-speech="いちばん">今の音声</button>
-<button type="button" data-file="ichiban">新しい音声</button>
-</div></li><li><p>二月</p><div class="buttons">
-<button type="button" data-speech="にがつ">今の音声</button>
-<button type="button" data-file="nigatsu">新しい音声</button>
-</div></li></ul></section><section><h2>単語</h2><ul><li><p>わたし</p><div class="buttons">
-<button type="button" data-speech="わたし">今の音声</button>
-<button type="button" data-file="watashi">新しい音声</button>
-</div></li><li><p>ねこ</p><div class="buttons">
-<button type="button" data-speech="ねこ">今の音声</button>
-<button type="button" data-file="neko">新しい音声</button>
-</div></li></ul></section><section><h2>話し言葉</h2><ul><li><p>このプリン、めっちゃおいしい。</p><div class="buttons">
-<button type="button" data-speech="このプリン、めっちゃおいしい。">今の音声</button>
-<button type="button" data-file="pudding">新しい音声</button>
-</div></li><li><p>始発で会場入り？ さすがガチ勢。</p><div class="buttons">
-<button type="button" data-speech="始発で会場入り？ さすがガチ勢。">今の音声</button>
-<button type="button" data-file="gachizei">新しい音声</button>
-</div></li></ul></section><section><h2>文法・読解</h2><ul><li><p>雨だから、家にいます。</p><div class="buttons">
-<button type="button" data-speech="あめだから、いえにいます。">今の音声</button>
-<button type="button" data-file="kara">新しい音声</button>
-</div></li><li><p>明日は仕事がないから、薬を飲んで家で休みます。</p><div class="buttons">
-<button type="button" data-speech="あしたはしごとがないから、くすりをのんでいえでやすみます。">今の音声</button>
-<button type="button" data-file="ashita">新しい音声</button>
-</div></li></ul></section><section><h2>漫画</h2><ul><li><p>三回ノックして。……だれか、いる？</p><div class="buttons">
-<button type="button" data-speech="三回ノックして。……だれか、いる？">今の音声</button>
-<button type="button" data-file="knock">新しい音声</button>
-</div></li><li><p>えっ、昔のおすしって、今と違うの？</p><div class="buttons">
-<button type="button" data-speech="えっ、昔のおすしって、今と違うの？">今の音声</button>
-<button type="button" data-file="sushi">新しい音声</button>
-</div></li></ul></section>
-<footer>試聴音声は <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> の日本語音声（jf_alpha）で作成しました。</footer>
+<section><h2>ひらがな</h2><ul><li><p>し</p><div class="buttons"><button type="button" data-file="shi-current">現行</button><button type="button" data-file="shi">Kokoro</button><button type="button" data-file="shi-aivis">AivisSpeech</button><button type="button" data-file="shi-voicevox">VOICEVOX</button><button type="button" data-file="shi-qwen">Qwen3-TTS</button></div></li><li><p>つ</p><div class="buttons"><button type="button" data-file="tsu-current">現行</button><button type="button" data-file="tsu">Kokoro</button><button type="button" data-file="tsu-aivis">AivisSpeech</button><button type="button" data-file="tsu-voicevox">VOICEVOX</button><button type="button" data-file="tsu-qwen">Qwen3-TTS</button></div></li></ul></section>
+<section><h2>カタカナ</h2><ul><li><p>シ</p><div class="buttons"><button type="button" data-file="shi-current">現行</button><button type="button" data-file="shi">Kokoro</button><button type="button" data-file="shi-kata-aivis">AivisSpeech</button><button type="button" data-file="shi-kata-voicevox">VOICEVOX</button><button type="button" data-file="shi-kata-qwen">Qwen3-TTS</button></div></li><li><p>ツ</p><div class="buttons"><button type="button" data-file="tsu-current">現行</button><button type="button" data-file="tsu">Kokoro</button><button type="button" data-file="tsu-kata-aivis">AivisSpeech</button><button type="button" data-file="tsu-kata-voicevox">VOICEVOX</button><button type="button" data-file="tsu-kata-qwen">Qwen3-TTS</button></div></li></ul></section>
+<section><h2>漢字</h2><ul><li><p>一番</p><div class="buttons"><button type="button" data-speech="いちばん">現行</button><button type="button" data-file="ichiban">Kokoro</button><button type="button" data-file="ichiban-aivis">AivisSpeech</button><button type="button" data-file="ichiban-voicevox">VOICEVOX</button><button type="button" data-file="ichiban-qwen">Qwen3-TTS</button></div></li><li><p>二月</p><div class="buttons"><button type="button" data-speech="にがつ">現行</button><button type="button" data-file="nigatsu">Kokoro</button><button type="button" data-file="nigatsu-aivis">AivisSpeech</button><button type="button" data-file="nigatsu-voicevox">VOICEVOX</button><button type="button" data-file="nigatsu-qwen">Qwen3-TTS</button></div></li></ul></section>
+<section><h2>単語</h2><ul><li><p>わたし</p><div class="buttons"><button type="button" data-speech="わたし">現行</button><button type="button" data-file="watashi">Kokoro</button><button type="button" data-file="watashi-aivis">AivisSpeech</button><button type="button" data-file="watashi-voicevox">VOICEVOX</button><button type="button" data-file="watashi-qwen">Qwen3-TTS</button></div></li><li><p>ねこ</p><div class="buttons"><button type="button" data-speech="ねこ">現行</button><button type="button" data-file="neko">Kokoro</button><button type="button" data-file="neko-aivis">AivisSpeech</button><button type="button" data-file="neko-voicevox">VOICEVOX</button><button type="button" data-file="neko-qwen">Qwen3-TTS</button></div></li></ul></section>
+<section><h2>話し言葉</h2><ul><li><p>このプリン、めっちゃおいしい。</p><div class="buttons"><button type="button" data-speech="このプリン、めっちゃおいしい。">現行</button><button type="button" data-file="pudding">Kokoro</button><button type="button" data-file="pudding-aivis">AivisSpeech</button><button type="button" data-file="pudding-voicevox">VOICEVOX</button><button type="button" data-file="pudding-qwen">Qwen3-TTS</button></div></li><li><p>始発で会場入り？ さすがガチ勢。</p><div class="buttons"><button type="button" data-speech="始発で会場入り？ さすがガチ勢。">現行</button><button type="button" data-file="gachizei">Kokoro</button><button type="button" data-file="gachizei-aivis">AivisSpeech</button><button type="button" data-file="gachizei-voicevox">VOICEVOX</button><button type="button" data-file="gachizei-qwen">Qwen3-TTS</button></div></li></ul></section>
+<section><h2>文法・読解</h2><ul><li><p>雨だから、家にいます。</p><div class="buttons"><button type="button" data-speech="あめだから、いえにいます。">現行</button><button type="button" data-file="kara">Kokoro</button><button type="button" data-file="kara-aivis">AivisSpeech</button><button type="button" data-file="kara-voicevox">VOICEVOX</button><button type="button" data-file="kara-qwen">Qwen3-TTS</button></div></li><li><p>明日は仕事がないから、薬を飲んで家で休みます。</p><div class="buttons"><button type="button" data-speech="あしたはしごとがないから、くすりをのんでいえでやすみます。">現行</button><button type="button" data-file="ashita">Kokoro</button><button type="button" data-file="ashita-aivis">AivisSpeech</button><button type="button" data-file="ashita-voicevox">VOICEVOX</button><button type="button" data-file="ashita-qwen">Qwen3-TTS</button></div></li></ul></section>
+<section><h2>漫画</h2><ul><li><p>三回ノックして。……だれか、いる？</p><div class="buttons"><button type="button" data-speech="三回ノックして。……だれか、いる？">現行</button><button type="button" data-file="knock">Kokoro</button><button type="button" data-file="knock-aivis">AivisSpeech</button><button type="button" data-file="knock-voicevox">VOICEVOX</button><button type="button" data-file="knock-qwen">Qwen3-TTS</button></div></li><li><p>えっ、昔のおすしって、今と違うの？</p><div class="buttons"><button type="button" data-speech="えっ、昔のおすしって、今と違うの？">現行</button><button type="button" data-file="sushi">Kokoro</button><button type="button" data-file="sushi-aivis">AivisSpeech</button><button type="button" data-file="sushi-voicevox">VOICEVOX</button><button type="button" data-file="sushi-qwen">Qwen3-TTS</button></div></li></ul></section>
+<footer>
+<a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro（jf_alpha）</a> ·
+<a href="https://hub.aivis-project.com/aivm-models/a59cb814-0083-4369-8542-f51a29e72af7">AivisSpeech: まお</a> ·
+<a href="https://voicevox.hiroshiba.jp/product/shikoku_metan/">VOICEVOX:四国めたん</a> ·
+<a href="https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice">Qwen3-TTS（Ono Anna）</a>
+</footer>
 </main></body>
 </html>
