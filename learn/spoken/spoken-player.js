@@ -39,7 +39,9 @@
       const kana = /^kana_[ァ-ヺー]+$/.test(item);
       const kanji = item.startsWith("kanji_");
       const vocabulary = item.startsWith("vocab_");
+      const grammar = item.startsWith("grammar_");
       const key = vocabulary ? readingKey(vocabularyReading(item.slice(6)))
+        : grammar ? readingKey(item.slice(8))
         : kanji ? readingKey(item.slice(6))
         : kana ? "kana-" + Array.from(item.slice(5), glyph => glyph.codePointAt(0).toString(16)).join("-")
         : /^spoken_\d{3}$/.test(item) ? item : "";
@@ -65,7 +67,7 @@
       };
       player.onerror = () => finish(false);
       timer = setTimeout(() => finish(false), 1800);
-      const url = new URL(`${key}-${voices[voice]}.mp3?v=1`, (kanji || vocabulary) ? readingBase : kana ? kanaBase : spokenBase).href;
+      const url = new URL(`${key}-${voices[voice]}.mp3?v=1`, (kanji || vocabulary || grammar) ? readingBase : kana ? kanaBase : spokenBase).href;
       try {
         player.volume = kana ? .65 : 1;
         if (player.src !== url) player.src = url;
