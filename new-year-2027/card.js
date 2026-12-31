@@ -629,8 +629,13 @@ function startCard() {
     if (shareLanguage.value) data.set('share-lang', locale);
     url.search = '?v=6';
     url.hash = data.toString();
-    const greeting = [newYearGreetingHeading(locale, from), tapSheepPrompt[locale], locale !== 'en' && tapSheepPrompt.en]
-      .filter(Boolean).join('\n');
+    const salutation = newYearGreetings[locale][0];
+    const greeting = [
+      newYearGreetingHeading(locale, from),
+      locale === 'ja' ? salutation.replace(/！$/, '😊') : salutation + ' 😊',
+      tapSheepPrompt[locale],
+      locale !== 'en' && tapSheepPrompt.en,
+    ].filter(Boolean).join('\n');
     return { url: url.href, greeting, text: greeting + '\n' + url.href };
   }
 
