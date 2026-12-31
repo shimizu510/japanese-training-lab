@@ -258,7 +258,7 @@ function startCard() {
   const wishStorageKey = () => 'dramap.newYear2027.wish.' + outgoingLanguage();
   const defaultWish = () => newYearGreetings[outgoingLanguage()][1];
 
-  const wishLimit = 96;
+  const wishLimit = 288;
   const segmenter = typeof Intl.Segmenter === 'function'
     ? new Intl.Segmenter(language, { granularity: 'grapheme' }) : null;
 
