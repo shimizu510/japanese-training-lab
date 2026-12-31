@@ -235,9 +235,17 @@ function startCard() {
   const wishStorageKey = () => 'dramap.newYear2027.wish.' + outgoingLanguage();
   const defaultWish = () => newYearGreetings[outgoingLanguage()][1];
 
+  const wishLimit = 96;
+  const segmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(language, { granularity: 'grapheme' }) : null;
+
+  function wishCharacters(text) {
+    return segmenter ? Array.from(segmenter.segment(text), part => part.segment) : Array.from(text);
+  }
+
   function cleanWish(value) {
     const text = (value || '').replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/g, ' ').trim();
-    return Array.from(text).slice(0, 48).join('');
+    return wishCharacters(text).slice(0, wishLimit).join('');
   }
 
   if (!daily) {
@@ -250,6 +258,39 @@ function startCard() {
     }
     shareLanguage.hidden = false;
 
+    const remaining = byId('wish-remaining');
+    const remainingLabel = {
+      ja: '残り{n}文字', en: '{n} characters left', ko: '남은 글자 수 {n}자',
+      zh: '还可输入{n}字', 'zh-Hant': '還可輸入{n}字', id: 'Sisa {n} karakter',
+      es: 'Quedan {n} caracteres', fr: '{n} caractères restants', it: '{n} caratteri rimasti',
+      pt: 'Restam {n} caracteres', vi: 'Còn {n} ký tự', th: 'เหลือ {n} ตัวอักษร',
+      de: 'Noch {n} Zeichen',
+    };
+    let composing = false;
+    let compositionEnded = -Infinity;
+
+    function resizeWish() {
+      wishInput.style.height = 'auto';
+      wishInput.style.height = wishInput.scrollHeight + 'px';
+    }
+
+    function updateWish() {
+      const characters = wishCharacters(wishInput.value);
+      if (!composing && characters.length > wishLimit) {
+        // Keep the text after the caret when inserting into an existing message.
+        const end = wishInput.selectionEnd;
+        const suffix = wishInput.value.slice(end);
+        const prefix = wishCharacters(wishInput.value.slice(0, end));
+        const keep = Math.max(0, prefix.length - (characters.length - wishLimit));
+        const start = prefix.slice(0, keep).join('');
+        wishInput.value = start + suffix;
+        wishInput.setSelectionRange(start.length, start.length);
+      }
+      const left = Math.max(0, wishLimit - characters.length);
+      remaining.value = (remainingLabel[language] || remainingLabel.en).replace('{n}', left);
+      resizeWish();
+    }
+
     function loadWish() {
       let previousWish;
       try { previousWish = cleanWish(localStorage.getItem(wishStorageKey())); } catch {}
@@ -258,27 +299,79 @@ function startCard() {
       wishInput.lang = outgoingLanguage();
       wishInput.setAttribute('aria-label', editNewYearWish[language]);
       feedback.hidden = copyLink.hidden = true;
+      updateWish();
     }
+    byId('wish-editor').hidden = false;
     loadWish();
     shareLanguage.addEventListener('change', loadWish);
+    // The form starts hidden and its width also changes between card modes.
+    let lastWidth = 0;
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width !== lastWidth) {
+        lastWidth = entry.contentRect.width;
+        resizeWish();
+      }
+    }).observe(wishInput);
 
-    wishInput.addEventListener('input', () => {
+    function saveWish() {
+      updateWish();
+      if (composing) return;
       const wish = cleanWish(wishInput.value);
       try {
         if (wish && wish !== defaultWish()) localStorage.setItem(wishStorageKey(), wish);
         else localStorage.removeItem(wishStorageKey());
       } catch {}
       feedback.hidden = copyLink.hidden = true;
+    }
+    wishInput.addEventListener('input', saveWish);
+    wishInput.addEventListener('compositionstart', () => { composing = true; });
+    wishInput.addEventListener('compositionend', event => {
+      composing = false;
+      compositionEnded = event.timeStamp;
+      saveWish();
     });
     wishInput.addEventListener('blur', () => {
       if (!cleanWish(wishInput.value)) wishInput.value = defaultWish();
+      updateWish();
     });
-    wishInput.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' || event.isComposing) return;
+    function finishWish(event) {
       event.preventDefault();
-      wishInput.blur();
+      // Safari can end composition immediately before reporting the same Enter.
+      if (!composing && !event.isComposing && event.timeStamp - compositionEnded > 50) wishInput.blur();
+    }
+    wishInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !composing && !event.isComposing && event.keyCode !== 229) finishWish(event);
     });
-    byId('wish-editor').hidden = false;
+    wishInput.addEventListener('beforeinput', event => {
+      if (event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph') finishWish(event);
+    });
+    // Keep pasted paragraphs consistent with the single paragraph used in gift links.
+    wishInput.addEventListener('paste', event => {
+      const text = event.clipboardData?.getData('text/plain');
+      if (!text || !/[\r\n]/.test(text)) return;
+      event.preventDefault();
+      wishInput.setRangeText(text.replace(/\r\n?|\n/g, ' '), wishInput.selectionStart, wishInput.selectionEnd, 'end');
+      saveWish();
+    });
+
+    function moveToEnd() {
+      const end = wishInput.value.length;
+      wishInput.setSelectionRange(end, end);
+    }
+    let openingEditor = false;
+    wishInput.addEventListener('pointerdown', () => {
+      openingEditor = document.activeElement !== wishInput;
+    });
+    wishInput.addEventListener('focus', moveToEnd);
+    wishInput.addEventListener('click', () => {
+      if (openingEditor) moveToEnd();
+      openingEditor = false;
+    });
+    byId('wish-editor').querySelector('label').addEventListener('click', event => {
+      event.preventDefault();
+      wishInput.focus();
+      moveToEnd();
+    });
   }
 
   function nickname(value) {

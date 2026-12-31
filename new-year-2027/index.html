@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="羊をタップしてみて！ · Tap the sheep!">
 <title>新年のご挨拶</title>
-<link rel="stylesheet" href="card.css?v=20261227-13">
+<link rel="stylesheet" href="card.css?v=20261231-16">
 <script src="fortune-details.js?v=20261225-14" defer></script>
 <script src="fortune-device.js?v=20261225-15" defer></script>
 <script src="fortune-european.js?v=2" defer></script>
@@ -27,7 +27,7 @@
 <script src="fortune-profile-copy.js?v=20261225-19" defer></script>
 <script src="fortune-annual-reading.js?v=2" defer></script>
 <script src="new-year-greetings.js?v=6" defer></script>
-<script src="card.js?v=20261227-14" defer></script>
+<script src="card.js?v=20261231-16" defer></script>
 </head>
 <body>
 <a class="lab-home" href="https://shimizu510.github.io/japanese-training-lab/">← Japanese Training Lab</a>
@@ -61,8 +61,9 @@
 </section>
 <form id="send" hidden>
 <div id="wish-editor" hidden>
-<input id="share-wish" type="text" maxlength="48" autocomplete="off" enterkeyhint="done" dir="auto">
-<span aria-hidden="true">✎</span>
+<textarea id="share-wish" rows="1" autocomplete="off" enterkeyhint="done" dir="auto" aria-describedby="wish-remaining"></textarea>
+<label for="share-wish" aria-hidden="true">✎</label>
+<output id="wish-remaining" for="share-wish"></output>
 </div>
 <div class="send-row">
 <input id="name" maxlength="32" autocomplete="off" enterkeyhint="send" dir="auto">
