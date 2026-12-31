@@ -676,61 +676,55 @@ function startCard() {
     feedback.hidden = false;
   }
 
-  const lineHelp = byId('line-help');
-  const lineGuide = byId('line-guide');
-  const lineText = byId('line-text');
-  const lineCopy = byId('line-copy');
-  const [lineTitle, pasteInstructions] = lineSharingHelp[language] || lineSharingHelp.en;
-  lineHelp.querySelector('summary').textContent = lineTitle;
-  lineCopy.textContent = local('Copy message', '文面をコピー');
-  lineHelp.hidden = inApp;
+  // Only opt in for TikTok identifiers. Generic WebViews and other ByteDance
+  // apps can use the same browser engine but still support the direct LINE link.
+  const inTikTok = /TikTok|musical_ly|com\.zhiliaoapp\.musically|\btrill(?:\b|_)/i.test(navigator.userAgent);
+  const shareFromTikTok = !inApp && !daily && inTikTok ? setupTikTokLine() : null;
 
-  function resetLineHelp() {
-    lineHelp.open = false;
-    lineGuide.textContent = pasteInstructions;
-    lineText.hidden = true;
-    lineText.value = '';
-  }
-  resetLineHelp();
-  byId('send').addEventListener('input', resetLineHelp);
-  shareLanguage.addEventListener('change', resetLineHelp);
-  lineCopy.onclick = async () => {
-    // The result screen's regular copy button copies the fortune, not the gift.
-    const copied = await writeClipboard(message().text, lineText, lineCopy);
-    lineGuide.textContent = copied
-      ? local('Message and link copied ♡', 'メッセージとリンクをコピーしました ♡') + ' ' + pasteInstructions
-      : local('Copy the message below.', '下のメッセージをコピーしてください。') + ' ' + pasteInstructions;
-    lineHelp.scrollIntoView({ block: 'nearest' });
-  };
+  function setupTikTokLine() {
+    const lineHelp = byId('line-help');
+    const lineGuide = byId('line-guide');
+    const lineText = byId('line-text');
+    const lineCopy = byId('line-copy');
+    const [lineTitle, pasteInstructions] = lineSharingHelp[language] || lineSharingHelp.en;
+    lineHelp.querySelector('summary').textContent = lineTitle;
+    lineCopy.textContent = local('Copy message', '文面をコピー');
+    lineHelp.hidden = false;
 
-  // LINE's own browser handles its share link directly. TikTok may instead
-  // open the line.me landing page and block its handoff to the installed app.
-  const ua = navigator.userAgent;
-  const tikTok = /TikTok|musical_ly|BytedanceWebview|trill|Aweme|TTWebView/i.test(ua);
-  const webView = /; wv\)/i.test(ua) ||
-    (/iPhone|iPad|iPod/i.test(ua) && /AppleWebKit/i.test(ua) && !/Safari/i.test(ua));
-  const useShareSheet = !/Line\//i.test(ua) && (tikTok || webView);
-
-  async function shareLine(text) {
-    if (!useShareSheet) {
-      location.href = 'https://line.me/R/share?text=' + encodeURIComponent(text);
-      return;
+    function resetLineHelp() {
+      lineHelp.open = false;
+      lineGuide.textContent = pasteInstructions;
+      lineText.hidden = true;
+      lineText.value = '';
     }
-
-    // Keep a way back to the full message even if the WebView silently ignores share().
     resetLineHelp();
-    lineHelp.open = true;
-    if (navigator.share) {
-      try {
-        // One text item keeps the greeting and complete gift fragment together in LINE.
-        await navigator.share({ text });
-        return;
-      } catch {
-        // Cancellation and blocked sharing both leave copying as an explicit choice.
+    byId('send').addEventListener('input', resetLineHelp);
+    shareLanguage.addEventListener('change', resetLineHelp);
+    lineCopy.onclick = async () => {
+      // The result screen's regular copy button copies the fortune, not the gift.
+      const copied = await writeClipboard(message().text, lineText, lineCopy);
+      lineGuide.textContent = copied
+        ? local('Message and link copied ♡', 'メッセージとリンクをコピーしました ♡') + ' ' + pasteInstructions
+        : local('Copy the message below.', '下のメッセージをコピーしてください。') + ' ' + pasteInstructions;
+      lineHelp.scrollIntoView({ block: 'nearest' });
+    };
+
+    return async function shareFromTikTok(text) {
+      // Keep a way back to the full message even if the WebView silently ignores share().
+      resetLineHelp();
+      lineHelp.open = true;
+      if (navigator.share) {
+        try {
+          // One text item keeps the greeting and complete gift fragment together in LINE.
+          await navigator.share({ text });
+          return;
+        } catch {
+          // Cancellation and blocked sharing both leave copying as an explicit choice.
+        }
       }
-    }
-    lineCopy.focus({ preventScroll: true });
-    lineHelp.scrollIntoView({ block: 'nearest' });
+      lineCopy.focus({ preventScroll: true });
+      lineHelp.scrollIntoView({ block: 'nearest' });
+    };
   }
 
   async function share(channel, copyOnly = false) {
@@ -751,7 +745,11 @@ function startCard() {
       location.href = 'https://wa.me/?text=' + encodeURIComponent(text);
       return;
     }
-    if (channel === 'line') return shareLine(text);
+    if (channel === 'line') {
+      if (shareFromTikTok) return shareFromTikTok(text);
+      location.href = 'https://line.me/R/share?text=' + encodeURIComponent(text);
+      return;
+    }
     if (navigator.share) {
       try {
         await navigator.share({ text: greeting, url });
