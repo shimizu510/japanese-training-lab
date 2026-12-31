@@ -88,6 +88,23 @@ const shareLanguageNames = {
   vi: 'Tiếng Việt', th: 'ไทย', de: 'Deutsch',
 };
 
+// Instructions belong to the person composing the card, independent of the gift language.
+const lineSharingHelp = {
+  ja: ['LINEが開かないとき', '文面とリンクをコピーして、LINEを開き、トークに貼り付けてください。'],
+  en: ['If LINE won’t open', 'Copy the message and link, then open LINE and paste them into a chat.'],
+  ko: ['LINE이 열리지 않나요?', '메시지와 링크를 복사한 후 LINE을 열고 대화방에 붙여넣으세요.'],
+  zh: ['无法打开 LINE？', '复制消息和链接，然后打开 LINE，粘贴到聊天中。'],
+  'zh-Hant': ['無法開啟 LINE？', '複製訊息和連結，再開啟 LINE，貼到聊天室。'],
+  id: ['LINE tidak terbuka?', 'Salin pesan dan tautan, lalu buka LINE dan tempelkan di obrolan.'],
+  es: ['¿No se abre LINE?', 'Copia el mensaje y el enlace, abre LINE y pégalos en un chat.'],
+  fr: ['LINE ne s’ouvre pas ?', 'Copie le message et le lien, puis ouvre LINE et colle-les dans une discussion.'],
+  it: ['LINE non si apre?', 'Copia il messaggio e il link, poi apri LINE e incollali in una chat.'],
+  pt: ['O LINE não abre?', 'Copie a mensagem e o link, abra o LINE e cole na conversa.'],
+  vi: ['Không mở được LINE?', 'Sao chép lời nhắn và liên kết, sau đó mở LINE và dán vào cuộc trò chuyện.'],
+  th: ['เปิด LINE ไม่ได้ใช่ไหม', 'คัดลอกข้อความและลิงก์ แล้วเปิด LINE และวางในแชต'],
+  de: ['LINE öffnet sich nicht?', 'Kopiere die Nachricht und den Link, öffne LINE und füge beides in einen Chat ein.'],
+};
+
 const tapSheepPrompt = {
   ja: '羊をタップしてみて！',
   en: 'Tap the sheep!',

@@ -115,6 +115,27 @@ textarea { width: 100%; }
 #benefits li { display: flex; gap: .5rem; margin-block: .35rem; }
 #benefits li::before { content: "✓"; font-weight: bold; color: #ffda82; }
 #feedback { font-size: .9rem; }
+#line-help { margin-top: .25rem; color: #ffeca9; font-size: .88rem; }
+#line-help summary { padding: .55rem; cursor: pointer; text-decoration: underline; }
+#line-help[open] {
+  background: #18284e;
+  border: 1px solid #ffdb8270;
+  border-radius: .85rem;
+  padding: 0 .8rem .8rem;
+  scroll-margin-block: .75rem;
+}
+#line-guide { color: #fff9e8; line-height: 1.5; }
+#line-copy {
+  margin-top: .6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem;
+  border-radius: .65rem;
+  font-weight: 750;
+  color: #063a26;
+  background: #88edac;
+}
+#line-text { margin-top: .6rem; font-size: 1rem; user-select: text; -webkit-user-select: text; }
 @media (max-height: 700px) {
   #card[data-mode="ready"] header { top: 8%; }
   #card[data-mode="ready"] h1 { font-size: 1.2rem; }

@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="羊をタップしてみて！ · Tap the sheep!">
 <title>新年のご挨拶</title>
-<link rel="stylesheet" href="card.css?v=20261231-16">
+<link rel="stylesheet" href="card.css?v=20270101-17">
 <script src="fortune-details.js?v=20261225-14" defer></script>
 <script src="fortune-device.js?v=20261225-15" defer></script>
 <script src="fortune-european.js?v=2" defer></script>
@@ -26,8 +26,8 @@
 <script src="fortune-translations.js?v=4" defer></script>
 <script src="fortune-profile-copy.js?v=20261225-19" defer></script>
 <script src="fortune-annual-reading.js?v=2" defer></script>
-<script src="new-year-greetings.js?v=8" defer></script>
-<script src="card.js?v=20261231-22" defer></script>
+<script src="new-year-greetings.js?v=9" defer></script>
+<script src="card.js?v=20270101-23" defer></script>
 </head>
 <body>
 <a class="lab-home" href="https://shimizu510.github.io/japanese-training-lab/">← Japanese Training Lab</a>
@@ -70,6 +70,12 @@
 <button id="line" type="submit"></button>
 <button id="whatsapp" type="button">WhatsApp</button>
 </div>
+<details id="line-help" hidden>
+<summary></summary>
+<p id="line-guide" role="status"></p>
+<button id="line-copy" type="button"></button>
+<textarea id="line-text" readonly hidden rows="4" dir="auto" aria-labelledby="line-guide"></textarea>
+</details>
 <button id="secondary" class="text-button" type="button"></button>
 <button id="copy" class="text-button" type="button"></button>
 <select id="share-language" hidden></select>
