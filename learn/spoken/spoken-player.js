@@ -4,6 +4,7 @@
   const kanaBase = new URL("../kana-audio/", scriptUrl);
   const readingBase = new URL("../kanji-audio/", scriptUrl);
   const mangaBase = new URL("../manga-audio/", scriptUrl);
+  const guidanceBase = new URL("../english-guidance/", scriptUrl);
   const voices = ["aivis", "voicevox"];
   const player = new Audio();
   player.preload = "none";
@@ -28,21 +29,29 @@
     // A final parenthesized kanji is an annotation in the authored N1 text.
     const spoken = raw.trim().replace(/[（(][\u3400-\u9fff][）)]$/u, "").trim();
     if (!spoken || spoken.length > 150) return "";
+    return "kanji-" + textHash(spoken);
+  }
+
+  function textHash(spoken) {
     let hash = 2166136261;
     for (let i = 0; i < spoken.length; i++)
       hash = Math.imul(hash ^ spoken.charCodeAt(i), 16777619);
-    return "kanji-" + (hash >>> 0).toString(16).padStart(8, "0");
+    return (hash >>> 0).toString(16).padStart(8, "0");
   }
 
   window.learningSpokenCardAudio = {
     stop,
+    cancelGuidance() { if (active?.guidance) stop(); },
     play(item, voice, done) {
       const kana = /^kana_[ァ-ヺー]+$/.test(item);
       const kanji = item.startsWith("kanji_");
       const vocabulary = item.startsWith("vocab_");
       const manga = /^manga-(?:foundation|n[1-5])-(?:[0-4]|answer)-\d{2}$/.test(item);
       const grammar = item.startsWith("grammar_");
-      const key = manga ? item
+      const guidance = item.startsWith("guidance_");
+      const line = guidance ? item.slice(9).trim() : "";
+      const key = guidance ? (line && line.length <= 240 ? "guidance-" + textHash(line) : "")
+        : manga ? item
         : vocabulary ? readingKey(vocabularyReading(item.slice(6)))
         : grammar ? readingKey(item.slice(8))
         : kanji ? readingKey(item.slice(6))
@@ -53,7 +62,7 @@
       if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending)
         window.speechSynthesis.cancel();
 
-      const request = {};
+      const request = { guidance };
       active = request;
       const finish = success => {
         if (active !== request) return;
@@ -70,7 +79,9 @@
       };
       player.onerror = () => finish(false);
       timer = setTimeout(() => finish(false), 1800);
-      const url = new URL(`${key}-${voices[voice]}.mp3?v=1`, manga ? mangaBase : (kanji || vocabulary || grammar) ? readingBase : kana ? kanaBase : spokenBase).href;
+      const file = guidance ? `${key}.mp3?v=1` : `${key}-${voices[voice]}.mp3?v=1`;
+      const directory = guidance ? guidanceBase : manga ? mangaBase : (kanji || vocabulary || grammar) ? readingBase : kana ? kanaBase : spokenBase;
+      const url = new URL(file, directory).href;
       try {
         player.volume = kana ? .65 : 1;
         if (player.src !== url) player.src = url;
