@@ -631,7 +631,7 @@ function startCard() {
     url.hash = data.toString();
     const salutation = newYearGreetings[locale][0];
     const greeting = [
-      newYearGreetingHeading(locale, from),
+      `🎊 ${newYearGreetingHeading(locale, from)} ♪`,
       locale === 'ja' ? salutation.replace(/！$/, '😊') : salutation + ' 😊',
       tapSheepPrompt[locale],
       locale !== 'en' && tapSheepPrompt.en,
