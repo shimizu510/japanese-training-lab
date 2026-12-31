@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Japanese manga with audio | Japanese Training Lab</title>
+  <script defer src="../../../assets/study-language-handoff.js?v=20261214-id3"></script>
+  <script defer src="../../../assets/study-language.js?v=20261222-id82"></script>
+  <script defer src="../../../assets/learning-loading.js?v=1"></script>
+  <script defer src="../../spoken/spoken-player.js?v=6"></script>
+  <style>
+    body { margin: 0; background: #f8f5ee; color: #1d2524; font: 1rem/1.45 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 48rem); margin: 1.4rem auto; text-align: center; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
+    h1 { font-size: clamp(1.4rem, 4vw, 2.1rem); margin: 1rem 0 .6rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0 0 1rem; }
+    nav a, header a { border: 1px solid #cbc7ba; border-radius: 1rem; padding: .35rem .75rem; color: #253531; background: #fffdf7; text-decoration: none; }
+    nav a[aria-current] { background: #34336d; color: white; border-color: #34336d; }
+    #player { position: relative; width: min(100%, 460px); margin: 0 auto; background: white; border-radius: 1.6rem; border: 8px solid #23312d; overflow: hidden; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 9/16; }
+    #loading { position: absolute; inset: 0; display: grid; place-content: center; background: #fff; }
+    #loading[hidden] { display: none; }
+    footer { margin-top: 1rem; font-size: .9rem; }
+    a:focus-visible { outline: 3px solid #5856d6; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+<main>
+  <header><a href="../">← Manga reader</a><a href="../../../">Japanese Training Lab</a></header>
+  <h1>Japanese manga with audio</h1>
+  <nav aria-label="Manga levels">
+    <a href="?course=foundation_manga&amp;autostart=1">Foundation</a>
+    <a href="?course=n5_manga&amp;autostart=1">N5</a>
+    <a href="?course=n4_manga&amp;autostart=1">N4</a>
+    <a href="?course=n3_manga&amp;autostart=1">N3</a>
+    <a href="?course=n2_manga&amp;autostart=1">N2</a>
+    <a href="?course=n1_manga&amp;autostart=1">N1</a>
+  </nav>
+  <div id="player">
+    <canvas id="unity-canvas" width="540" height="960" tabindex="0" aria-label="Japanese manga lesson"></canvas>
+    <div id="loading" role="status"><span data-learning-loading>Loading lesson…</span><progress max="1"></progress></div>
+  </div>
+  <footer><a href="https://hub.aivis-project.com/aivm-models/a59cb814-0083-4369-8542-f51a29e72af7" lang="ja" data-user-text>AivisSpeech: まお</a> · <a href="https://voicevox.hiroshiba.jp/product/shikoku_metan/" lang="ja" data-user-text>VOICEVOX:四国めたん</a></footer>
+</main>
+<script>
+  (() => {
+    const url = new URL(location.href);
+    let course = url.searchParams.get("course");
+    if (!/^(foundation|n[1-5])_manga$/.test(course || "")) course = "n5_manga";
+    url.searchParams.set("course", course);
+    url.searchParams.set("autostart", "1");
+    if (url.href !== location.href) history.replaceState(null, "", url);
+    for (const link of document.querySelectorAll("nav a")) {
+      if (new URL(link.href).searchParams.get("course") === course) link.setAttribute("aria-current", "page");
+    }
+    const version = "manga-card-voices-v1";
+    const build = "../../hiragana/Build/";
+    const loading = document.querySelector("#loading");
+    const canvas = document.querySelector("#unity-canvas");
+    const loader = document.createElement("script");
+    const fail = () => { loading.textContent = "The manga lesson could not start. Reload the page to try again."; };
+    loader.src = build + "webgl.loader.js?v=" + version;
+    loader.onerror = fail;
+    loader.onload = () => createUnityInstance(canvas, {
+      dataUrl: build + "webgl.data?v=" + version,
+      frameworkUrl: build + "webgl.framework.js?v=" + version,
+      codeUrl: build + "webgl.wasm?v=" + version,
+      streamingAssetsUrl: "../../hiragana/StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "Learn Japanese",
+      productVersion: "1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, amount => { loading.querySelector("progress").value = amount; })
+      .then(() => { loading.hidden = true; })
+      .catch(fail);
+    document.body.append(loader);
+  })();
+</script>
+</body>
+</html>
