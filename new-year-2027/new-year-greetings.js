@@ -104,18 +104,21 @@ const tapSheepPrompt = {
   de: 'Tippe auf das Schäfchen!',
 };
 
-const newYearGreetingHeading = {
-  ja: '新年のご挨拶',
-  en: 'New Year greetings',
-  ko: '새해 인사',
-  zh: '新年问候',
-  'zh-Hant': '新年問候',
-  id: 'Salam Tahun Baru',
-  es: 'Saludos de Año Nuevo',
-  fr: 'Vœux de Nouvel An',
-  it: 'Auguri di buon anno',
-  pt: 'Saudações de Ano Novo',
-  vi: 'Lời chúc năm mới',
-  th: 'คำอวยพรปีใหม่',
-  de: 'Neujahrsgrüße',
-};
+function newYearGreetingHeading(locale, from) {
+  const headings = {
+    ja: from ? `${from}からの新年のご挨拶` : '新年のご挨拶',
+    en: from ? `New Year greetings from ${from}` : 'New Year greetings',
+    ko: from ? `${from} 님이 보낸 새해 인사` : '새해 인사',
+    zh: from ? `来自${from}的新年问候` : '新年问候',
+    'zh-Hant': from ? `來自${from}的新年問候` : '新年問候',
+    id: from ? `Salam Tahun Baru dari ${from}` : 'Salam Tahun Baru',
+    es: from ? `Saludos de Año Nuevo de ${from}` : 'Saludos de Año Nuevo',
+    fr: from ? `Vœux de Nouvel An de la part de ${from}` : 'Vœux de Nouvel An',
+    it: from ? `Auguri di buon anno da ${from}` : 'Auguri di buon anno',
+    pt: from ? `Saudações de Ano Novo de ${from}` : 'Saudações de Ano Novo',
+    vi: from ? `Lời chúc năm mới từ ${from}` : 'Lời chúc năm mới',
+    th: from ? `คำอวยพรปีใหม่จาก ${from}` : 'คำอวยพรปีใหม่',
+    de: from ? `Neujahrsgrüße von ${from}` : 'Neujahrsgrüße',
+  };
+  return headings[locale] || headings.en;
+}

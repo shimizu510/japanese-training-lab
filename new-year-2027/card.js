@@ -629,7 +629,7 @@ function startCard() {
     if (shareLanguage.value) data.set('share-lang', locale);
     url.search = '?v=6';
     url.hash = data.toString();
-    const greeting = [newYearGreetingHeading[locale], tapSheepPrompt[locale], locale !== 'en' && tapSheepPrompt.en]
+    const greeting = [newYearGreetingHeading(locale, from), tapSheepPrompt[locale], locale !== 'en' && tapSheepPrompt.en]
       .filter(Boolean).join('\n');
     return { url: url.href, greeting, text: greeting + '\n' + url.href };
   }
