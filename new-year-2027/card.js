@@ -192,7 +192,11 @@ if (inSeason || inApp || localPreview) {
 
 function startCard() {
   byId('card').classList.toggle('daily-result', daily);
+  // Only TikTok changes the playback and LINE handoff. Other WebViews keep their normal behavior.
+  const inTikTok = !inApp && /TikTok|musical_ly|com\.zhiliaoapp\.musically|\btrill(?:\b|_)/i.test(navigator.userAgent);
+  const poster = byId('poster');
   const video = byId('animation');
+  if (inTikTok) video.remove();
   const primary = byId('primary');
   const name = byId('name');
   const copyLink = byId('copy-link');
@@ -478,8 +482,8 @@ function startCard() {
     byId('card').classList.toggle('has-result', drawn);
     document.documentElement.style.setProperty('--wash', design.wash);
     document.documentElement.style.setProperty('--accent', design.accent);
-    byId('poster').src = theme + (drawn ? '-result.jpg' : '.jpg');
-    byId('poster').alt = theme === 'moon' ? moonCopy[language][0] : local(...design.label);
+    poster.src = theme + (drawn ? '-result.jpg' : '.jpg');
+    poster.alt = theme === 'moon' ? moonCopy[language][0] : local(...design.label);
     themePicker.hidden = !canSelectTheme || (!ready && !drawn);
     if (canSelectTheme) {
       if (drawn) resultSharing.after(themePicker);
@@ -510,7 +514,7 @@ function startCard() {
         ? local('Replay with the same fortune', '同じ運勢で別の動画を見る')
         : local('Choose an animation', '動画を選ぶ'));
     }
-    video.hidden = mode !== 'playing';
+    if (!inTikTok) video.hidden = mode !== 'playing';
     byId('result').hidden = !drawn;
     dailyNotice.hidden = !drawn || !inApp || daily;
     byId('send').hidden = (!drawn && !greeting) || daily;
@@ -584,13 +588,21 @@ function startCard() {
     }
   }
 
-  function finishDrawing() {
-    if (mode !== 'playing') return;
+  function stopAnimation() {
     clearTimeout(animationTimer);
+    if (inTikTok) {
+      poster.onload = poster.onerror = null;
+      return;
+    }
     video.classList.remove('is-playing');
     video.pause();
     video.removeAttribute('src');
     video.load();
+  }
+
+  function finishDrawing() {
+    if (mode !== 'playing') return;
+    stopAnimation();
     showMode('drawn');
   }
 
@@ -606,6 +618,18 @@ function startCard() {
       return;
     }
     showMode('playing');
+    if (inTikTok) {
+      // TikTok can take over even a playsinline video. Keep the same 97 frames
+      // at 24 fps inside the card, with a deadline if the image never loads.
+      animationTimer = setTimeout(finishDrawing, 5000);
+      poster.onload = () => {
+        clearTimeout(animationTimer);
+        animationTimer = setTimeout(finishDrawing, 4042);
+      };
+      poster.onerror = finishDrawing;
+      poster.src = '../new-year-share/' + theme + '-inline.webp';
+      return;
+    }
     video.src = theme + '.mp4';
     animationTimer = setTimeout(finishDrawing, 12000);
     video.play().catch(finishDrawing);
@@ -676,10 +700,7 @@ function startCard() {
     feedback.hidden = false;
   }
 
-  // Only opt in for TikTok identifiers. Generic WebViews and other ByteDance
-  // apps can use the same browser engine but still support the direct LINE link.
-  const inTikTok = /TikTok|musical_ly|com\.zhiliaoapp\.musically|\btrill(?:\b|_)/i.test(navigator.userAgent);
-  const shareFromTikTok = !inApp && !daily && inTikTok ? setupTikTokLine() : null;
+  const shareFromTikTok = !daily && inTikTok ? setupTikTokLine() : null;
 
   function setupTikTokLine() {
     const lineHelp = byId('line-help');
@@ -799,11 +820,7 @@ function startCard() {
   function readCard(parameters = location.hash.slice(1)) {
     if (mode === 'playing') {
       mode = 'ready';
-      clearTimeout(animationTimer);
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-      video.classList.remove('is-playing');
+      stopAnimation();
     }
     const data = cardParameters(parameters);
     const requestedTheme = data.get('theme');
