@@ -28,7 +28,30 @@ const fortunes = {
   future: ['末吉 · Luck ahead', '末吉'],
 };
 const options = new URLSearchParams(location.search);
-const envelope = new URLSearchParams(location.hash.slice(1));
+// Keep private text in the fragment. Base64url avoids percent-escaping each UTF-8 byte.
+// Names and wishes are single paragraphs, so a newline can separate the fields.
+function giftFragment(theme, locale, from, wish) {
+  const bytes = new TextEncoder().encode([theme, locale, from, wish].join('\n'));
+  const encoded = btoa(String.fromCharCode(...bytes));
+  return '1.' + encoded.replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+}
+
+function cardParameters(fragment) {
+  // Previous gifts, app links and shared results use ordinary URL parameters.
+  if (!fragment.startsWith('1.')) return new URLSearchParams(fragment);
+  try {
+    const raw = atob(fragment.slice(2).replaceAll('-', '+').replaceAll('_', '/'));
+    const bytes = Uint8Array.from(raw, character => character.charCodeAt(0));
+    const fields = new TextDecoder('utf-8', { fatal: true }).decode(bytes).split('\n');
+    if (fields.length !== 4) return new URLSearchParams();
+    const [theme, locale, from, wish] = fields;
+    return new URLSearchParams({ theme, gift: '1', 'share-lang': locale, from, wish });
+  } catch {
+    return new URLSearchParams();
+  }
+}
+
+const envelope = cardParameters(location.hash.slice(1));
 const requestedShareLanguage = envelope.get('share-lang');
 const deviceLanguage = fortuneDeviceLanguage([
   ...(location.protocol === 'file:' && options.has('language') ? [options.get('language')] : []),
@@ -608,12 +631,7 @@ function startCard() {
     const url = new URL('../new-year-share/' + locale.toLowerCase() + '/', destination);
     const wish = cleanWish(wishInput.value) || standardWish;
     // A gift carries the presentation and sender, while the recipient draws their own result.
-    const data = new URLSearchParams({ theme, gift: '1' });
-    if (from) data.set('from', from);
-    if (wish !== standardWish) data.set('wish', wish);
-    if (shareLanguage.value) data.set('share-lang', locale);
-    url.search = '?v=5';
-    url.hash = data.toString();
+    url.hash = giftFragment(theme, shareLanguage.value, from, wish === standardWish ? '' : wish);
     const greeting = [newYearGreetingHeading[locale], tapSheepPrompt[locale], locale !== 'en' && tapSheepPrompt.en]
       .filter(Boolean).join('\n');
     return { url: url.href, greeting, text: greeting + '\n' + url.href };
@@ -726,7 +744,7 @@ function startCard() {
       video.load();
       video.classList.remove('is-playing');
     }
-    const data = new URLSearchParams(parameters);
+    const data = cardParameters(parameters);
     const requestedTheme = data.get('theme');
     const requestedFortune = data.get('fortune');
     const requestedYear = data.get('year') ?? String(fortuneYear());
