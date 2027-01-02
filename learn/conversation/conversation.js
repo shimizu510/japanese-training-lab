@@ -184,7 +184,7 @@
   window.addEventListener('pagehide', stop);
 
   const build = 'Build/webgl';
-  const version = '?v=dialogue-start-7';
+  const version = '?v=build-reply-8';
   const script = document.createElement('script');
   script.src = build + '.loader.js' + version;
   script.onerror = () => { status.textContent = error; };
