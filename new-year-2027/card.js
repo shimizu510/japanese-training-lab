@@ -723,12 +723,16 @@ function startCard() {
     shareLanguage.addEventListener('change', resetLineHelp);
     lineCopy.onclick = async () => {
       // The result screen's regular copy button copies the fortune, not the gift.
-      const copied = await writeClipboard(message().text, lineText, lineCopy);
+      return prepareGift(copyForLine);
+    };
+
+    async function copyForLine({ text }) {
+      const copied = await writeClipboard(text, lineText, lineCopy);
       lineGuide.textContent = copied
         ? local('Message and link copied ♡', 'メッセージとリンクをコピーしました ♡') + ' ' + pasteInstructions
         : local('Copy the message below.', '下のメッセージをコピーしてください。') + ' ' + pasteInstructions;
       lineHelp.scrollIntoView({ block: 'nearest' });
-    };
+    }
 
     return async function shareFromTikTok(text) {
       // Keep a way back to the full message even if the WebView silently ignores share().
@@ -748,14 +752,98 @@ function startCard() {
     };
   }
 
-  async function share(channel, copyOnly = false) {
+  // Shorten only on an explicit share action. Do not save drafts while typing.
+  const giftStatus = byId('gift-status');
+  const giftAction = byId('gift-action');
+  const giftLabels = {
+    ja: ['短いリンクを作成中…', '準備できました。もう一度タップしてください。', '短縮できませんでした。', '元の長いリンクを使う', '短いリンクは7日間有効です。'],
+    en: ['Making a short link…', 'Ready. Tap again to continue.', 'Could not shorten the link.', 'Use the original long link', 'Short links are valid for 7 days.'],
+    ko: ['링크를 줄이는 중…', '준비됐어요. 한 번 더 눌러 주세요.', '링크를 줄이지 못했어요.', '원래의 긴 링크 사용', '짧은 링크는 7일간 유효해요.'],
+    zh: ['正在生成短链接…', '已准备好，请再点一次。', '无法生成短链接。', '使用原长链接', '短链接有效期为7天。'],
+    'zh-Hant': ['正在產生短連結…', '準備好了，請再點一次。', '無法產生短連結。', '使用原本的長連結', '短連結有效期為7天。'],
+    id: ['Menyiapkan tautan pendek…', 'Siap. Ketuk lagi.', 'Gagal mempersingkat tautan.', 'Gunakan tautan panjang asli', 'Tautan pendek berlaku 7 hari.'],
+    es: ['Acortando el enlace…', 'Listo. Vuelve a tocar.', 'No se pudo acortar el enlace.', 'Usar el enlace largo original', 'El enlace corto dura 7 días.'],
+    fr: ['Création du lien court…', 'Le lien est prêt. Appuie à nouveau.', 'Impossible de raccourcir le lien.', 'Utiliser le lien long d’origine', 'Le lien court est valable 7 jours.'],
+    it: ['Creazione del link breve…', 'Pronto. Tocca di nuovo.', 'Impossibile accorciare il link.', 'Usa il link lungo originale', 'Il link breve è valido per 7 giorni.'],
+    pt: ['Encurtando o link…', 'Pronto. Toque de novo.', 'Não foi possível encurtar o link.', 'Usar o link longo original', 'O link curto vale por 7 dias.'],
+    vi: ['Đang tạo liên kết ngắn…', 'Đã sẵn sàng. Chạm lần nữa.', 'Không thể rút gọn liên kết.', 'Dùng liên kết dài ban đầu', 'Liên kết ngắn có hiệu lực 7 ngày.'],
+    th: ['กำลังสร้างลิงก์สั้น…', 'พร้อมแล้ว แตะอีกครั้ง', 'ย่อลิงก์ไม่ได้', 'ใช้ลิงก์เดิมแบบยาว', 'ลิงก์สั้นใช้ได้ 7 วัน'],
+    de: ['Link wird gekürzt…', 'Bereit. Tippe noch einmal.', 'Link konnte nicht gekürzt werden.', 'Langen Originallink verwenden', 'Der Kurzlink gilt 7 Tage.'],
+  };
+  const [creatingLink, linkReady, linkFailed, useOriginal, linkLifetime] = giftLabels[language] || giftLabels.en;
+  const sendForm = byId('send');
+  let cachedGift;
+  let preparing;
+  function resetGiftStatus() {
+    preparing = null;
+    giftStatus.hidden = giftAction.hidden = true;
+    giftAction.onclick = null;
+  }
+  sendForm.addEventListener('input', resetGiftStatus);
+  shareLanguage.addEventListener('change', resetGiftStatus);
+
+  async function prepareGift(deliver) {
+    const gift = message();
+    if (inApp || !/#.*(?:&from=|&wish=)/.test(gift.url)) return deliver(gift);
+    if (preparing) return;
+    const shortMessage = url => ({ url, greeting: gift.greeting, text: gift.greeting + '\n' + url });
+    if (cachedGift?.source === gift.url && cachedGift.expiresAt > Date.now() + 60000) {
+      return deliver(shortMessage(cachedGift.url));
+    }
+
+    preparing = gift;
+    giftAction.hidden = true;
+    giftStatus.textContent = creatingLink;
+    giftStatus.hidden = false;
+    const stillCurrent = () => !sendForm.hidden && message().url === gift.url;
+    function continueWith(label, item) {
+      giftAction.textContent = label;
+      giftAction.hidden = false;
+      giftAction.onclick = () => {
+        resetGiftStatus();
+        if (stillCurrent()) deliver(item);
+      };
+      giftAction.scrollIntoView({ block: 'nearest' });
+    }
+
+    let result;
+    try {
+      result = await giftLinks.shorten(gift.url);
+    } catch {
+      if (preparing !== gift) return;
+      resetGiftStatus();
+      if (!stillCurrent()) return;
+      giftStatus.textContent = linkFailed;
+      giftStatus.hidden = false;
+      continueWith(useOriginal, gift);
+      return;
+    }
+    if (preparing !== gift) return;
+    resetGiftStatus();
+    if (!stillCurrent()) return;
+    cachedGift = { source: gift.url, ...result };
+    const ready = shortMessage(result.url);
+    // Sharing and switching apps can require a new user gesture after a network wait.
+    if (navigator.userActivation?.isActive !== true || document.hidden) {
+      giftStatus.textContent = linkReady + ' ' + linkLifetime;
+      giftStatus.hidden = false;
+      continueWith(sendGreeting, ready);
+      return;
+    }
+    return deliver(ready);
+  }
+
+  function share(channel, copyOnly = false) {
     if (mode !== 'drawn' && (archive || mode !== 'ready')) return;
-    const { url, greeting, text } = message();
     if (localPreview && !inSeason) {
       feedback.textContent = local('Use the HTTPS test link to share before January 1.', '開催前に送るには、スマホ確認用のHTTPSリンクから開いてください。');
       feedback.hidden = false;
       return;
     }
+    return prepareGift(item => deliverGift(channel, copyOnly, item));
+  }
+
+  async function deliverGift(channel, copyOnly, { url, greeting, text }) {
     if (copyOnly) return copy(text);
     if (inApp) {
       location.href = 'dramap-new-year://' + channel +
