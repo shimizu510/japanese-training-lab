@@ -49,7 +49,7 @@ function setupSpeech(gradeFiveClips) {
 
   function updateVoices() {
     voices = synth?.getVoices().filter(v => /^en[-_]/i.test(v.lang)) || [];
-    voice.replaceChildren(new Option('教材音声（米国）', ''));
+    voice.replaceChildren(new Option('男女交互（米国）', ''));
     if (voices.length) {
       const device = document.createElement('optgroup');
       device.label = '端末の読み上げ';
@@ -81,7 +81,7 @@ function setupSpeech(gradeFiveClips) {
     save('speed', rate.value);
   };
   window.addEventListener('pagehide', stop);
-  window.speakEnglish = value => {
+  window.speakEnglish = (value, speaker = 0) => {
     stop();
     const id = playbackId;
     return new Promise(resolve => {
@@ -100,7 +100,8 @@ function setupSpeech(gradeFiveClips) {
           finish(false, 'この問題の音声が見つかりません。');
           return;
         }
-        const url = new URL('../audio/' + file + '-' + rate.value + '.mp3', location.href).href;
+        const folder = speaker === 1 ? 'michael/' : '';
+        const url = new URL('../audio/' + folder + file + '-' + rate.value + '.mp3', location.href).href;
         player.onended = () => finish(true);
         player.onerror = () => finish(false, '教材音声を再生できませんでした。');
         if (player.src !== url) player.src = url;
@@ -244,7 +245,7 @@ async function start() {
   }
 
   const build = './Build/webgl';
-  const version = '?v=prompt-audio-3';
+  const version = '?v=english-pair-v1';
   const loader = document.createElement('script');
   loader.src = build + '.loader.js' + version;
   loader.onerror = () => error('学習画面を読み込めませんでした。');
