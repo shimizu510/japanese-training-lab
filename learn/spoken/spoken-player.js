@@ -5,6 +5,7 @@
   const readingBase = new URL("../kanji-audio/", scriptUrl);
   const mangaBase = new URL("../manga-audio/", scriptUrl);
   const guidanceBase = new URL("../english-guidance/", scriptUrl);
+  const guidanceVoices = ["", "michael/"]; // Heart uses the original URLs.
   const voices = ["aivis", "voicevox"];
   const player = new Audio();
   player.preload = "none";
@@ -79,7 +80,7 @@
       };
       player.onerror = () => finish(false);
       timer = setTimeout(() => finish(false), 1800);
-      const file = guidance ? `${key}.mp3?v=1` : `${key}-${voices[voice]}.mp3?v=1`;
+      const file = guidance ? `${guidanceVoices[voice]}${key}.mp3?v=2` : `${key}-${voices[voice]}.mp3?v=1`;
       const directory = guidance ? guidanceBase : manga ? mangaBase : (kanji || vocabulary || grammar) ? readingBase : kana ? kanaBase : spokenBase;
       const url = new URL(file, directory).href;
       try {

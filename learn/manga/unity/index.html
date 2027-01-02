@@ -7,7 +7,7 @@
   <script defer src="../../../assets/study-language-handoff.js?v=20261214-id3"></script>
   <script defer src="../../../assets/study-language.js?v=20261222-id82"></script>
   <script defer src="../../../assets/learning-loading.js?v=1"></script>
-  <script defer src="../../spoken/spoken-player.js?v=7"></script>
+  <script defer src="../../spoken/spoken-player.js?v=8"></script>
   <style>
     body { margin: 0; background: #f8f5ee; color: #1d2524; font: 1rem/1.45 system-ui, sans-serif; }
     main { width: min(100% - 2rem, 48rem); margin: 1.4rem auto; text-align: center; }
@@ -53,7 +53,7 @@
     for (const link of document.querySelectorAll("nav a")) {
       if (new URL(link.href).searchParams.get("course") === course) link.setAttribute("aria-current", "page");
     }
-    const version = "kokoro-guidance-v1";
+    const version = "guidance-pair-v1";
     const build = "../../hiragana/Build/";
     const loading = document.querySelector("#loading");
     const canvas = document.querySelector("#unity-canvas");
