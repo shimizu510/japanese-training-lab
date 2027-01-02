@@ -5,12 +5,11 @@
 .conversation section[hidden] { display: none; }
 #units { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
 .lesson-units { background: #fff; border: 2px solid #26332f; border-radius: .75rem; padding: 1rem; }
-.lesson-units h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
-.lesson-units a { display: block; padding: .5rem .2rem; text-decoration: none; border-top: 1px solid #dcded7; }
-.lesson-units a:hover, .lesson-units a:focus-visible { text-decoration: underline; }
+.lesson-units { display: block; text-decoration: none; color: inherit; font-weight: 700; text-align: center; }
+.lesson-units:hover, .lesson-units:focus-visible { text-decoration: underline; }
 #player { margin: 0 auto; width: min(100%, 34rem); }
 #player canvas { display: block; width: 100%; height: auto; aspect-ratio: 9/16; background: white;
-  border: 2px solid #26332f; border-radius: 1rem; touch-action: pan-y; }
+  border: 2px solid #26332f; border-radius: 1rem; touch-action: none; }
 #player canvas:focus-visible { outline: 3px solid #5856d6; }
 #status:empty { display: none; }
 
@@ -22,3 +21,7 @@
   .conversation h1 { font-size: 1.15rem; margin-top: .55rem; }
   .conversation nav { font-size: .88rem; }
 }
+
+#player > button { background: #087b7d; border: 0; border-radius: .6rem; margin: 0 auto .5rem;
+  padding: .65rem 1rem; color: white; font: inherit; cursor: pointer; }
+#player > button:not([hidden]) { display: block; }

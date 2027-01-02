@@ -38,6 +38,7 @@
   </nav>
   <div id="player">
     <canvas id="unity-canvas" width="540" height="960" tabindex="0" aria-label="Japanese manga lesson"></canvas>
+    <script src="../../../assets/lesson-gestures.js?v=pan4"></script>
     <div id="loading" role="status"><span data-learning-loading>Loading lesson…</span><progress max="1"></progress></div>
   </div>
   <footer><a href="https://hub.aivis-project.com/aivm-models/a59cb814-0083-4369-8542-f51a29e72af7" lang="ja" data-user-text>AivisSpeech: まお</a> · <a href="https://voicevox.hiroshiba.jp/product/shikoku_metan/" lang="ja" data-user-text>VOICEVOX:四国めたん</a></footer>
@@ -53,7 +54,7 @@
     for (const link of document.querySelectorAll("nav a")) {
       if (new URL(link.href).searchParams.get("course") === course) link.setAttribute("aria-current", "page");
     }
-    const version = "guidance-pair-v1";
+    const version = "lesson-pan-4";
     const build = "../../hiragana/Build/";
     const loading = document.querySelector("#loading");
     const canvas = document.querySelector("#unity-canvas");

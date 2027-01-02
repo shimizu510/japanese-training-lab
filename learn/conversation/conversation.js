@@ -1,27 +1,27 @@
 (() => {
   const levels = ['foundation', 'n5', 'n4', 'n3', 'n2', 'n1'];
   const text = {
-    en: ['Japanese Conversation', 'Build a reply by choosing Japanese words and phrases. Each level has 200 cards in 5 units.',
-      'Foundation', 'Unit', 'Study language', 'Choose a level and unit', 'Loading lesson…', 'Could not load this unit. Reload to try again.'],
-    'ko-KR': ['일본어 응답 연습', '일본어 단어와 구절을 골라 응답을 만드세요. 각 레벨은 5단원, 200문항입니다.',
-      '기초', '단원', '학습 언어', '레벨과 단원 선택', '학습을 불러오는 중…', '단원을 불러오지 못했어요. 다시 불러와 주세요.'],
-    'zh-CN': ['日语对话练习', '选取日语词语和短语，拼出你的回答。每个级别有5个单元，共200道题。',
-      '基础', '单元', '学习语言', '选择级别和单元', '正在加载课程…', '无法加载本单元，请刷新后重试。'],
-    'id-ID': ['Latihan Percakapan Jepang', 'Susun jawaban dari kata dan frasa bahasa Jepang. Tiap tingkat berisi 200 soal dalam 5 unit.',
-      'Dasar', 'Unit', 'Bahasa belajar', 'Pilih tingkat dan unit', 'Memuat pelajaran…', 'Unit tidak dapat dimuat. Muat ulang untuk mencoba lagi.']
+    en: ['Japanese Conversation', 'Drag a phrase to a blank. Swap two placed phrases by dragging one onto the other. Each level has 200 cards.',
+      'Foundation', 'Study language', 'Choose a level', 'Loading lesson…', 'Could not load this level. Reload to try again.'],
+    'ko-KR': ['일본어 응답 연습', '어구를 빈칸에 끌어 놓으세요. 넣은 어구를 다른 어구 위로 끌면 자리가 바뀝니다. 각 레벨은 200문항입니다.',
+      '기초', '학습 언어', '레벨 선택', '학습을 불러오는 중…', '단원을 불러오지 못했어요. 다시 불러와 주세요.'],
+    'zh-CN': ['日语对话练习', '将词语拖到空位。把一个词语拖到另一个上面即可交换位置。每个级别有200道题。',
+      '基础', '学习语言', '选择级别', '正在加载课程…', '无法加载本单元，请刷新后重试。'],
+    'id-ID': ['Latihan Percakapan Jepang', 'Seret frasa ke kotak kosong. Seret ke atas frasa lain untuk bertukar tempat. Tiap tingkat berisi 200 soal.',
+      'Dasar', 'Bahasa belajar', 'Pilih tingkat', 'Memuat pelajaran…', 'Unit tidak dapat dimuat. Muat ulang untuk mencoba lagi.']
   };
   const url = new URL(location.href);
   let preferred;
   try { preferred = localStorage.getItem('dramap.studyLanguage'); } catch {}
   const incoming = url.searchParams.get('studyLanguage');
   const language = Object.hasOwn(text, incoming) ? incoming : Object.hasOwn(text, preferred) ? preferred : 'en';
-  const [title, intro, foundation, unitLabel, languageLabel, choose, loading, error] = text[language];
+  const [title, intro, foundation, languageLabel, choose, loading, error] = text[language];
   const level = url.searchParams.get('level');
-  const unit = Number(url.searchParams.get('unit'));
-  const valid = levels.includes(level) && Number.isInteger(unit) && unit >= 1 && unit <= 5;
+  const valid = levels.includes(level);
+  url.searchParams.delete('unit');
   document.documentElement.lang = language;
   document.title = title + ' | Japanese Training Lab';
-  document.querySelector('#title').textContent = valid ? title + ' · ' + (level === 'foundation' ? foundation : level.toUpperCase()) + ' ' + unit : title;
+  document.querySelector('#title').textContent = valid ? title + ' · ' + (level === 'foundation' ? foundation : level.toUpperCase()) : title;
   document.querySelector('#intro').textContent = valid ? '' : intro;
   const picker = document.querySelector('#language');
   picker.value = language;
@@ -38,18 +38,11 @@
   units.setAttribute('aria-label', choose);
   if (!valid) {
     for (const key of levels) {
-      const section = document.createElement('section');
-      section.className = 'lesson-units';
-      const heading = document.createElement('h2');
-      heading.textContent = key === 'foundation' ? foundation : key.toUpperCase();
-      section.append(heading);
-      for (let i = 1; i <= 5; i++) {
-        const link = document.createElement('a');
-        link.href = '?level=' + key + '&unit=' + i + '&studyLanguage=' + language;
-        link.textContent = unitLabel + ' ' + i + ' · ' + (40 * (i - 1) + 1) + '–' + (40 * i);
-        section.append(link);
-      }
-      units.append(section);
+      const link = document.createElement('a');
+      link.className = 'lesson-units';
+      link.href = '?level=' + key + '&studyLanguage=' + language;
+      link.textContent = key === 'foundation' ? foundation : key.toUpperCase();
+      units.append(link);
     }
     return;
   }
@@ -62,57 +55,59 @@
   url.searchParams.set('studyLanguage', language);
   url.searchParams.set('course', 'conversation');
   history.replaceState(null, '', url);
-  // Keep one audio element for iOS. Only a Unity listen action supplies a URL.
+  // Use the same element for automatic questions, graded replies and replays.
+  // Browsers that require a gesture resume only the currently requested line.
   const player = new Audio();
-  player.preload = "none";
-  let active = false;
-  let authorized = false;
+  player.preload = 'none';
+  const resume = document.createElement('button');
+  resume.hidden = true;
+  resume.textContent = {en:'♪ Tap to start audio', 'ko-KR':'♪ 눌러서 듣기',
+    'zh-CN':'♪ 点击播放语音', 'id-ID':'♪ Ketuk untuk memutar audio'}[language];
+  status.after(resume);
+  let serial = 0;
+  let pending = false;
   function stop() {
-    active = false;
-    player.pause();
+    ++serial;
+    pending = false;
+    resume.hidden = true;
     player.onerror = null;
-    status.textContent = '';
+    player.pause();
+  }
+  function playCurrent() {
+    const request = ++serial;
+    pending = false;
+    resume.hidden = true;
+    function failed() {
+      if (request !== serial) return;
+      pending = true;
+      resume.hidden = false;
+    }
+    player.onerror = failed;
+    player.play().catch(error => { if (error.name !== 'AbortError') failed(); });
   }
   window.conversationAudio = {
     stop,
-    play(key, english, speaker) {
+    play(key, speaker) {
       if (!/^[a-f0-9]{16}$/.test(key) || (speaker !== 0 && speaker !== 1)) return;
       stop();
-      const voice = (english ? ['heart', 'michael'] : ['aivis', 'voicevox'])[speaker];
+      const voice = ['aivis', 'voicevox'][speaker];
       const src = new URL('audio/' + key + '-' + voice + '.mp3', location.href).href;
-      const failed = () => {
-        if (active && player.src === src) {
-          stop();
-          status.textContent = {en:'Tap the audio button again.', 'ko-KR':'음성 버튼을 다시 누르세요.',
-            'zh-CN':'请重新点击播放。', 'id-ID':'Ketuk tombol audio lagi.'}[language];
-        }
-      };
-      player.onerror = failed;
-      active = true;
-      if (player.src === src) player.currentTime = 0;
+      if (player.src === src && !player.error) player.currentTime = 0;
       else player.src = src;
-      player.play().catch(err => { if (err.name !== 'AbortError') failed(); });
+      playCurrent();
     }
   };
-  player.onplaying = () => { authorized = true; };
-  player.onended = () => { active = false; };
-  const silence = "data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
-  window.addEventListener("click", event => {
-    if (!event.isTrusted || authorized) return;
-    if (active) {
-      player.play().catch(() => {});
-      return;
-    }
-    player.src = silence;
-    player.play().then(() => {
-      authorized = true;
-      if (!active && player.src === silence) player.pause();
-    }).catch(() => {});
-  }, true);
-  window.addEventListener("pagehide", stop);
+  function unlock(event) {
+    if (!pending || !event.isTrusted) return;
+    if (player.error) player.load();
+    playCurrent();
+  }
+  window.addEventListener('click', unlock, true);
+  window.addEventListener('touchend', unlock, {capture:true, passive:true});
+  window.addEventListener('pagehide', stop);
 
   const build = 'Build/webgl';
-  const version = '?v=conversation-trial-2';
+  const version = '?v=course-4';
   const script = document.createElement('script');
   script.src = build + '.loader.js' + version;
   script.onerror = () => { status.textContent = error; };

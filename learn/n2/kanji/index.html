@@ -52,6 +52,7 @@
           <div class="phone-speaker" aria-hidden="true"></div>
           <div id="unity-container" class="unity-desktop">
             <canvas id="unity-canvas" width="540" height="960" tabindex="0" aria-label="DraMap N2 Kanji learning game"></canvas>
+    <script src="../../../assets/lesson-gestures.js?v=pan4"></script>
             <div id="unity-loading-bar" role="status" aria-live="polite">
               <div class="loading-kana" aria-hidden="true">漢</div><p data-learning-loading>Loading lesson…</p>
               <div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div>
@@ -689,7 +690,7 @@
         updateBannerVisibility();
       }
 
-      var webglBuildVersion = "guidance-pair-v1";
+      var webglBuildVersion = "lesson-pan-4";
       var buildUrl = "../../hiragana/Build";
       var loaderUrl = buildUrl + "/webgl.loader.js?v=" + webglBuildVersion;
       var config = {
