@@ -65,6 +65,67 @@
     'zh-CN':'♪ 点击播放语音', 'id-ID':'♪ Ketuk untuk memutar audio'}[language];
   status.after(resume);
   let unity;
+  let savedProgress;
+  const startCopy = {
+    en: ['Choose where to start', 'Start from the beginning', 'Resume from {p}%', 'Start at', 'Start'],
+    'ko-KR': ['시작 위치를 선택하세요', '처음부터', '{p}%부터 계속', '시작 지점', '시작'],
+    'zh-CN': ['选择开始位置', '从头开始', '从 {p}% 继续', '起始进度', '开始'],
+    'id-ID': ['Pilih titik mulai', 'Mulai dari awal', 'Lanjutkan dari {p}%', 'Mulai dari', 'Mulai']
+  }[language];
+  const gate = document.createElement('section');
+  gate.className = 'conversation-start';
+  gate.hidden = true;
+  canvas.before(gate);
+  canvas.classList.add('awaiting-start');
+
+  function showStartOptions() {
+    if (!unity || !savedProgress) return;
+    const [answered, total] = savedProgress;
+    const heading = document.createElement('h2');
+    heading.textContent = startCopy[0];
+    gate.replaceChildren(heading);
+    if (answered > 0) {
+      const percentage = Math.floor(100 * answered / total);
+      addStartButton(gate, startCopy[2].replace('{p}', percentage), 'resume');
+    }
+    addStartButton(gate, startCopy[1], '0');
+    const row = document.createElement('div');
+    const label = document.createElement('label');
+    const percent = document.createElement('input');
+    percent.type = 'number';
+    percent.inputMode = 'numeric';
+    percent.min = 0;
+    percent.max = 99;
+    percent.step = 1;
+    percent.required = true;
+    percent.value = 25;
+    percent.id = 'conversation-start-percent';
+    label.htmlFor = percent.id;
+    label.textContent = startCopy[3] + ' (%)';
+    row.append(label, percent);
+    addStartButton(row, startCopy[4], () => percent.reportValidity() ? percent.value : null);
+    gate.append(row);
+    status.textContent = '';
+    gate.hidden = false;
+  }
+
+  function addStartButton(parent, label, position) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      const start = typeof position === 'function' ? position() : position;
+      if (start == null) return;
+      // Safari permits later playback on this same audio element after a
+      // trusted tap. Prime it before Unity presents the first question.
+      player.src = 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+      player.play().catch(() => {});
+      gate.hidden = true;
+      canvas.classList.remove('awaiting-start');
+      unity.SendMessage('ConversationPlayer', 'StartConversationAt', start);
+    });
+    parent.append(button);
+  }
   let completion;
   let serial = 0;
   let pending = false;
@@ -97,6 +158,10 @@
     player.play().catch(error => { if (error.name !== 'AbortError') failed(error); });
   }
   window.conversationAudio = {
+    ready(answered, total) {
+      savedProgress = [answered, total];
+      showStartOptions();
+    },
     stop,
     play(key, speaker, receiver, request) {
       if (!/^[a-f0-9]{16}$/.test(key) || (speaker !== 0 && speaker !== 1)) return;
@@ -119,7 +184,7 @@
   window.addEventListener('pagehide', stop);
 
   const build = 'Build/webgl';
-  const version = '?v=snap-5';
+  const version = '?v=dialogue-start-7';
   const script = document.createElement('script');
   script.src = build + '.loader.js' + version;
   script.onerror = () => { status.textContent = error; };
@@ -130,7 +195,12 @@
         codeUrl: build + '.wasm' + version, streamingAssetsUrl: 'StreamingAssets',
         companyName: 'DefaultCompany', productName: 'Learn Japanese', productVersion: '1.0'
       }, fraction => { status.textContent = loading + ' ' + Math.round(fraction * 100) + '%'; });
-      status.textContent = '';
+      showStartOptions();
+      if (!savedProgress) setTimeout(() => {
+        if (savedProgress) return;
+        status.textContent = error;
+        canvas.classList.remove('awaiting-start');
+      }, 22000);
     } catch (reason) {
       console.error(reason);
       status.textContent = error;

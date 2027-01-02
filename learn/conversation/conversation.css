@@ -25,3 +25,12 @@
 #player > button { background: #087b7d; border: 0; border-radius: .6rem; margin: 0 auto .5rem;
   padding: .65rem 1rem; color: white; font: inherit; cursor: pointer; }
 #player > button:not([hidden]) { display: block; }
+
+#player { position: relative; }
+#player canvas.awaiting-start { visibility: hidden; position: absolute; pointer-events: none; }
+.conversation-start { display: grid; gap: .65rem; padding: 1.2rem; background: #fff; border: 2px solid #26332f; border-radius: 1rem; }
+.conversation-start h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+.conversation-start button { border: 1px solid #26332f; border-radius: .5rem; padding: .6rem .8rem; background: #f0f0f6; color: #19232d; font: inherit; cursor: pointer; }
+.conversation-start > button:first-of-type { background: #0ac0cd; font-weight: 700; }
+.conversation-start > div { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.conversation-start input { width: 4.5rem; padding: .55rem; font: inherit; }
