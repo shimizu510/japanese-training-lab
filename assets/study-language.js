@@ -1890,6 +1890,7 @@
     "Friday": "Jumat", "Saturday": "Sabtu", "Sunday": "Minggu"
   }));
   for (const [english, chinese, korean, indonesian] of [
+    ["Japanese Conversation", "日语对话练习", "일본어 응답 연습", "Latihan Percakapan Jepang"],
     ["Spoken Japanese", "日语口语", "일본어 회화", "Percakapan Bahasa Jepang"],
     ["Spoken Japanese · 260 expressions", "日语口语 · 260 个表达", "일본어 회화 · 표현 260개", "Percakapan Bahasa Jepang · 260 ungkapan"],
     ["Spoken Japanese | Japanese Training Lab", "日语口语 | Japanese Training Lab", "일본어 회화 | Japanese Training Lab", "Percakapan Bahasa Jepang | Japanese Training Lab"],
